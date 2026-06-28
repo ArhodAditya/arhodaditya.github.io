@@ -390,7 +390,7 @@
     #success-message{ display:none; color:var(--accent); font-family:var(--font-mono); font-size:.85rem; text-align:center; margin-top:16px; }
 
     /* ============================================================
-       MODAL — Maéir case study
+       MODAL — case studies
        ============================================================ */
     .modal{
       position:fixed; inset:0; z-index:100000; background:rgba(4,4,6,.75); backdrop-filter:blur(12px);
@@ -603,7 +603,7 @@
       <p data-reveal style="font-size:clamp(1.2rem,2.4vw,1.6rem); line-height:1.6; max-width:860px; color:var(--ink); font-family:var(--font-display); font-weight:500; letter-spacing:-.01em;">
         I&rsquo;m a CSE undergraduate at East Delta University focused on
         <span style="color:var(--accent);">Natural Language Processing</span> and
-        <span style="color:var(--accent);">AI automation</span>. Beyond code, I build and scale digital ecosystems &mdash; from running a 230k+ community to optimizing supply chains for my jewelry brand &mdash; driven by the desire to build things that scale and matter.
+        <span style="color:var(--accent);">AI automation</span>. Beyond code, I build and scale digital ecosystems &mdash; from growing a 250k-strong fan community (now rebuilding it as <span style="color:var(--accent);">The Whites Bangladesh</span>) to optimizing supply chains for my jewelry brand &mdash; driven by the desire to build things that scale and matter.
       </p>
     </div>
   </section>
@@ -636,6 +636,28 @@
             <span class="tag">TypeScript</span>
             <span class="tag">Supabase / Postgres</span>
             <span class="tag">Tailwind CSS</span>
+            <span class="tag">Cloudinary</span>
+          </div>
+          <div class="card-foot">
+            <span class="case-link">Read the case study <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- The Whites Bangladesh — case study (opens modal) -->
+        <div class="card span-2 is-link" onclick="openModal('twsModal')" data-reveal>
+          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+          <div class="card-logo round">
+            <div class="fallback"><i class="fas fa-futbol"></i></div>
+            <img src="https://www.twsbd.page/twsbd-logo.png" alt="The Whites Bangladesh" onerror="this.classList.add('img-failed')">
+          </div>
+          <p class="role">Founder &amp; Lead Full-Stack Developer</p>
+          <h3 class="card-title">The Whites Bangladesh &mdash; Fan Platform &amp; Newsroom</h3>
+          <p class="card-text">A unified home for Bangladesh&rsquo;s Real Madrid community, built on <strong>Next.js 16</strong> and a relational <strong>Supabase</strong> backend. Combines a Markdown-powered editorial newsroom, authenticated member accounts, a Fans Zone community, and an integrated merch store with a persistent cart &mdash; one cohesive, app-like product.</p>
+          <div class="tags">
+            <span class="tag accent">Next.js 16 (App Router)</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">Supabase (Auth + Postgres)</span>
+            <span class="tag">Tailwind CSS v4</span>
             <span class="tag">Cloudinary</span>
           </div>
           <div class="card-foot">
@@ -677,16 +699,17 @@
           <p class="card-text">Managing international imports, supply-chain logistics, and day-to-day operations for a premium jewelry venture &mdash; and engineering the digital storefront that drives its conversion and customer experience.</p>
         </a>
 
-        <!-- The Whites Stories -->
-        <div class="card span-2" data-reveal>
+        <!-- The Whites Stories / The Whites Bangladesh -->
+        <a class="card span-2 is-link" href="https://www.twsbd.page" target="_blank" rel="noopener" data-reveal>
+          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
           <div class="card-logo">
             <div class="fallback"><i class="fas fa-futbol"></i></div>
-            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjdqW16PPuTNPKihA0yOc0gM6sCLYzHq5KEg&s" alt="The Whites Stories" onerror="this.classList.add('img-failed')">
+            <img src="https://www.twsbd.page/twsbd-logo.png" alt="The Whites Bangladesh" onerror="this.classList.add('img-failed')">
           </div>
           <p class="role">Founder &amp; Managing Editor</p>
           <h3 class="card-title">The Whites Stories</h3>
-          <p class="card-text">Grew the largest Real Madrid digital community in Bangladesh to <strong>230k+</strong> followers, then turned that audience into a profitable ecosystem through merchandise lines and subsidiary platforms like <em>Hey Jude</em>.</p>
-        </div>
+          <p class="card-text">Grew the largest Real Madrid digital community in Bangladesh to nearly <strong>250k</strong> followers. Though the original page was lost, I&rsquo;m rebuilding it from the ground up as <em>The Whites Bangladesh</em> &mdash; already growing at a rapid pace on Facebook.</p>
+        </a>
 
         <!-- Academic Mentor -->
         <div class="card span-2" data-reveal>
@@ -774,11 +797,22 @@
         <div class="lead">
           <span class="eyebrow"><span class="num">05</span> / Words</span>
           <h2 class="sec-title">Latest Writing</h2>
+          <p class="sec-desc">Match reports, tactical breakdowns, and culture pieces &mdash; I publish news and articles on <a href="https://www.twsbd.page/news" target="_blank" rel="noopener" style="color:var(--accent);">The Whites Bangladesh</a>, with longer essays on Medium.</p>
         </div>
         <div class="sec-line"></div>
       </div>
 
       <div class="grid">
+        <a class="card span-2 row is-link" href="https://www.twsbd.page/news/real-madrids-report-card-world-cup-group-stage" target="_blank" rel="noopener" data-reveal>
+          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
+          <i class="fas fa-newspaper big-icon"></i>
+          <div>
+            <p class="role">Published on The Whites Bangladesh</p>
+            <h3 class="card-title sm">Real Madrid&rsquo;s Report Card: World Cup Group Stage</h3>
+            <p class="card-text">A player-by-player report card on Real Madrid&rsquo;s 2026 World Cup group-stage campaign &mdash; one of the news pieces and match analyses I publish on twsbd.page.</p>
+          </div>
+        </a>
+
         <a class="card span-2 row is-link" href="https://medium.com/@adityasengupta000/the-necessary-antidote-madrids-mourinho-era-62f07814c5d1" target="_blank" rel="noopener" data-reveal>
           <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
           <i class="fab fa-medium big-icon"></i>
@@ -1007,6 +1041,89 @@ reviews &middot; announcements &middot; newsletter_subscribers</pre>
     </div>
   </div>
 
+  <!-- ===================== THE WHITES BANGLADESH — CASE STUDY MODAL ===================== -->
+  <div id="twsModal" class="modal">
+    <div class="modal-card">
+      <button class="modal-close is-link" onclick="closeModal('twsModal')" aria-label="Close"><i class="fas fa-times"></i></button>
+
+      <div class="modal-head">
+        <span class="badge">Case Study</span>
+        <h2>The Whites Bangladesh</h2>
+        <p class="modal-sub">A unified fan platform for Bangladesh&rsquo;s Real Madrid community &mdash; newsroom, member accounts, community, and commerce in a single Next.js 16 app, backed by Supabase and Cloudinary.</p>
+      </div>
+
+      <div class="modal-body">
+        <p>The community lived across social media with no home of its own &mdash; news, merch, and membership scattered between platforms. <strong>The Whites Bangladesh</strong> consolidates all of it into one app-like product: a curated Markdown newsroom, authenticated member accounts, a Fans Zone for supporters, an events hub, and an official store with a persistent cart. It&rsquo;s a single Next.js 16 application on a relational Supabase backend &mdash; one codebase, one auth system, one design language &mdash; rather than a blog, a storefront, and a forum stitched together. It&rsquo;s the rebuild of <em>The Whites Stories</em>, a Real Madrid community that once reached nearly 250k followers, now growing again from the ground up.</p>
+
+        <div class="metrics">
+          <div class="metric"><div class="v">4-in-1</div><div class="l">News &middot; Fans &middot; Shop &middot; Events</div></div>
+          <div class="metric"><div class="v">Next 16</div><div class="l">React 19 + RSC</div></div>
+          <div class="metric"><div class="v">Markdown</div><div class="l">Newsroom CMS</div></div>
+          <div class="metric"><div class="v">Supabase</div><div class="l">Auth + Postgres + RLS</div></div>
+        </div>
+
+        <h4><i class="fas fa-layer-group"></i> Core Stack</h4>
+        <div class="tags">
+          <span class="tag accent">Next.js 16 (App Router)</span>
+          <span class="tag">React 19 + Server Components</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">Tailwind CSS v4</span>
+          <span class="tag">Supabase (Postgres + Auth)</span>
+          <span class="tag">Cloudinary</span>
+          <span class="tag">Vercel</span>
+        </div>
+
+        <h4><i class="fas fa-newspaper"></i> Editorial Newsroom</h4>
+        <ul>
+          <li><strong>Markdown-authored articles</strong> &mdash; match reports, transfer news, and tactical breakdowns written in Markdown and rendered with <code>react-markdown</code> + <code>remark-breaks</code>, styled by the Tailwind Typography plugin for clean editorial layout.</li>
+          <li><strong>Per-article routes</strong> &mdash; each story gets its own slug (<code>/news/[slug]</code>) with shareable links, dates, and category labels.</li>
+          <li><strong>Fast, fresh delivery</strong> &mdash; statically rendered pages that revalidate so the newsroom stays current without a full rebuild.</li>
+        </ul>
+
+        <h4><i class="fas fa-users"></i> Member Accounts &amp; Community</h4>
+        <ul>
+          <li><strong>Supabase Auth</strong> &mdash; cookie-based, server-rendered sessions via <code>@supabase/ssr</code>, so login state is available inside Server Components and protected routes.</li>
+          <li><strong>Fans Zone</strong> &mdash; a dedicated space for supporters to connect, with an events hub for watch parties and meetups.</li>
+        </ul>
+
+        <h4><i class="fas fa-bag-shopping"></i> Integrated Store</h4>
+        <ul>
+          <li><strong>Official merch catalog</strong> &mdash; kits, scarves, and exclusive drops with Cloudinary-backed product media.</li>
+          <li><strong>Persistent slide-in cart</strong> &mdash; items survive navigation, with a live count and a clean empty state.</li>
+        </ul>
+
+        <h4><i class="fas fa-palette"></i> Design System &amp; UX</h4>
+        <ul>
+          <li><strong>Light / dark theming</strong> via <code>next-themes</code>, with <code>lucide-react</code> iconography and <code>tw-animate-css</code> micro-interactions.</li>
+          <li><strong>Mobile-first, app-like navigation</strong> built for fans browsing primarily on phones.</li>
+        </ul>
+
+        <h4><i class="fas fa-diagram-project"></i> Data Architecture</h4>
+        <p>A normalized relational model on Supabase, with auth-linked profiles and content, commerce, and community as separate domains:</p>
+        <pre class="schema"><span class="k">profiles</span> &#9472; auth.users
+
+<span class="k">articles</span>
+&#9492;&#9472; categories &middot; cover media
+
+<span class="k">products</span>
+&#9492;&#9472; product_images
+
+<span class="k">orders</span> &#9472; order_items
+events &middot; fans_zone</pre>
+        <p>Row Level Security exposes only published articles and active products to the public, while authenticated policies gate member actions. Privileged mutations run server-side with the Supabase service role.</p>
+
+        <div class="callout">
+          <h4><i class="fas fa-lightbulb"></i> The Engineering Solution</h4>
+          <p>The easy path was a Facebook page for content, Shopify for merch, and a separate blog &mdash; three tools, three bills, three logins, no ownership. Instead I consolidated content, identity, community, and commerce into a single Next.js 16 app on one Supabase backend: one codebase, one design language, full control of the data, and zero per-platform fees.</p>
+        </div>
+
+        <div class="modal-cta">
+          <a href="https://www.twsbd.page/" target="_blank" rel="noopener" class="btn btn-primary is-link">Launch live project <i class="fas fa-arrow-up-right-from-square"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================== SCRIPTS ===================== -->
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1037,8 +1154,13 @@ reviews &middot; announcements &middot; newsletter_subscribers</pre>
     /* ---------- Modal ---------- */
     function openModal(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
     function closeModal(id){ document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; }
-    document.getElementById('mtModal').addEventListener('click', e => { if(e.target.id==='mtModal') closeModal('mtModal'); });
-    document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal('mtModal'); });
+    /* Click-outside + Escape dismissal for every modal */
+    document.querySelectorAll('.modal').forEach(m => {
+      m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+    });
+    document.addEventListener('keydown', e => {
+      if(e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(m => closeModal(m.id));
+    });
 
     /* ---------- Scroll progress + nav state ---------- */
     const nav = document.getElementById('nav');
