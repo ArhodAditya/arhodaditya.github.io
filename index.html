@@ -5,29 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#070709" />
-  <meta name="description" content="Aditya Sen Gupta — Software engineer and digital architect building scalable products, AI/NLP automation, and premium e-commerce experiences." />
+  <meta name="description" content="Aditya Sen Gupta — AI Product Engineer & Systems Architect. I architect systems: Next.js, Supabase, and advanced AI APIs (Claude, Gemini) turned into fast, scalable, revenue-generating products." />
 
-  <title>Aditya Sen Gupta — Engineering Digital Ecosystems</title>
+  <title>Aditya Sen Gupta — AI Product Engineer &amp; Systems Architect</title>
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Aditya Sen Gupta — Engineering Digital Ecosystems" />
-  <meta property="og:description" content="Software engineer & digital architect. Full-stack, AI/NLP, and premium e-commerce." />
+  <meta property="og:title" content="Aditya Sen Gupta — AI Product Engineer & Systems Architect" />
+  <meta property="og:description" content="I don't just write code; I architect systems. Next.js, Supabase, and advanced AI APIs (primarily Claude, alongside Gemini) turned into fast, scalable, revenue-generating products." />
   <meta property="og:type" content="website" />
 
   <!-- Favicon (inline monogram) -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23070709'/><text x='50' y='70' font-size='60' text-anchor='middle' fill='%2322d3ee' font-family='monospace' font-weight='700'>A</text></svg>" />
 
-  <!-- Typography: distinctive grotesque display + clean body + mono technical labels -->
+  <!-- Typography: grotesque display + clean body + mono for technical labels -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 
   <style>
     /* ============================================================
        DESIGN SYSTEM — "Refined dark engineering-luxe"
+       Palette carried over from v1; layout evolved from bento grid
+       to wide editorial case studies.
        ============================================================ */
     :root{
+      /* Surfaces */
       --bg:#070709;
       --bg-2:#0a0a0f;
       --surface:rgba(255,255,255,.025);
@@ -35,21 +37,24 @@
       --line:rgba(255,255,255,.09);
       --line-2:rgba(255,255,255,.16);
 
+      /* Ink */
       --ink:#f5f5f7;
       --ink-2:#a6a6b0;
       --ink-3:#6a6a76;
 
-      --accent:#22d3ee;        /* electric cyan — the single signal color */
-      --accent-2:#5eead4;      /* mint highlight (used sparingly) */
+      /* Signal color — electric cyan, used sparingly */
+      --accent:#22d3ee;
+      --accent-2:#5eead4;
       --accent-ink:#04141a;
-      --glow:rgba(34,211,238,.40);
+      --glow:rgba(34,211,238,.35);
 
-      --radius:20px;
-      --radius-lg:28px;
+      /* Geometry & motion */
+      --radius:18px;
       --maxw:1180px;
-      --ease:cubic-bezier(.2,.7,.2,1);
-      --ease-out:cubic-bezier(.16,1,.3,1);
+      --ease:cubic-bezier(.2,.7,.2,1);        /* general purpose */
+      --ease-out:cubic-bezier(.16,1,.3,1);    /* decelerating reveals */
 
+      /* Type */
       --font-display:'Bricolage Grotesque', sans-serif;
       --font-body:'Hanken Grotesk', sans-serif;
       --font-mono:'JetBrains Mono', monospace;
@@ -65,11 +70,11 @@
       background:var(--bg);
       overflow-x:hidden;
       -webkit-font-smoothing:antialiased;
-      line-height:1.6;
+      line-height:1.65;
       letter-spacing:.01em;
     }
 
-    h1,h2,h3,h4,.display{
+    h1,h2,h3,h4{
       font-family:var(--font-display);
       font-weight:700;
       line-height:1.05;
@@ -78,10 +83,13 @@
     }
 
     a{ color:inherit; text-decoration:none; }
-    img{ display:block; max-width:100%; }
-    .img-failed{ display:none !important; }
-
     ::selection{ background:var(--accent); color:var(--accent-ink); }
+
+    /* Inline SVG icons inherit currentColor and size via .icon */
+    .icon{ width:1em; height:1em; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-.12em; flex-shrink:0; }
+
+    /* Keyboard focus — visible ring on every interactive element */
+    :focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:4px; }
 
     /* ---------- Scrollbar ---------- */
     ::-webkit-scrollbar{ width:9px; }
@@ -89,21 +97,21 @@
     ::-webkit-scrollbar-thumb{ background:#26262e; border-radius:20px; border:2px solid var(--bg); }
     ::-webkit-scrollbar-thumb:hover{ background:var(--accent); }
 
-    /* ---------- Atmosphere: aurora mesh + grain + dot grid ---------- */
-    .bg-layer{ position:fixed; inset:0; z-index:-3; pointer-events:none; }
+    /* ============================================================
+       ATMOSPHERE — quiet mesh, dot grid, film grain
+       ============================================================ */
     .bg-mesh{
       position:fixed; inset:-20%; z-index:-3; pointer-events:none;
       background:
-        radial-gradient(40% 50% at 15% 12%, rgba(34,211,238,.16), transparent 60%),
-        radial-gradient(45% 55% at 88% 8%, rgba(94,234,212,.10), transparent 60%),
-        radial-gradient(50% 50% at 80% 92%, rgba(34,211,238,.10), transparent 60%),
-        radial-gradient(60% 60% at 8% 90%, rgba(56,89,255,.08), transparent 60%);
-      filter:blur(20px);
-      animation:drift 22s ease-in-out infinite alternate;
+        radial-gradient(40% 50% at 15% 12%, rgba(34,211,238,.13), transparent 60%),
+        radial-gradient(45% 55% at 88% 8%,  rgba(94,234,212,.08), transparent 60%),
+        radial-gradient(50% 50% at 82% 92%, rgba(34,211,238,.08), transparent 60%);
+      filter:blur(22px);
+      animation:drift 26s ease-in-out infinite alternate;
     }
     @keyframes drift{
-      0%{ transform:translate3d(0,0,0) scale(1); }
-      100%{ transform:translate3d(-2%,2%,0) scale(1.08); }
+      0%  { transform:translate3d(0,0,0) scale(1); }
+      100%{ transform:translate3d(-2%,2%,0) scale(1.06); }
     }
     .bg-grid{
       position:fixed; inset:0; z-index:-2; pointer-events:none; opacity:.5;
@@ -118,50 +126,39 @@
     }
 
     /* ---------- Custom cursor (fine pointers only) ---------- */
-    .cur-dot,.cur-ring{ position:fixed; top:0; left:0; border-radius:50%; pointer-events:none; z-index:99999; transform:translate(-50%,-50%); }
+    .cur-dot,.cur-ring{ position:fixed; top:0; left:0; border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); }
     .cur-dot{ width:6px; height:6px; background:var(--accent); }
     .cur-ring{
-      width:34px; height:34px; border:1.5px solid rgba(34,211,238,.5);
-      transition:width .25s var(--ease), height .25s var(--ease), background-color .25s var(--ease), border-color .25s var(--ease);
-      mix-blend-mode:difference;
+      width:32px; height:32px; border:1.5px solid rgba(34,211,238,.45);
+      transition:width .3s var(--ease), height .3s var(--ease), border-color .3s var(--ease), background .3s var(--ease);
     }
-    .cur-ring.active{ width:58px; height:58px; background:rgba(34,211,238,.12); border-color:transparent; }
-
-    /* ---------- Scroll progress ---------- */
-    #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:10001; box-shadow:0 0 12px var(--glow); }
-
-    /* ---------- Preloader ---------- */
-    #pre{
-      position:fixed; inset:0; z-index:100000; background:var(--bg);
-      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px;
-      transition:opacity .7s var(--ease), visibility .7s var(--ease);
+    .cur-ring.active{ width:52px; height:52px; background:rgba(34,211,238,.10); border-color:transparent; }
+    @media (hover:hover) and (pointer:fine){
+      body.cursor-on, body.cursor-on a, body.cursor-on button{ cursor:none; }
     }
-    #pre.hide{ opacity:0; visibility:hidden; }
-    .pre-mark{ font-family:var(--font-mono); font-size:.8rem; letter-spacing:.35em; text-transform:uppercase; color:var(--ink-2); }
-    .pre-mark b{ color:var(--accent); }
-    .pre-bar{ width:220px; height:2px; background:rgba(255,255,255,.08); position:relative; overflow:hidden; border-radius:2px; }
-    .pre-bar::after{ content:""; position:absolute; inset:0; left:-100%; background:var(--accent); box-shadow:0 0 12px var(--accent); animation:load 1.3s var(--ease) forwards; }
-    @keyframes load{ to{ left:0; } }
+    @media (hover:none),(pointer:coarse){
+      .cur-dot,.cur-ring{ display:none !important; }
+    }
+
+    /* ---------- Scroll progress hairline ---------- */
+    #progress{ position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg,var(--accent),var(--accent-2)); z-index:1001; box-shadow:0 0 10px var(--glow); }
 
     /* ============================================================
-       LAYOUT
+       LAYOUT PRIMITIVES
        ============================================================ */
     .wrap{ width:100%; max-width:var(--maxw); margin:0 auto; padding:0 28px; }
-    section{ padding:96px 0; }
-    section.tight{ padding:64px 0; }
+    section{ padding:110px 0; }
 
-    /* ---------- Section header ---------- */
-    .sec-head{ display:flex; align-items:flex-end; gap:24px; margin-bottom:48px; }
-    .sec-head .lead{ max-width:640px; }
+    /* Section header: mono index + title over a hairline */
+    .sec-head{ display:flex; align-items:flex-end; gap:24px; margin-bottom:64px; }
+    .sec-head .lead{ max-width:720px; }
     .eyebrow{
       font-family:var(--font-mono); font-size:.72rem; letter-spacing:.28em; text-transform:uppercase;
       color:var(--accent); display:inline-flex; align-items:center; gap:10px; margin-bottom:18px;
     }
-    .eyebrow .num{ color:var(--ink-3); }
-    .eyebrow::before{ content:""; width:26px; height:1px; background:var(--accent); display:inline-block; opacity:.6; }
+    .eyebrow::before{ content:""; width:26px; height:1px; background:var(--accent); opacity:.6; }
     .sec-title{ font-size:clamp(2rem,4.6vw,3.1rem); font-weight:800; }
-    .sec-desc{ color:var(--ink-2); margin-top:16px; font-size:1.05rem; }
-    .sec-line{ flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); margin-bottom:8px; min-width:40px; }
+    .sec-line{ flex:1; height:1px; background:linear-gradient(90deg,var(--line),transparent); margin-bottom:10px; min-width:40px; }
 
     /* ============================================================
        NAV
@@ -171,336 +168,349 @@
       display:flex; align-items:center; justify-content:space-between;
       padding:18px 28px;
       background:rgba(7,7,9,.55); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
-      border-bottom:1px solid transparent; transition:border-color .4s var(--ease), background .4s var(--ease), padding .4s var(--ease);
+      border-bottom:1px solid transparent;
+      transition:border-color .4s var(--ease), background .4s var(--ease), padding .4s var(--ease);
     }
-    nav.scrolled{ border-bottom-color:var(--line); background:rgba(7,7,9,.78); padding:13px 28px; }
-    .nav-logo{ font-family:var(--font-display); font-weight:800; font-size:1.3rem; letter-spacing:-.03em; display:flex; align-items:center; gap:3px; }
-    .nav-logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); display:inline-block; margin-left:2px; transform:translateY(2px); }
+    nav.scrolled{ border-bottom-color:var(--line); background:rgba(7,7,9,.8); padding:13px 28px; }
+    .nav-logo{ font-family:var(--font-display); font-weight:800; font-size:1.3rem; letter-spacing:-.03em; display:flex; align-items:center; }
+    .nav-logo .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 10px var(--accent); margin-left:4px; transform:translateY(2px); }
     .nav-links{ display:flex; align-items:center; gap:6px; }
     .nav-links a{
       font-family:var(--font-mono); font-size:.74rem; letter-spacing:.12em; text-transform:uppercase;
-      color:var(--ink-2); padding:8px 12px; border-radius:8px; transition:color .25s, background .25s; position:relative;
+      color:var(--ink-2); padding:8px 12px; border-radius:8px; transition:color .25s;
     }
     .nav-links a:hover{ color:var(--ink); }
     .nav-links a.active{ color:var(--accent); }
     .nav-cta{
       font-family:var(--font-mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase;
       margin-left:10px; padding:9px 16px; border-radius:100px; border:1px solid var(--line-2); color:var(--ink);
-      transition:all .25s var(--ease);
+      transition:border-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
     }
     .nav-cta:hover{ border-color:var(--accent); color:var(--accent); box-shadow:0 0 18px rgba(34,211,238,.18); }
-    .hamburger{ display:none; font-size:1.3rem; color:var(--ink); background:none; border:none; padding:6px; }
+    .hamburger{ display:none; color:var(--ink); background:none; border:none; padding:8px; font-size:1rem; }
+    .hamburger .icon{ width:22px; height:22px; }
 
-    /* mobile overlay */
+    /* Mobile overlay menu */
     .mobile-menu{
       position:fixed; inset:0; z-index:999; background:rgba(7,7,9,.97); backdrop-filter:blur(20px);
       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
       opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s var(--ease);
     }
     .mobile-menu.open{ opacity:1; visibility:visible; }
-    .mobile-menu a{ font-family:var(--font-display); font-size:2rem; font-weight:700; color:var(--ink); padding:10px; transition:color .25s; }
+    .mobile-menu a{ font-family:var(--font-display); font-size:2rem; font-weight:700; padding:10px; transition:color .25s; }
     .mobile-menu a:hover{ color:var(--accent); }
-    .mobile-menu .mm-index{ font-family:var(--font-mono); font-size:.8rem; color:var(--ink-3); margin-right:10px; }
+    .mobile-menu .mm-index{ font-family:var(--font-mono); font-size:.8rem; color:var(--ink-3); margin-right:12px; }
 
     /* ============================================================
        HERO
        ============================================================ */
-    .hero{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding-top:120px; padding-bottom:80px; }
-    .hero-inner{ max-width:880px; }
+    .hero{ min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:140px 0 90px; }
+    .hero-inner{ max-width:920px; }
 
     .status{
       display:inline-flex; align-items:center; gap:9px; font-family:var(--font-mono); font-size:.72rem;
       letter-spacing:.14em; text-transform:uppercase; color:var(--ink-2);
-      border:1px solid var(--line); background:var(--surface); padding:7px 14px; border-radius:100px; margin-bottom:30px;
+      border:1px solid var(--line); background:var(--surface); padding:7px 14px; border-radius:100px; margin-bottom:34px;
     }
-    .status .live{ width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 0 0 rgba(52,211,153,.6); animation:ping 2s var(--ease) infinite; }
-    @keyframes ping{ 0%{ box-shadow:0 0 0 0 rgba(52,211,153,.5);} 70%{ box-shadow:0 0 0 8px rgba(52,211,153,0);} 100%{ box-shadow:0 0 0 0 rgba(52,211,153,0);} }
-
-    .hero-id{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:30px; }
-    .hero-id .status{ margin-bottom:0; }
-    .avatar{ position:relative; width:92px; height:92px; flex-shrink:0; }
-    .avatar::after{ content:""; position:absolute; inset:-14px; border-radius:50%; background:radial-gradient(circle, var(--glow), transparent 70%); filter:blur(14px); opacity:.45; z-index:-1; }
-    .avatar .ring{ position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 140deg, var(--accent), var(--accent-2) 28%, transparent 56%, var(--accent)); animation:spin 7s linear infinite; }
-    .avatar .inner{ position:absolute; inset:3px; border-radius:50%; overflow:hidden; background:var(--bg-2); display:flex; align-items:center; justify-content:center; }
-    .avatar .inner img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:2; }
-    .avatar .inner .mono{ font-family:var(--font-display); font-weight:800; font-size:2rem; color:var(--accent); z-index:1; }
-    @keyframes spin{ to{ transform:rotate(360deg); } }
-
-    .hero h1{ font-size:clamp(2.8rem,8vw,5.6rem); font-weight:800; letter-spacing:-.035em; }
-    .hero .tagline{ font-size:clamp(1.15rem,2.6vw,1.7rem); color:var(--ink-2); margin:22px 0 0; font-weight:400; }
-    .typewriter{
-      font-family:var(--font-display); font-weight:700;
-      background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent;
-      border-right:2px solid var(--accent); padding-right:3px;
+    .status .live{ width:7px; height:7px; border-radius:50%; background:#34d399; animation:ping 2.4s var(--ease) infinite; }
+    @keyframes ping{
+      0%  { box-shadow:0 0 0 0 rgba(52,211,153,.5); }
+      70% { box-shadow:0 0 0 8px rgba(52,211,153,0); }
+      100%{ box-shadow:0 0 0 0 rgba(52,211,153,0); }
     }
-    .hero .intro{ color:var(--ink-2); max-width:560px; margin-top:24px; font-size:1.05rem; }
 
-    .cta-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:38px; align-items:center; }
+    .hero h1{ font-size:clamp(2.6rem,7vw,5rem); font-weight:800; letter-spacing:-.035em; }
+    .hero h1 .role-line{ display:block; color:var(--ink-2); font-size:clamp(1.5rem,3.6vw,2.6rem); font-weight:700; margin-top:14px; }
+    .hero h1 .role-line em{
+      font-style:normal;
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .hero .sub{ color:var(--ink-2); max-width:640px; margin-top:28px; font-size:1.12rem; }
+    .hero .sub strong{ color:var(--ink); font-weight:600; }
+
+    .cta-row{ display:flex; flex-wrap:wrap; gap:14px; margin-top:44px; align-items:center; }
     .btn{
-      display:inline-flex; align-items:center; gap:10px; padding:14px 26px; border-radius:100px;
+      position:relative; display:inline-flex; align-items:center; gap:10px; padding:15px 28px; border-radius:100px;
       font-family:var(--font-mono); font-size:.82rem; letter-spacing:.06em; font-weight:500; text-transform:uppercase;
-      border:1px solid transparent; transition:all .3s var(--ease); white-space:nowrap;
+      border:1px solid transparent; transition:transform .35s var(--ease-out), box-shadow .35s var(--ease-out), border-color .35s, color .35s;
+      white-space:nowrap; cursor:pointer;
     }
-    .btn i{ font-size:.9rem; transition:transform .3s var(--ease); }
-    .btn-primary{ background:var(--accent); color:var(--accent-ink); box-shadow:0 0 0 rgba(34,211,238,0); }
-    .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(34,211,238,.35); }
-    .btn-primary:hover i{ transform:translateX(3px); }
+    .btn .icon{ transition:transform .35s var(--ease-out); }
+    .btn-primary{ background:var(--accent); color:var(--accent-ink); }
+    .btn-primary:hover{ transform:translateY(-3px); box-shadow:0 14px 34px rgba(34,211,238,.3); }
+    .btn-primary:hover .icon{ transform:translateX(3px); }
     .btn-ghost{ border-color:var(--line-2); color:var(--ink); background:var(--surface); }
-    .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-3px); }
+    .btn-ghost:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-3px); box-shadow:0 0 22px rgba(34,211,238,.14); }
 
-    .socials{ display:flex; gap:12px; margin-top:40px; }
-    .social{
-      width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface);
-      display:flex; align-items:center; justify-content:center; color:var(--ink-2); font-size:1.05rem;
-      transition:all .3s var(--ease);
+    /* Terse system readout under the CTAs — quiet technical texture */
+    .hero-meta{
+      display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:56px;
+      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.04em; color:var(--ink-3);
     }
-    .social:hover{ color:var(--accent); border-color:var(--accent); transform:translateY(-4px); box-shadow:0 8px 20px rgba(34,211,238,.18); }
+    .hero-meta span b{ color:var(--ink-2); font-weight:500; }
 
-    .hero-chips{ display:flex; flex-wrap:wrap; gap:10px; margin-top:48px; }
-    .chip{
-      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.04em; color:var(--ink-2);
-      border:1px solid var(--line); background:var(--surface); padding:8px 14px; border-radius:8px;
-      display:inline-flex; align-items:center; gap:8px; transition:all .25s var(--ease);
-    }
-    .chip i{ color:var(--accent); }
-    .chip:hover{ border-color:var(--line-2); color:var(--ink); transform:translateY(-2px); }
-
-    /* hero load animation */
+    /* Hero load-in: staggered fade-up */
     [data-hero]{ opacity:0; transform:translateY(22px); }
-    body.loaded [data-hero]{ animation:heroIn .9s var(--ease-out) forwards; }
+    body.loaded [data-hero]{ animation:rise .9s var(--ease-out) forwards; }
     body.loaded [data-hero="1"]{ animation-delay:.05s; }
     body.loaded [data-hero="2"]{ animation-delay:.15s; }
     body.loaded [data-hero="3"]{ animation-delay:.25s; }
     body.loaded [data-hero="4"]{ animation-delay:.35s; }
     body.loaded [data-hero="5"]{ animation-delay:.45s; }
-    body.loaded [data-hero="6"]{ animation-delay:.55s; }
-    @keyframes heroIn{ to{ opacity:1; transform:translateY(0); } }
+    @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
 
     /* ============================================================
-       CARDS / BENTO GRID
+       ABOUT — 01 / Core Identity
        ============================================================ */
-    .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; }
-    @media(min-width:880px){ .span-2{ grid-column:span 2; } }
-
-    .card{
-      position:relative; overflow:hidden; border-radius:var(--radius);
-      background:var(--surface); border:1px solid var(--line);
-      padding:30px; transition:transform .4s var(--ease), border-color .4s var(--ease), background .4s var(--ease);
-      display:flex; flex-direction:column;
+    .identity{
+      font-size:clamp(1.2rem,2.3vw,1.55rem); line-height:1.65; max-width:900px;
+      font-family:var(--font-display); font-weight:500; letter-spacing:-.01em; margin:0;
     }
-    /* pointer spotlight */
-    .card::before{
-      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .4s var(--ease);
-      background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%), rgba(34,211,238,.10), transparent 60%);
+    .identity .hl{ color:var(--accent); }
+
+    /* ============================================================
+       SELECTED WORK — 02 / editorial case studies
+       Each case is a wide two-column article: a sticky meta rail on
+       the left (role, stack, links) and long-form architecture copy
+       on the right. Hairlines separate cases.
+       ============================================================ */
+    .case{
+      display:grid; grid-template-columns:320px 1fr; gap:64px;
+      padding:72px 0; border-top:1px solid var(--line);
     }
-    .card:hover{ transform:translateY(-5px); border-color:var(--line-2); background:var(--surface-2); }
-    .card:hover::before{ opacity:1; }
-    a.card,.card.is-link{ cursor:pointer; }
+    .case:last-of-type{ border-bottom:1px solid var(--line); }
+    /* Grid children default to min-width:auto, which lets wide content
+       (e.g. the <pre> pipeline) blow the column out on small screens. */
+    .case-rail,.case-body{ min-width:0; }
 
-    .card-arrow{ position:absolute; top:24px; right:24px; font-size:1rem; color:var(--ink-3); transition:all .35s var(--ease); }
-    .card:hover .card-arrow{ color:var(--accent); transform:translate(3px,-3px); }
-
-    .card-logo{ width:54px; height:54px; border-radius:14px; overflow:hidden; margin-bottom:20px; position:relative; border:1px solid var(--line); background:var(--surface-2); flex-shrink:0; }
-    .card-logo img{ width:100%; height:100%; object-fit:cover; position:absolute; inset:0; z-index:2; }
-    .card-logo .fallback{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--accent); font-size:1.4rem; z-index:1; }
-    .card-logo.round{ border-radius:50%; }
-
-    .icon-box{
-      width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center;
-      background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.22); color:var(--accent); font-size:1.45rem; margin-bottom:20px; flex-shrink:0;
+    /* --- Left rail --- */
+    .case-rail{ position:relative; }
+    .case-rail-inner{ position:sticky; top:110px; }
+    .case-index{
+      font-family:var(--font-mono); font-size:.74rem; letter-spacing:.2em; color:var(--ink-3);
+      display:flex; align-items:center; gap:12px; margin-bottom:22px;
     }
+    .case-index::after{ content:""; flex:1; height:1px; background:var(--line); }
+    .case-name{ font-size:1.7rem; font-weight:800; letter-spacing:-.02em; }
+    .case-tagline{ color:var(--ink-2); font-size:.98rem; margin:12px 0 0; }
 
-    .role{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin:0 0 10px; }
-    .card-title{ font-size:1.5rem; font-weight:700; margin:0 0 12px; }
-    .card-title.sm{ font-size:1.25rem; }
-    .card-text{ color:var(--ink-2); font-size:1rem; margin:0; }
+    .rail-block{ margin-top:28px; }
+    .rail-label{ font-family:var(--font-mono); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; color:var(--ink-3); margin:0 0 10px; }
+    .rail-value{ color:var(--ink); font-size:.95rem; margin:0; }
 
-    .tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
-    .tag{
-      font-family:var(--font-mono); font-size:.7rem; letter-spacing:.03em; color:var(--ink-2);
+    .stack-list{ display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+    .stack-list li{
+      font-family:var(--font-mono); font-size:.72rem; letter-spacing:.03em; color:var(--ink-2);
       background:var(--surface-2); border:1px solid var(--line); padding:5px 11px; border-radius:7px;
+      transition:border-color .3s var(--ease), color .3s var(--ease);
     }
-    .tag.accent{ color:var(--accent); border-color:rgba(34,211,238,.3); background:rgba(34,211,238,.06); }
+    .stack-list li:hover{ border-color:rgba(34,211,238,.4); color:var(--accent); }
 
-    .card-foot{ margin-top:auto; padding-top:22px; }
-    .case-link{ font-family:var(--font-mono); font-size:.78rem; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); display:inline-flex; align-items:center; gap:8px; }
-    .case-link i{ transition:transform .3s var(--ease); }
-    .card:hover .case-link i{ transform:translateX(4px); }
-
-    .card.placeholder{ border-style:dashed; background:rgba(255,255,255,.012); align-items:center; justify-content:center; text-align:center; }
-    .card.placeholder .icon-box{ background:transparent; border-color:var(--line); color:var(--ink-3); }
-    .card.placeholder .card-title{ color:var(--ink-2); }
-    .card.placeholder .card-text{ color:var(--ink-3); font-size:.92rem; }
-
-    /* row-style card (writing / cert) */
-    .card.row{ flex-direction:row; align-items:center; gap:22px; }
-    .card.row .big-icon{ font-size:2.6rem; color:var(--accent); flex-shrink:0; }
-
-    /* ---------- Timeline (education) ---------- */
-    .edu-head{ display:flex; align-items:center; gap:14px; margin-bottom:26px; }
-    .edu-head .icon-box{ margin-bottom:0; width:48px; height:48px; font-size:1.3rem; }
-    .timeline{ border-left:1.5px solid var(--line); padding-left:26px; margin-left:8px; }
-    .t-item{ position:relative; padding-bottom:26px; }
-    .t-item:last-child{ padding-bottom:0; }
-    .t-dot{ position:absolute; left:-33px; top:5px; width:10px; height:10px; border-radius:50%; background:transparent; border:2px solid var(--ink-3); }
-    .t-dot.current{ background:var(--accent); border-color:var(--accent); box-shadow:0 0 12px var(--accent); }
-    .t-title{ font-family:var(--font-display); font-weight:700; font-size:1.1rem; color:var(--ink); margin:0 0 4px; }
-    .t-title.dim{ color:var(--ink-2); }
-    .t-org{ font-family:var(--font-mono); font-size:.74rem; letter-spacing:.04em; color:var(--accent); margin:0 0 6px; }
-    .t-org.dim{ color:var(--ink-3); }
-    .t-text{ color:var(--ink-2); font-size:.92rem; margin:0; }
-
-    .subjects{ display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:18px; }
-    .subject{ font-family:var(--font-mono); font-size:.72rem; color:var(--ink-2); background:var(--surface-2); border:1px solid var(--line); padding:5px 10px; border-radius:7px; }
-
-    /* ---------- Capabilities / services compact ---------- */
-    .mini-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:16px; }
-    .mini{
-      position:relative; overflow:hidden; border-radius:var(--radius); background:var(--surface); border:1px solid var(--line);
-      padding:26px 22px; text-align:center; transition:transform .35s var(--ease), border-color .35s var(--ease), background .35s var(--ease);
+    .case-live{
+      display:inline-flex; align-items:center; gap:9px; margin-top:30px;
+      font-family:var(--font-mono); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent);
+      border-bottom:1px solid rgba(34,211,238,.3); padding-bottom:4px;
+      transition:border-color .3s var(--ease), text-shadow .3s var(--ease);
     }
-    .mini:hover{ transform:translateY(-4px); border-color:var(--line-2); background:var(--surface-2); }
-    .mini i{ font-size:1.8rem; color:var(--accent); margin-bottom:14px; }
-    .mini h3{ font-size:1.05rem; font-weight:700; }
-    .mini p{ color:var(--ink-2); font-size:.88rem; margin:8px 0 0; }
+    .case-live:hover{ border-color:var(--accent); text-shadow:0 0 14px var(--glow); }
+    .case-live .icon{ transition:transform .3s var(--ease-out); }
+    .case-live:hover .icon{ transform:translate(2px,-2px); }
+
+    /* --- Right column: problem / architecture / impact --- */
+    .case-body h4{
+      font-family:var(--font-mono); font-size:.72rem; font-weight:500; letter-spacing:.2em; text-transform:uppercase;
+      color:var(--accent); margin:0 0 14px; display:flex; align-items:center; gap:10px;
+    }
+    .case-body h4::before{ content:""; width:18px; height:1px; background:var(--accent); opacity:.6; }
+    .case-body > div + div{ margin-top:40px; }
+    .case-body p{ color:var(--ink-2); margin:0 0 14px; max-width:70ch; }
+    .case-body p strong{ color:var(--ink); font-weight:600; }
+    .case-body ul{ list-style:none; padding:0; margin:0; max-width:72ch; }
+    .case-body li{ color:var(--ink-2); padding:12px 0 12px 26px; position:relative; border-bottom:1px solid rgba(255,255,255,.05); }
+    .case-body li:last-child{ border-bottom:none; }
+    .case-body li::before{ content:"→"; position:absolute; left:0; top:12px; color:var(--accent); font-family:var(--font-mono); }
+    .case-body li strong{ color:var(--ink); font-weight:600; }
+
+    /* Impact strip: outcome metrics rendered as a bordered stat row */
+    .impact-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:20px; }
+    .impact{
+      border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:18px 16px;
+      transition:border-color .35s var(--ease), background .35s var(--ease);
+    }
+    .impact:hover{ border-color:rgba(34,211,238,.35); background:var(--surface-2); }
+    .impact .v{ font-family:var(--font-display); font-weight:800; font-size:1.2rem; color:var(--accent); line-height:1.1; }
+    .impact .l{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-top:7px; }
+
+    /* Mono "pipeline" block — used for schemas and data flows */
+    .pipeline{
+      font-family:var(--font-mono); font-size:.82rem; color:var(--ink-2);
+      background:rgba(0,0,0,.4); border:1px solid var(--line); border-radius:14px;
+      padding:20px 22px; overflow-x:auto; line-height:1.9; margin:6px 0 0; white-space:pre;
+    }
+    .pipeline .k{ color:var(--accent); }
+
+    /* Coming-soon case: dashed rail treatment + badge */
+    .badge-soon{
+      display:inline-block; font-family:var(--font-mono); font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--accent-2); border:1px dashed rgba(94,234,212,.4); padding:5px 12px; border-radius:100px; margin-bottom:16px;
+    }
+
+    /* ============================================================
+       CAPABILITIES — 03 / Technical Arsenal
+       Three tall cards with a gentle 3D tilt + pointer border-glow.
+       ============================================================ */
+    .cap-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; perspective:1200px; }
+    .cap{
+      position:relative; border-radius:var(--radius); border:1px solid var(--line); background:var(--surface);
+      padding:34px 30px; transform-style:preserve-3d; will-change:transform;
+      transition:transform .5s var(--ease-out), border-color .4s var(--ease), background .4s var(--ease);
+    }
+    /* Pointer-tracking glow, revealed on hover */
+    .cap::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%), rgba(34,211,238,.09), transparent 60%);
+      opacity:0; transition:opacity .4s var(--ease);
+    }
+    .cap:hover{ border-color:var(--line-2); background:var(--surface-2); }
+    .cap:hover::before{ opacity:1; }
+    .cap-num{ font-family:var(--font-mono); font-size:.72rem; letter-spacing:.2em; color:var(--ink-3); }
+    .cap h3{ font-size:1.3rem; font-weight:700; margin:14px 0 18px; }
+    .cap ul{ list-style:none; padding:0; margin:0; }
+    .cap li{ color:var(--ink-2); font-size:.95rem; padding:9px 0 9px 22px; position:relative; }
+    .cap li::before{ content:""; position:absolute; left:0; top:17px; width:8px; height:1.5px; background:var(--accent); }
+    /* Small mono footnote, e.g. tooling credit */
+    .cap-note{
+      margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line);
+      font-family:var(--font-mono); font-size:.7rem; letter-spacing:.05em; color:var(--ink-3);
+    }
+
+    /* ============================================================
+       FOUNDATION — 04 / education
+       ============================================================ */
+    .edu-line{
+      display:flex; align-items:flex-start; gap:22px;
+      border:1px solid var(--line); background:var(--surface); border-radius:var(--radius); padding:30px 32px;
+    }
+    .edu-line .icon-wrap{
+      width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center;
+      background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.22); color:var(--accent); font-size:1.4rem;
+      flex-shrink:0;
+    }
+    .edu-degree{ margin:0; font-size:1.15rem; color:var(--ink); font-weight:600; font-family:var(--font-display); letter-spacing:-.01em; }
+    .edu-org{ margin:8px 0 0; font-family:var(--font-mono); font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+    .edu-note{ margin:14px 0 0; font-style:italic; color:var(--ink-2); font-size:.95rem; max-width:62ch; }
+
+    /* ============================================================
+       SELECTED WRITING — 05 / editorial rows
+       Hairline-separated rows in the same editorial language as the
+       case studies: kicker, title, one-line synopsis, and a circled
+       arrow that glows on hover. No layout shift on hover.
+       ============================================================ */
+    .writing-list{ border-top:1px solid var(--line); }
+    .writing-row{
+      display:grid; grid-template-columns:1fr auto; align-items:center; gap:28px;
+      padding:36px 6px; border-bottom:1px solid var(--line);
+      transition:background .4s var(--ease), border-color .4s var(--ease);
+    }
+    .writing-row:hover{ background:var(--surface); border-color:var(--line-2); }
+    .writing-kicker{
+      font-family:var(--font-mono); font-size:.68rem; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--accent); margin:0 0 10px;
+    }
+    .writing-title{
+      font-size:clamp(1.2rem,2.4vw,1.6rem); font-weight:700; letter-spacing:-.015em; margin:0;
+      transition:color .3s var(--ease);
+    }
+    .writing-row:hover .writing-title{ color:var(--accent-2); }
+    .writing-desc{ color:var(--ink-2); font-size:.98rem; margin:10px 0 0; max-width:68ch; }
+    .writing-arrow{
+      width:46px; height:46px; border-radius:50%; border:1px solid var(--line); background:var(--surface);
+      display:flex; align-items:center; justify-content:center; color:var(--ink-2); flex-shrink:0;
+      transition:color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease), transform .35s var(--ease-out);
+    }
+    .writing-arrow .icon{ width:17px; height:17px; }
+    .writing-row:hover .writing-arrow{
+      color:var(--accent); border-color:var(--accent);
+      box-shadow:0 0 18px rgba(34,211,238,.2); transform:translate(2px,-2px);
+    }
+    /* Bottom action note: pointer to the full newsroom */
+    .writing-more{ margin:36px 0 0; color:var(--ink-2); font-size:.98rem; }
+    .writing-more a{
+      font-family:var(--font-mono); font-size:.86rem; color:var(--accent);
+      border-bottom:1px solid rgba(34,211,238,.3); padding-bottom:3px;
+      transition:border-color .3s var(--ease), text-shadow .3s var(--ease);
+    }
+    .writing-more a:hover{ border-color:var(--accent); text-shadow:0 0 14px var(--glow); }
+    @media(max-width:768px){
+      .writing-row{ grid-template-columns:1fr; gap:0; }
+      .writing-arrow{ display:none; }
+    }
 
     /* ============================================================
        CONTACT
        ============================================================ */
-    .contact-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:start; }
-    .contact-copy h2{ font-size:clamp(2.2rem,5vw,3.4rem); font-weight:800; }
-    .contact-copy p{ color:var(--ink-2); margin-top:18px; font-size:1.08rem; max-width:420px; }
-    .contact-direct{ margin-top:34px; display:flex; flex-direction:column; gap:14px; }
-    .direct-link{ display:inline-flex; align-items:center; gap:14px; color:var(--ink); font-family:var(--font-mono); font-size:.86rem; transition:color .25s; }
-    .direct-link i{ width:42px; height:42px; border-radius:50%; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; color:var(--accent); background:var(--surface); transition:all .3s var(--ease); }
-    .direct-link:hover{ color:var(--accent); }
-    .direct-link:hover i{ border-color:var(--accent); transform:translateY(-3px); }
-
-    form{ background:var(--surface); border:1px solid var(--line); border-radius:var(--radius-lg); padding:34px; }
-    .field{ margin-bottom:18px; }
-    .field label{ display:block; font-family:var(--font-mono); font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); margin-bottom:8px; }
-    input,textarea{
-      width:100%; padding:15px 16px; background:rgba(0,0,0,.35); border:1px solid var(--line); border-radius:12px;
-      color:var(--ink); font-family:var(--font-body); font-size:.98rem; transition:border-color .25s, box-shadow .25s; resize:vertical;
+    .contact{ text-align:left; }
+    .contact h2{ font-size:clamp(2.4rem,6vw,4.2rem); font-weight:800; letter-spacing:-.03em; max-width:820px; }
+    .contact .pitch{ color:var(--ink-2); margin-top:22px; font-size:1.12rem; max-width:560px; }
+    .contact-links{ display:flex; flex-wrap:wrap; gap:16px 40px; margin-top:44px; }
+    .contact-link{
+      display:inline-flex; align-items:center; gap:12px;
+      font-family:var(--font-mono); font-size:.92rem; color:var(--ink);
+      border-bottom:1px solid var(--line-2); padding-bottom:6px;
+      transition:color .3s var(--ease), border-color .3s var(--ease), text-shadow .3s var(--ease);
     }
-    input::placeholder,textarea::placeholder{ color:var(--ink-3); }
-    input:focus,textarea:focus{ outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(34,211,238,.12); }
-    .submit{ width:100%; justify-content:center; border:none; cursor:pointer; }
-    .submit.loading{ opacity:.7; pointer-events:none; }
-    #success-message{ display:none; color:var(--accent); font-family:var(--font-mono); font-size:.85rem; text-align:center; margin-top:16px; }
-
-    /* ============================================================
-       MODAL — case studies
-       ============================================================ */
-    .modal{
-      position:fixed; inset:0; z-index:100000; background:rgba(4,4,6,.75); backdrop-filter:blur(12px);
-      display:flex; align-items:center; justify-content:center; padding:24px;
-      opacity:0; visibility:hidden; transition:opacity .4s var(--ease), visibility .4s var(--ease);
-    }
-    .modal.active{ opacity:1; visibility:visible; }
-    .modal-card{
-      background:var(--bg-2); border:1px solid var(--line); border-radius:var(--radius-lg);
-      max-width:840px; width:100%; max-height:88vh; overflow-y:auto; padding:42px;
-      transform:translateY(24px) scale(.98); transition:transform .45s var(--ease-out); position:relative;
-      box-shadow:0 40px 90px rgba(0,0,0,.6);
-    }
-    .modal.active .modal-card{ transform:translateY(0) scale(1); }
-    .modal-close{
-      position:absolute; top:22px; right:22px; width:40px; height:40px; border-radius:50%;
-      background:var(--surface-2); border:1px solid var(--line); color:var(--ink); font-size:1rem;
-      display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .3s var(--ease); z-index:5;
-    }
-    .modal-close:hover{ background:var(--accent); color:var(--accent-ink); transform:rotate(90deg); }
-
-    .modal-head{ border-bottom:1px solid var(--line); padding-bottom:26px; margin-bottom:8px; padding-right:48px; }
-    .badge{ display:inline-block; font-family:var(--font-mono); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); background:rgba(34,211,238,.08); border:1px solid rgba(34,211,238,.3); padding:6px 13px; border-radius:100px; margin-bottom:18px; }
-    .modal-head h2{ font-size:clamp(1.7rem,4vw,2.3rem); font-weight:800; }
-    .modal-sub{ color:var(--ink-2); font-size:1.05rem; margin-top:10px; }
-
-    .metrics{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:28px 0; }
-    .metric{ border:1px solid var(--line); background:var(--surface); border-radius:14px; padding:16px 14px; }
-    .metric .v{ font-family:var(--font-display); font-weight:800; font-size:1.15rem; color:var(--accent); line-height:1.1; }
-    .metric .l{ font-family:var(--font-mono); font-size:.66rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); margin-top:6px; }
-
-    .modal-body h4{ font-family:var(--font-mono); font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); margin:32px 0 16px; display:flex; align-items:center; gap:10px; }
-    .modal-body h4 i{ color:var(--accent); font-size:.85rem; }
-    .modal-body p{ color:var(--ink-2); margin:0 0 14px; }
-    .modal-body ul{ list-style:none; padding:0; margin:0 0 6px; }
-    .modal-body li{ color:var(--ink-2); padding:11px 0 11px 26px; position:relative; border-bottom:1px solid rgba(255,255,255,.05); }
-    .modal-body li:last-child{ border-bottom:none; }
-    .modal-body li::before{ content:"→"; position:absolute; left:0; top:11px; color:var(--accent); font-family:var(--font-mono); }
-    .modal-body li strong{ color:var(--ink); font-weight:600; }
-
-    .schema{ font-family:var(--font-mono); font-size:.82rem; color:var(--ink-2); background:rgba(0,0,0,.4); border:1px solid var(--line); border-radius:14px; padding:20px 22px; overflow-x:auto; line-height:1.7; margin:6px 0 4px; }
-    .schema .k{ color:var(--accent); }
-
-    .callout{ background:rgba(34,211,238,.05); border:1px solid rgba(34,211,238,.18); border-left:3px solid var(--accent); border-radius:0 14px 14px 0; padding:22px 24px; margin-top:30px; }
-    .callout h4{ margin:0 0 12px; color:var(--accent); }
-    .callout p{ margin:0; font-size:.97rem; }
-
-    .modal-cta{ text-align:center; margin-top:34px; }
+    .contact-link .icon{ color:var(--accent); width:1.1em; height:1.1em; }
+    .contact-link:hover{ color:var(--accent); border-color:var(--accent); text-shadow:0 0 16px var(--glow); }
 
     /* ============================================================
        FOOTER
        ============================================================ */
-    footer{ position:relative; border-top:1px solid var(--line); overflow:hidden; padding:64px 0 40px; }
+    footer{ position:relative; border-top:1px solid var(--line); overflow:hidden; padding:54px 0 40px; }
     .footer-word{
-      position:absolute; left:50%; bottom:-4%; transform:translateX(-50%);
+      position:absolute; left:50%; bottom:-6%; transform:translateX(-50%);
       font-family:var(--font-display); font-weight:800; font-size:clamp(5rem,22vw,15rem); letter-spacing:-.04em;
       color:rgba(255,255,255,.022); white-space:nowrap; pointer-events:none; user-select:none; line-height:.8;
     }
-    .footer-top{ display:flex; flex-wrap:wrap; gap:30px; justify-content:space-between; align-items:flex-start; position:relative; }
-    .footer-brand .nav-logo{ font-size:1.6rem; margin-bottom:14px; }
-    .footer-brand p{ color:var(--ink-2); max-width:300px; font-size:.95rem; margin:0; }
-    .footer-cols{ display:flex; gap:56px; flex-wrap:wrap; }
-    .footer-col h5{ font-family:var(--font-mono); font-size:.7rem; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3); margin:0 0 16px; }
-    .footer-col a{ display:block; color:var(--ink-2); font-size:.92rem; margin-bottom:11px; transition:color .25s; }
-    .footer-col a:hover{ color:var(--accent); }
-    .footer-bottom{ display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center; margin-top:56px; padding-top:28px; border-top:1px solid var(--line); position:relative; }
-    .footer-bottom p{ color:var(--ink-3); font-size:.85rem; margin:0; font-family:var(--font-mono); }
-    .footer-bottom .socials{ margin-top:0; }
-    .footer-bottom .social{ width:40px; height:40px; font-size:.95rem; }
+    .footer-row{ display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:center; position:relative; }
+    .footer-row p{ color:var(--ink-3); font-size:.85rem; margin:0; font-family:var(--font-mono); }
+    .socials{ display:flex; gap:12px; }
+    .social{
+      width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--surface);
+      display:flex; align-items:center; justify-content:center; color:var(--ink-2);
+      transition:color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease-out), box-shadow .3s var(--ease);
+    }
+    .social .icon{ width:17px; height:17px; }
+    .social:hover{ color:var(--accent); border-color:var(--accent); transform:translateY(-4px); box-shadow:0 8px 20px rgba(34,211,238,.18); }
 
     /* ============================================================
-       SCROLL REVEAL
+       SCROLL REVEAL — subtle fade-up on entry, staggered siblings
        ============================================================ */
-    [data-reveal]{ opacity:0; transform:translateY(26px); transition:opacity .8s var(--ease-out), transform .8s var(--ease-out); }
+    [data-reveal]{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease-out), transform .9s var(--ease-out); }
     [data-reveal].is-in{ opacity:1; transform:translateY(0); }
-    .grid [data-reveal].is-in:nth-child(2){ transition-delay:.08s; }
-    .grid [data-reveal].is-in:nth-child(3){ transition-delay:.16s; }
-    .grid [data-reveal].is-in:nth-child(4){ transition-delay:.24s; }
-
-    /* ============================================================
-       CURSOR ENABLE (fine pointers only)
-       ============================================================ */
-    @media (hover:hover) and (pointer:fine){
-      body.cursor-on{ cursor:none; }
-      body.cursor-on a, body.cursor-on button, body.cursor-on input, body.cursor-on textarea, body.cursor-on .is-link{ cursor:none; }
-    }
-    @media (hover:none),(pointer:coarse){
-      .cur-dot,.cur-ring{ display:none !important; }
-    }
+    .cap-grid [data-reveal].is-in:nth-child(2){ transition-delay:.1s; }
+    .cap-grid [data-reveal].is-in:nth-child(3){ transition-delay:.2s; }
 
     /* ============================================================
        RESPONSIVE
        ============================================================ */
-    @media(max-width:880px){
-      .contact-grid{ grid-template-columns:1fr; gap:36px; }
-      .metrics{ grid-template-columns:repeat(2,1fr); }
+    @media(max-width:960px){
+      .case{ grid-template-columns:1fr; gap:36px; padding:56px 0; }
+      .case-rail-inner{ position:static; }
+      .cap-grid{ grid-template-columns:1fr; }
+      .impact-row{ grid-template-columns:repeat(2,1fr); }
     }
     @media(max-width:768px){
-      .nav-links,.nav-cta{ display:none; }
+      .nav-links{ display:none; }
       .hamburger{ display:block; }
-      section{ padding:72px 0; }
-      .sec-head{ flex-direction:column; align-items:flex-start; gap:0; margin-bottom:36px; }
+      section{ padding:80px 0; }
+      .sec-head{ flex-direction:column; align-items:flex-start; gap:0; margin-bottom:44px; }
       .sec-line{ display:none; }
-      .hero{ padding-top:130px; }
-      .card{ padding:26px; }
-      .card.row{ flex-direction:column; align-items:flex-start; gap:16px; text-align:left; }
-      .modal-card{ padding:28px 22px; }
-      .footer-bottom{ flex-direction:column; align-items:flex-start; }
+      .hero{ padding-top:120px; }
+      .footer-row{ flex-direction:column; align-items:flex-start; }
     }
 
+    /* Reduced motion: kill animation & transforms, keep content visible */
     @media (prefers-reduced-motion:reduce){
       *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
       .bg-mesh{ animation:none; }
@@ -510,415 +520,450 @@
 </head>
 
 <body>
-  <!-- Atmosphere -->
+  <!-- Atmosphere layers -->
   <div class="bg-mesh"></div>
   <div class="bg-grid"></div>
   <div class="bg-noise"></div>
 
-  <!-- Custom cursor -->
+  <!-- Custom cursor (activated by JS on fine pointers only) -->
   <div class="cur-dot" id="curDot"></div>
   <div class="cur-ring" id="curRing"></div>
 
-  <!-- Scroll progress -->
+  <!-- Scroll progress hairline -->
   <div id="progress"></div>
-
-  <!-- Preloader -->
-  <div id="pre">
-    <div class="pre-mark">Initializing<b>_</b>workspace</div>
-    <div class="pre-bar"></div>
-  </div>
 
   <!-- ===================== NAV ===================== -->
   <nav id="nav">
     <a href="#top" class="nav-logo">Aditya<span class="dot"></span></a>
-    <div class="nav-links" id="navLinks">
-      <a href="#about">About</a>
-      <a href="#projects">Work</a>
-      <a href="#experience">Ventures</a>
-      <a href="#education">Education</a>
+    <div class="nav-links">
+      <a href="#about">Identity</a>
+      <a href="#work">Work</a>
+      <a href="#capabilities">Arsenal</a>
+      <a href="#education">Foundation</a>
       <a href="#writing">Writing</a>
-      <a href="#services">Services</a>
-      <a href="#contact" class="nav-cta">Let's talk</a>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
     </div>
-    <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()"><i class="fas fa-bars" id="menuIcon"></i></button>
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false" onclick="toggleMenu()">
+      <svg class="icon" viewBox="0 0 24 24" id="menuIcon"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
   </nav>
 
-  <!-- mobile overlay -->
+  <!-- Mobile overlay -->
   <div class="mobile-menu" id="mobileMenu">
-    <a href="#about" onclick="toggleMenu()"><span class="mm-index">01</span>About</a>
-    <a href="#projects" onclick="toggleMenu()"><span class="mm-index">02</span>Work</a>
-    <a href="#experience" onclick="toggleMenu()"><span class="mm-index">03</span>Ventures</a>
-    <a href="#education" onclick="toggleMenu()"><span class="mm-index">04</span>Education</a>
+    <a href="#about" onclick="toggleMenu()"><span class="mm-index">01</span>Identity</a>
+    <a href="#work" onclick="toggleMenu()"><span class="mm-index">02</span>Work</a>
+    <a href="#capabilities" onclick="toggleMenu()"><span class="mm-index">03</span>Arsenal</a>
+    <a href="#education" onclick="toggleMenu()"><span class="mm-index">04</span>Foundation</a>
     <a href="#writing" onclick="toggleMenu()"><span class="mm-index">05</span>Writing</a>
-    <a href="#services" onclick="toggleMenu()"><span class="mm-index">06</span>Services</a>
-    <a href="#contact" onclick="toggleMenu()"><span class="mm-index">07</span>Contact</a>
+    <a href="#contact" onclick="toggleMenu()"><span class="mm-index">06</span>Contact</a>
   </div>
 
   <!-- ===================== HERO ===================== -->
   <header class="hero" id="top">
     <div class="wrap hero-inner">
-      <div class="hero-id" data-hero="1">
-        <div class="avatar">
-          <span class="ring"></span>
-          <span class="inner"><span class="mono">A</span><img src="adityapfp.png" alt="Aditya Sen Gupta" onerror="this.classList.add('img-failed')"></span>
-        </div>
-        <div class="status"><span class="live"></span> Available for select projects</div>
-      </div>
-      <h1 data-hero="2">Aditya Sen Gupta</h1>
-      <p class="tagline" data-hero="3">Engineering the future as a <span class="typewriter"></span></p>
-      <p class="intro" data-hero="4">CSE undergraduate focused on NLP &amp; AI automation. I design and ship full-stack products and scale digital ecosystems that are built to last.</p>
+      <div class="status" data-hero="1"><span class="live"></span> Available for select projects</div>
 
-      <div class="cta-row" data-hero="5">
-        <a href="#projects" class="btn btn-primary is-link">Explore work <i class="fas fa-arrow-right"></i></a>
-        <a href="ADITYA SEN GUPTA-Resume.pdf" class="btn btn-ghost is-link" download><i class="fas fa-file-arrow-down"></i> Résumé</a>
-      </div>
+      <h1 data-hero="2">
+        Aditya Sen Gupta
+        <span class="role-line"><em>AI Product Engineer</em> &amp; Systems Architect</span>
+      </h1>
 
-      <div class="socials" data-hero="5">
-        <a class="social is-link" href="https://github.com/ArhodAditya" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a class="social is-link" href="https://x.com/AdityaArhod" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-        <a class="social is-link" href="https://www.instagram.com/aditya._.sg" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        <a class="social is-link" href="https://wa.me/8801851613274" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <p class="sub" data-hero="3">
+        I don't just write code; I architect systems. I leverage modern web stacks
+        (<strong>Next.js</strong>, <strong>Supabase</strong>) and advanced AI APIs (primarily
+        <strong>Claude</strong>, alongside <strong>Gemini</strong>) to turn complex business
+        problems into fast, scalable, and revenue-generating products.
+      </p>
+
+      <div class="cta-row" data-hero="4">
+        <a href="#work" class="btn btn-primary">View Case Studies
+          <svg class="icon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-ghost">Let's Talk</a>
       </div>
 
-      <div class="hero-chips" data-hero="6">
-        <span class="chip"><i class="fas fa-code"></i> Next.js &amp; React</span>
-        <span class="chip"><i class="fas fa-database"></i> Supabase / PostgreSQL</span>
-        <span class="chip"><i class="fab fa-python"></i> Python &amp; NLP</span>
-        <span class="chip"><i class="fas fa-wand-magic-sparkles"></i> TypeScript</span>
-        <span class="chip"><i class="fas fa-bolt"></i> Workflow Automation</span>
+      <!-- Quiet system readout: current production surface -->
+      <div class="hero-meta" data-hero="5">
+        <span>stack: <b>Next.js 16 · React 19 · Supabase · Tailwind v4</b></span>
+        <span>ai: <b>Claude · Gemini · RAG</b></span>
+        <span>base: <b>Chattogram, BD</b></span>
       </div>
     </div>
   </header>
 
-  <!-- ===================== ABOUT ===================== -->
+  <!-- ===================== 01 / CORE IDENTITY ===================== -->
   <section id="about">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="lead">
-          <span class="eyebrow"><span class="num">01</span> / Profile</span>
-          <h2 class="sec-title">Core Identity</h2>
+          <span class="eyebrow">01 / Core Identity</span>
+          <h2 class="sec-title">Systems over snippets.</h2>
         </div>
         <div class="sec-line"></div>
       </div>
-      <p data-reveal style="font-size:clamp(1.2rem,2.4vw,1.6rem); line-height:1.6; max-width:860px; color:var(--ink); font-family:var(--font-display); font-weight:500; letter-spacing:-.01em;">
-        I&rsquo;m a CSE undergraduate at East Delta University focused on
-        <span style="color:var(--accent);">Natural Language Processing</span> and
-        <span style="color:var(--accent);">AI automation</span>. Beyond code, I build and scale digital ecosystems &mdash; from growing a 250k-strong fan community (now rebuilding it as <span style="color:var(--accent);">The Whites Bangladesh</span>) to optimizing supply chains for my jewelry brand &mdash; driven by the desire to build things that scale and matter.
+
+      <p class="identity" data-reveal>
+        I am a Computer Science undergraduate at East Delta University, but my real education happens in
+        production. I specialize in the intersection of <span class="hl">AI</span>,
+        <span class="hl">relational databases</span>, and <span class="hl">product design</span>.
+        I don't build generic web apps; I build solutions. Whether it's replacing expensive Shopify fees
+        with a custom Next.js/PostgreSQL architecture, rebuilding a massive sports community from the
+        ground up, or integrating LLM workflows into business operations, I focus on system design,
+        data integrity, and shipping products that matter.
       </p>
     </div>
   </section>
 
-  <!-- ===================== TECHNICAL PROJECTS ===================== -->
-  <section id="projects">
+  <!-- ===================== 02 / SELECTED WORK ===================== -->
+  <section id="work">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="lead">
-          <span class="eyebrow"><span class="num">02</span> / Selected Work</span>
-          <h2 class="sec-title">Technical Projects</h2>
-          <p class="sec-desc">Production systems engineered end to end &mdash; from relational data models to the pixels.</p>
+          <span class="eyebrow">02 / Selected Work</span>
+          <h2 class="sec-title">Case studies in architecture.</h2>
         </div>
         <div class="sec-line"></div>
       </div>
 
-      <div class="grid">
-        <!-- Maéir Trinkets — flagship case study (opens modal) -->
-        <div class="card span-2 is-link" onclick="openModal('mtModal')" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <div class="card-logo round">
-            <div class="fallback"><i class="fas fa-gem"></i></div>
-            <img src="mt.png" alt="Maéir Trinkets" onerror="this.classList.add('img-failed')">
-          </div>
-          <p class="role">Lead Full-Stack Developer</p>
-          <h3 class="card-title">Maéir Trinkets &mdash; Premium E-Commerce</h3>
-          <p class="card-text">A mobile-first Next.js storefront backed by a relational <strong>Supabase (PostgreSQL)</strong> database and Cloudinary media. Features a frictionless WhatsApp checkout, a persistent merge-safe cart, district-level shipping logic, and a bespoke admin command center &mdash; so the business runs without touching code.</p>
-          <div class="tags">
-            <span class="tag accent">Next.js (App Router)</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Supabase / Postgres</span>
-            <span class="tag">Tailwind CSS</span>
-            <span class="tag">Cloudinary</span>
-          </div>
-          <div class="card-foot">
-            <span class="case-link">Read the case study <i class="fas fa-arrow-right"></i></span>
+      <!-- ─────────── CASE 001 · MAÉIR TRINKETS ─────────── -->
+      <article class="case" data-reveal>
+        <div class="case-rail">
+          <div class="case-rail-inner">
+            <div class="case-index">001 · E-Commerce Architecture</div>
+            <h3 class="case-name">Maéir Trinkets</h3>
+            <p class="case-tagline">A zero-platform-fee luxury storefront with an AI concierge wired into live inventory.</p>
+
+            <div class="rail-block">
+              <p class="rail-label">Role</p>
+              <p class="rail-value">Co-Founder &amp; Systems Architect</p>
+            </div>
+
+            <div class="rail-block">
+              <p class="rail-label">Tech Stack</p>
+              <ul class="stack-list">
+                <li>Next.js 16 (App Router)</li>
+                <li>React 19</li>
+                <li>Supabase (PostgreSQL)</li>
+                <li>Tailwind v4</li>
+                <li>Vercel AI SDK + Gemini</li>
+                <li>Cloudinary</li>
+                <li>Framer Motion</li>
+              </ul>
+            </div>
+
+            <a class="case-live" href="https://www.maeirtrinkets.com/" target="_blank" rel="noopener">
+              Live storefront
+              <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+            </a>
           </div>
         </div>
 
-        <!-- The Whites Bangladesh — case study (opens modal) -->
-        <div class="card span-2 is-link" onclick="openModal('twsModal')" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <div class="card-logo round">
-            <div class="fallback"><i class="fas fa-futbol"></i></div>
-            <img src="https://www.twsbd.page/twsbd-logo.png" alt="The Whites Bangladesh" onerror="this.classList.add('img-failed')">
+        <div class="case-body">
+          <div>
+            <h4>The Problem</h4>
+            <p>The business needed a premium e-commerce feel with localized shipping logic, but wanted to avoid the high recurring fees and rigid structures of platforms like Shopify.</p>
           </div>
-          <p class="role">Founder &amp; Lead Full-Stack Developer</p>
-          <h3 class="card-title">The Whites Bangladesh &mdash; Fan Platform &amp; Newsroom</h3>
-          <p class="card-text">A unified home for Bangladesh&rsquo;s Real Madrid community, built on <strong>Next.js 16</strong> and a relational <strong>Supabase</strong> backend. Combines a Markdown-powered editorial newsroom, authenticated member accounts, a Fans Zone community, and an integrated merch store with a persistent cart &mdash; one cohesive, app-like product.</p>
-          <div class="tags">
-            <span class="tag accent">Next.js 16 (App Router)</span>
-            <span class="tag">TypeScript</span>
-            <span class="tag">Supabase (Auth + Postgres)</span>
-            <span class="tag">Tailwind CSS v4</span>
-            <span class="tag">Cloudinary</span>
+
+          <div>
+            <h4>The Architecture</h4>
+            <p>Decoupled a mobile-first Next.js frontend from a normalized relational Supabase backend. Built a state-managed, merge-safe cart that pipes directly into a frictionless WhatsApp checkout, reducing drop-off. Pricing lives at the product level, stock is tracked per variant and per size, and district-aware logistics compute delivery charges for every district in Bangladesh.</p>
+            <ul>
+              <li><strong>AI shopping concierge</strong> — a floating assistant built on the Vercel AI SDK and Gemini 2.5 Flash with live Supabase tool-calling: it answers real-time color, stock, and price questions from the actual inventory and can trigger the checkout flow directly from the conversation.</li>
+              <li><strong>Quota-resilient LLM orchestration</strong> — a fail-fast fallback chain (Flash → Flash-Lite), a server-side cooldown when quotas are exhausted, and hard per-message spend caps, so a free-tier 429 never becomes a customer-facing crash.</li>
+              <li><strong>Conversational WhatsApp checkout</strong> — the cart aggregates, formats, and hands the order to WhatsApp for confirmation and payment, removing multi-step checkout friction.</li>
+              <li><strong>Merge-safe persistent cart</strong> — a single cart contract shared across the storefront and admin previews, persisted to localStorage and reconciled across tabs so items are never lost.</li>
+              <li><strong>Spatial glassmorphism UI</strong> — a depth-layered hero and Framer Motion micro-interactions delivering the luxury feel the brand demanded, without sacrificing load performance.</li>
+            </ul>
           </div>
-          <div class="card-foot">
-            <span class="case-link">Read the case study <i class="fas fa-arrow-right"></i></span>
+
+          <div>
+            <h4>The Impact</h4>
+            <p>Zero platform fees, sub-second load times via Incremental Static Regeneration (ISR), and a custom admin command center — product/variant/size CRUD, an order pipeline with CSV export, review moderation, and inventory analytics — secured end-to-end with Row-Level Security (RLS).</p>
+            <div class="impact-row">
+              <div class="impact"><div class="v">৳0</div><div class="l">Platform fees</div></div>
+              <div class="impact"><div class="v">&lt;1s</div><div class="l">Loads via ISR</div></div>
+              <div class="impact"><div class="v">RLS</div><div class="l">End-to-end security</div></div>
+              <div class="impact"><div class="v">64</div><div class="l">Districts served</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─────────── CASE 002 · THE WHITES BANGLADESH ─────────── -->
+      <article class="case" data-reveal>
+        <div class="case-rail">
+          <div class="case-rail-inner">
+            <div class="case-index">002 · Digital Ecosystem</div>
+            <h3 class="case-name">The Whites Bangladesh</h3>
+            <p class="case-tagline">An independent digital home rebuilt after a 250k-strong community was lost to deplatforming — news, identity, commerce, and live match data.</p>
+
+            <div class="rail-block">
+              <p class="rail-label">Role</p>
+              <p class="rail-value">Founder &amp; Lead Product Engineer</p>
+            </div>
+
+            <div class="rail-block">
+              <p class="rail-label">Tech Stack</p>
+              <ul class="stack-list">
+                <li>Next.js 16</li>
+                <li>Supabase (Auth + Postgres)</li>
+                <li>Tailwind v4</li>
+                <li>Vercel Cron</li>
+                <li>react-markdown</li>
+                <li>Cloudinary</li>
+              </ul>
+            </div>
+
+            <a class="case-live" href="https://www.twsbd.page/" target="_blank" rel="noopener">
+              Live platform
+              <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+            </a>
           </div>
         </div>
 
-        <!-- Placeholder -->
-        <div class="card placeholder" data-reveal>
-          <div class="icon-box"><i class="fas fa-robot"></i></div>
-          <h3 class="card-title sm">NLP / AI Automation</h3>
-          <p class="card-text">Currently architecting new solutions.<br>Deployment pending.</p>
+        <div class="case-body">
+          <div>
+            <h4>The Problem</h4>
+            <p>The original "The Whites Stories" Facebook page, which had grown to a massive <strong>250k followers</strong>, was lost. The community needed a secure, independent home to prevent future platform deplatforming, alongside a targeted rebrand for the local audience.</p>
+          </div>
+
+          <div>
+            <h4>The Architecture</h4>
+            <p>Consolidated content, identity, community, and commerce into a single Next.js application. Built a Markdown-powered newsroom CMS, authenticated member accounts, and a secure merch storefront — one codebase, one auth system, one design language.</p>
+            <ul>
+              <li><strong>Autonomous match-data pipeline</strong> — Vercel Cron endpoints sync fixtures and results from live football APIs into Postgres on a daily schedule, so matchday data stays current with zero manual entry.</li>
+              <li><strong>Rich-text editorial newsroom</strong> — Markdown-authored articles rendered through react-markdown with raw-HTML and line-break support, styled by Tailwind Typography; every story gets its own shareable slug with one-tap Facebook and X share intents.</li>
+              <li><strong>Fans Zone &amp; Squad Builder</strong> — an interactive lineup builder that exports shareable matchday graphics as PNGs, generated entirely client-side, plus "Voices of the Madridistas," a moderated fan-review system.</li>
+              <li><strong>Server-rendered identity</strong> — cookie-based Supabase Auth sessions available inside React Server Components, gating member features and protected routes.</li>
+              <li><strong>Search-engine plumbing</strong> — automated sitemap and JSON-LD structured data with Google Publisher Center registration, turning the newsroom into an indexable publication rather than a feed.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>The Impact</h4>
+            <p>Reclaimed platform ownership from social media giants, creating a unified, app-like experience. The new, highly targeted "The Whites Bangladesh" community has already surged past <strong>30k+ followers</strong>, proving the resilience of the brand.</p>
+            <div class="impact-row">
+              <div class="impact"><div class="v">250k</div><div class="l">Original community</div></div>
+              <div class="impact"><div class="v">30k+</div><div class="l">Rebuilt &amp; surging</div></div>
+              <div class="impact"><div class="v">4-in-1</div><div class="l">News · Fans · Shop · Events</div></div>
+              <div class="impact"><div class="v">2×</div><div class="l">Daily cron data syncs</div></div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─────────── CASE 003 · AI PHYSICS TUTOR (IN DEVELOPMENT) ─────────── -->
+      <article class="case" data-reveal>
+        <div class="case-rail">
+          <div class="case-rail-inner">
+            <div class="case-index">003 · Applied AI</div>
+            <span class="badge-soon">Coming Soon</span>
+            <h3 class="case-name">AI-Powered Physics Tutor</h3>
+            <p class="case-tagline">RAG-graded exam answers with conceptually accurate feedback, in real time.</p>
+
+            <div class="rail-block">
+              <p class="rail-label">Role</p>
+              <p class="rail-value">AI Product Engineer</p>
+            </div>
+
+            <div class="rail-block">
+              <p class="rail-label">Tech Stack</p>
+              <ul class="stack-list">
+                <li>Next.js</li>
+                <li>Supabase (pgvector)</li>
+                <li>Claude API (Sonnet 5)</li>
+                <li>Gemini 2.5 API</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div>
+            <h4>The Architecture</h4>
+            <p>An AI tutor leveraging Retrieval-Augmented Generation (RAG). Uses pgvector to store and semantically search O-Level physics marking schemes, allowing the Claude API to grade student answers and provide targeted, conceptually accurate feedback in real time.</p>
+            <pre class="pipeline"><span class="k">marking schemes</span> → embed → <span class="k">pgvector</span> store
+<span class="k">student answer</span>  → semantic retrieval → top-k scheme points
+                → <span class="k">Claude</span> grading → targeted feedback</pre>
+          </div>
+        </div>
+      </article>
+
+      <!-- ─────────── CASE 004 · AGENTIC E-COMMERCE OPERATIONS HUB (IN DEVELOPMENT) ─────────── -->
+      <article class="case" data-reveal>
+        <div class="case-rail">
+          <div class="case-rail-inner">
+            <div class="case-index">004 · Agentic Operations</div>
+            <span class="badge-soon">Coming Soon</span>
+            <h3 class="case-name">Agentic E-Commerce Operations Hub</h3>
+            <p class="case-tagline">An internal SaaS agent with read/write database access that runs boutique e-commerce operations autonomously.</p>
+
+            <div class="rail-block">
+              <p class="rail-label">Role</p>
+              <p class="rail-value">AI Systems Architect</p>
+            </div>
+
+            <div class="rail-block">
+              <p class="rail-label">Tech Stack</p>
+              <ul class="stack-list">
+                <li>Next.js</li>
+                <li>Supabase</li>
+                <li>Claude API (Tool Use / Function Calling)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="case-body">
+          <div>
+            <h4>The Architecture</h4>
+            <p>A specialized internal SaaS tool designed to automate boutique e-commerce operations. Leveraging Claude's advanced function calling, the agent will have direct read/write access to a Supabase database to autonomously draft inventory reports, flag low-stock variants, and generate localized marketing copy based on real-time sales velocity.</p>
+            <pre class="pipeline"><span class="k">sales velocity</span> → <span class="k">Claude</span> agent (tool-use loop)
+               ├─ read / write <span class="k">Supabase</span>
+               ├─ draft inventory reports
+               ├─ flag low-stock variants
+               └─ generate localized marketing copy</pre>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 03 / TECHNICAL ARSENAL ===================== -->
+  <section id="capabilities">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="lead">
+          <span class="eyebrow">03 / Technical Arsenal</span>
+          <h2 class="sec-title">What I bring to the table.</h2>
+        </div>
+        <div class="sec-line"></div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap" data-tilt data-reveal>
+          <span class="cap-num">/ 01</span>
+          <h3>Systems Architecture</h3>
+          <ul>
+            <li>Relational Database Design (PostgreSQL)</li>
+            <li>Row-Level Security</li>
+            <li>API Design</li>
+            <li>Next.js App Router</li>
+          </ul>
+          <p class="cap-note">Developed entirely within the Anti Gravity IDE.</p>
+        </div>
+
+        <div class="cap" data-tilt data-reveal>
+          <span class="cap-num">/ 02</span>
+          <h3>AI Integration</h3>
+          <ul>
+            <li>LLM API Orchestration (Claude as primary, Gemini secondary)</li>
+            <li>Prompt Engineering</li>
+            <li>RAG (Retrieval-Augmented Generation)</li>
+            <li>Vector Databases (pgvector)</li>
+          </ul>
+        </div>
+
+        <div class="cap" data-tilt data-reveal>
+          <span class="cap-num">/ 03</span>
+          <h3>Product &amp; Growth</h3>
+          <ul>
+            <li>Technical Product Management</li>
+            <li>Supply Chain Logic</li>
+            <li>Conversational Commerce (WhatsApp checkouts)</li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== VENTURES ===================== -->
-  <section id="experience">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div class="lead">
-          <span class="eyebrow"><span class="num">03</span> / Building</span>
-          <h2 class="sec-title">Ventures &amp; Experience</h2>
-        </div>
-        <div class="sec-line"></div>
-      </div>
-
-      <div class="grid">
-        <!-- Maéir Trinkets venture -->
-        <a class="card span-2 is-link" href="https://www.maeirtrinkets.com/" target="_blank" rel="noopener" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <div class="card-logo round">
-            <div class="fallback"><i class="fas fa-gem"></i></div>
-            <img src="mt.png" alt="Maéir Trinkets" onerror="this.classList.add('img-failed')">
-          </div>
-          <p class="role">Co-Founder &amp; Operations Lead</p>
-          <h3 class="card-title">Maéir Trinkets</h3>
-          <p class="card-text">Managing international imports, supply-chain logistics, and day-to-day operations for a premium jewelry venture &mdash; and engineering the digital storefront that drives its conversion and customer experience.</p>
-        </a>
-
-        <!-- The Whites Stories / The Whites Bangladesh -->
-        <a class="card span-2 is-link" href="https://www.twsbd.page" target="_blank" rel="noopener" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <div class="card-logo">
-            <div class="fallback"><i class="fas fa-futbol"></i></div>
-            <img src="https://www.twsbd.page/twsbd-logo.png" alt="The Whites Bangladesh" onerror="this.classList.add('img-failed')">
-          </div>
-          <p class="role">Founder &amp; Managing Editor</p>
-          <h3 class="card-title">The Whites Stories</h3>
-          <p class="card-text">Grew the largest Real Madrid digital community in Bangladesh to nearly <strong>250k</strong> followers. Though the original page was lost, I&rsquo;m rebuilding it from the ground up as <em>The Whites Bangladesh</em> &mdash; already growing at a rapid pace on Facebook.</p>
-        </a>
-
-        <!-- Academic Mentor -->
-        <div class="card span-2" data-reveal>
-          <div class="icon-box"><i class="fas fa-chalkboard-user"></i></div>
-          <p class="role">Private Tutoring</p>
-          <h3 class="card-title">Academic Mentor</h3>
-          <p class="card-text">Personalized mentorship for SSC and O-Level students across core analytical and communicative disciplines.</p>
-          <div class="subjects">
-            <span class="subject">Physics</span>
-            <span class="subject">Chemistry</span>
-            <span class="subject">Mathematics</span>
-            <span class="subject">Add. Math</span>
-            <span class="subject">Computer Science</span>
-            <span class="subject">English</span>
-            <span class="subject">Biology</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== EDUCATION ===================== -->
+  <!-- ===================== 04 / FOUNDATION ===================== -->
   <section id="education">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="lead">
-          <span class="eyebrow"><span class="num">04</span> / Foundation</span>
-          <h2 class="sec-title">Academic Blueprint</h2>
+          <span class="eyebrow">04 / Foundation</span>
+          <h2 class="sec-title">Formal grounding.</h2>
         </div>
         <div class="sec-line"></div>
       </div>
 
-      <div class="grid">
-        <!-- Higher education -->
-        <div class="card" data-reveal>
-          <div class="edu-head">
-            <div class="icon-box"><i class="fas fa-graduation-cap"></i></div>
-            <h3 class="card-title sm" style="margin:0;">Higher Education</h3>
-          </div>
-          <div class="timeline">
-            <div class="t-item">
-              <span class="t-dot current"></span>
-              <p class="t-title">B.Sc. in Computer Science &amp; Eng.</p>
-              <p class="t-org">East Delta University &middot; Current</p>
-              <p class="t-text">Transferred credits from AIUB to continue my undergraduate studies.</p>
-            </div>
-            <div class="t-item">
-              <span class="t-dot"></span>
-              <p class="t-title dim">B.Sc. in Computer Science &amp; Eng.</p>
-              <p class="t-org dim">AIUB &middot; 2023&ndash;2024</p>
-              <p class="t-text">Began my undergraduate journey here &mdash; a great experience.</p>
-            </div>
-          </div>
+      <div class="edu-line" data-reveal>
+        <div class="icon-wrap">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
         </div>
-
-        <!-- Foundation -->
-        <div class="card" data-reveal>
-          <div class="edu-head">
-            <div class="icon-box"><i class="fas fa-school"></i></div>
-            <h3 class="card-title sm" style="margin:0;">Foundation</h3>
-          </div>
-          <div class="timeline">
-            <div class="t-item">
-              <span class="t-dot"></span>
-              <p class="t-title">Higher Secondary Certificate (Sci.)</p>
-              <p class="t-org">Halishahar Cantonment Public School &amp; College</p>
-              <p class="t-text">93% in Physics, Chemistry &amp; Higher Mathematics combined.</p>
-            </div>
-            <div class="t-item">
-              <span class="t-dot"></span>
-              <p class="t-title">Secondary School Certificate (Sci.)</p>
-              <p class="t-org">Chattogram Government High School</p>
-              <p class="t-text">91% across all Science group subjects combined.</p>
-            </div>
-          </div>
+        <div class="edu-copy">
+          <p class="edu-degree">B.Sc. in Computer Science &amp; Engineering</p>
+          <p class="edu-org">East Delta University (Current)</p>
+          <p class="edu-note">Transferred core foundational credits from American International University-Bangladesh (AIUB) to transition back to my home city of Chattogram.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== WRITING ===================== -->
+  <!-- ===================== 05 / SELECTED WRITING ===================== -->
   <section id="writing">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="lead">
-          <span class="eyebrow"><span class="num">05</span> / Words</span>
-          <h2 class="sec-title">Latest Writing</h2>
-          <p class="sec-desc">Match reports, tactical breakdowns, and culture pieces &mdash; I publish news and articles on <a href="https://www.twsbd.page/news" target="_blank" rel="noopener" style="color:var(--accent);">The Whites Bangladesh</a>, with longer essays on Medium.</p>
+          <span class="eyebrow">05 / Selected Writing</span>
+          <h2 class="sec-title">Words, when the code rests.</h2>
         </div>
         <div class="sec-line"></div>
       </div>
 
-      <div class="grid">
-        <a class="card span-2 row is-link" href="https://www.twsbd.page/news/real-madrids-report-card-world-cup-group-stage" target="_blank" rel="noopener" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <i class="fas fa-newspaper big-icon"></i>
+      <div class="writing-list">
+        <!-- Article 001 -->
+        <a class="writing-row" href="https://www.twsbd.page/news/giving-up-is-not-an-option-the-legacy-of-luka-modric" target="_blank" rel="noopener" data-reveal>
           <div>
-            <p class="role">Published on The Whites Bangladesh</p>
-            <h3 class="card-title sm">Real Madrid&rsquo;s Report Card: World Cup Group Stage</h3>
-            <p class="card-text">A player-by-player report card on Real Madrid&rsquo;s 2026 World Cup group-stage campaign &mdash; one of the news pieces and match analyses I publish on twsbd.page.</p>
+            <p class="writing-kicker">Editorial · The Whites Bangladesh</p>
+            <h3 class="writing-title">Giving Up Is Not An Option: The Legacy of Luka Modrić</h3>
+            <p class="writing-desc">An in-depth tactical and emotional editorial exploring the resilience, longevity, and timeless midfield mastery of Luka Modrić, capturing his definitive legacy at Real Madrid.</p>
           </div>
+          <span class="writing-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+          </span>
         </a>
 
-        <a class="card span-2 row is-link" href="https://medium.com/@adityasengupta000/the-necessary-antidote-madrids-mourinho-era-62f07814c5d1" target="_blank" rel="noopener" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <i class="fab fa-medium big-icon"></i>
+        <!-- Article 002 -->
+        <a class="writing-row" href="https://www.twsbd.page/news/the-necessary-antidote-madrids-mourinho-era" target="_blank" rel="noopener" data-reveal>
           <div>
-            <p class="role">Published on Medium</p>
-            <h3 class="card-title sm">The Necessary Antidote: Madrid&rsquo;s Mourinho Era</h3>
-            <p class="card-text">A deep dive into the tactical and cultural shift José Mourinho brought to Real Madrid &mdash; the necessary counter-force to Barcelona&rsquo;s dominance.</p>
+            <p class="writing-kicker">Tactical History · The Whites Bangladesh</p>
+            <h3 class="writing-title">The Necessary Antidote: Madrid's Mourinho Era</h3>
+            <p class="writing-desc">A comprehensive structural breakdown of the tactical and cultural shift José Mourinho brought to Real Madrid, analyzing how his tenure acted as the vital counter-force to Barcelona's dominance.</p>
           </div>
+          <span class="writing-arrow" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/></svg>
+          </span>
         </a>
       </div>
-    </div>
-  </section>
 
-  <!-- ===================== CAPABILITIES ===================== -->
-  <section id="skills" class="tight">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div class="lead">
-          <span class="eyebrow"><span class="num">06</span> / Toolkit</span>
-          <h2 class="sec-title">Technical Arsenal</h2>
-        </div>
-        <div class="sec-line"></div>
-      </div>
-      <div class="mini-grid">
-        <div class="mini" data-reveal><i class="fas fa-brain"></i><h3>NLP &amp; AI</h3></div>
-        <div class="mini" data-reveal><i class="fas fa-code"></i><h3>Full-Stack Web</h3></div>
-        <div class="mini" data-reveal><i class="fas fa-database"></i><h3>Databases &amp; SQL</h3></div>
-        <div class="mini" data-reveal><i class="fas fa-chart-line"></i><h3>Growth Strategy</h3></div>
-        <div class="mini" data-reveal><i class="fas fa-bolt"></i><h3>Automation</h3></div>
-        <div class="mini" data-reveal><i class="fas fa-network-wired"></i><h3>Logistics</h3></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== SERVICES ===================== -->
-  <section id="services" class="tight">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div class="lead">
-          <span class="eyebrow"><span class="num">07</span> / Offerings</span>
-          <h2 class="sec-title">Services</h2>
-        </div>
-        <div class="sec-line"></div>
-      </div>
-      <div class="mini-grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));">
-        <div class="mini" data-reveal><i class="fas fa-pen-to-square"></i><h3>Content Mentorship</h3><p>Strategy, engagement, and sustainable growth for creators.</p></div>
-        <div class="mini" data-reveal><i class="fas fa-laptop-code"></i><h3>Web Design</h3><p>Modern, high-conversion landing pages and portfolios.</p></div>
-        <div class="mini" data-reveal><i class="fas fa-bullhorn"></i><h3>Brand Management</h3><p>Scaling digital communities from zero to hundreds of thousands.</p></div>
-        <div class="mini" data-reveal><i class="fas fa-chalkboard-teacher"></i><h3>Academic Tutoring</h3><p>Science &amp; English for SSC and O-Level curriculums.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== CREDENTIALS ===================== -->
-  <section id="certification" class="tight">
-    <div class="wrap">
-      <div class="sec-head" data-reveal>
-        <div class="lead">
-          <span class="eyebrow"><span class="num">08</span> / Proof</span>
-          <h2 class="sec-title">Credentials</h2>
-        </div>
-        <div class="sec-line"></div>
-      </div>
-      <div class="grid">
-        <a class="card row is-link" href="Cisco_Certificate.pdf" target="_blank" rel="noopener" data-reveal>
-          <span class="card-arrow"><i class="fas fa-arrow-up-right-from-square"></i></span>
-          <i class="fas fa-certificate big-icon"></i>
-          <div>
-            <h3 class="card-title sm">IT Essentials</h3>
-            <p class="role" style="margin:6px 0 0;">Cisco Networking Academy</p>
-          </div>
-        </a>
-      </div>
+      <!-- Pointer to the full newsroom -->
+      <p class="writing-more" data-reveal>
+        More of my writing and deep dives live directly on my platform —
+        <a href="https://www.twsbd.page" target="_blank" rel="noopener">twsbd.page</a>
+      </p>
     </div>
   </section>
 
   <!-- ===================== CONTACT ===================== -->
-  <section id="contact">
+  <section id="contact" class="contact">
     <div class="wrap">
-      <div class="contact-grid">
-        <div class="contact-copy" data-reveal>
-          <span class="eyebrow"><span class="num">09</span> / Contact</span>
-          <h2>Let&rsquo;s build something that scales.</h2>
-          <p>Have a product, a brand, or a problem worth solving? I&rsquo;m always open to interesting collaborations and conversations.</p>
-          <div class="contact-direct">
-            <a class="direct-link is-link" href="https://wa.me/8801851613274" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> +880 1851 613274</a>
-            <a class="direct-link is-link" href="https://github.com/ArhodAditya" target="_blank" rel="noopener"><i class="fab fa-github"></i> github.com/ArhodAditya</a>
-          </div>
-        </div>
+      <div data-reveal>
+        <span class="eyebrow">06 / Contact</span>
+        <h2>Let's build something that scales.</h2>
+        <p class="pitch">Whether you are a startup looking to integrate AI into your product, or a brand needing a scalable web architecture, I am open to interesting collaborations.</p>
+      </div>
 
-        <form id="contact-form" action="https://formspree.io/f/xrbqozoz" method="POST" data-reveal>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" type="text" name="name" placeholder="Your name" required class="is-link">
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" name="email" placeholder="you@email.com" required class="is-link">
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="Tell me about the project..." required class="is-link"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary submit is-link" id="submitBtn">Send message <i class="fas fa-paper-plane"></i></button>
-          <p id="success-message">&#10003; Message sent &mdash; I&rsquo;ll be in touch soon.</p>
-        </form>
+      <div class="contact-links" data-reveal>
+        <a class="contact-link" href="mailto:adityasengupta000@gmail.com">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg>
+          adityasengupta000@gmail.com
+        </a>
+        <a class="contact-link" href="https://github.com/ArhodAditya" target="_blank" rel="noopener">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+          github.com/ArhodAditya
+        </a>
       </div>
     </div>
   </section>
@@ -926,241 +971,46 @@
   <!-- ===================== FOOTER ===================== -->
   <footer>
     <div class="footer-word">ADITYA</div>
-    <div class="wrap">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="#top" class="nav-logo is-link">Aditya<span class="dot"></span></a>
-          <p>Software engineer &amp; digital architect. Always learning, constantly building.</p>
-        </div>
-        <div class="footer-cols">
-          <div class="footer-col">
-            <h5>Navigate</h5>
-            <a href="#about" class="is-link">About</a>
-            <a href="#projects" class="is-link">Work</a>
-            <a href="#experience" class="is-link">Ventures</a>
-            <a href="#education" class="is-link">Education</a>
-          </div>
-          <div class="footer-col">
-            <h5>Connect</h5>
-            <a href="https://github.com/ArhodAditya" target="_blank" rel="noopener" class="is-link">GitHub</a>
-            <a href="https://x.com/AdityaArhod" target="_blank" rel="noopener" class="is-link">X / Twitter</a>
-            <a href="https://www.instagram.com/aditya._.sg" target="_blank" rel="noopener" class="is-link">Instagram</a>
-            <a href="https://wa.me/8801851613274" target="_blank" rel="noopener" class="is-link">WhatsApp</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; <span id="year">2026</span> Aditya Sen Gupta</p>
-        <div class="socials">
-          <a class="social is-link" href="https://github.com/ArhodAditya" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-          <a class="social is-link" href="https://x.com/AdityaArhod" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
-          <a class="social is-link" href="https://www.instagram.com/aditya._.sg" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-        </div>
+    <div class="wrap footer-row">
+      <p>&copy; <span id="year">2026</span> Aditya Sen Gupta — architected, not templated.</p>
+      <div class="socials">
+        <a class="social" href="https://github.com/ArhodAditya" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+        </a>
+        <a class="social" href="https://x.com/AdityaArhod" target="_blank" rel="noopener" aria-label="X / Twitter">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg>
+        </a>
+        <a class="social" href="https://www.instagram.com/aditya._.sg" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg class="icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>
+        </a>
+        <a class="social" href="https://wa.me/8801851613274" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 10c.5 2 2.5 4 4.5 4.5l1-1.5 2.5 1"/></svg>
+        </a>
       </div>
     </div>
   </footer>
-
-  <!-- ===================== MAÉIR TRINKETS — CASE STUDY MODAL ===================== -->
-  <div id="mtModal" class="modal">
-    <div class="modal-card">
-      <button class="modal-close is-link" onclick="closeModal('mtModal')" aria-label="Close"><i class="fas fa-times"></i></button>
-
-      <div class="modal-head">
-        <span class="badge">Case Study</span>
-        <h2>Maéir Trinkets</h2>
-        <p class="modal-sub">A high-performance, mobile-first storefront with a frictionless WhatsApp checkout &mdash; built on Next.js, a relational Supabase backend, and Cloudinary media.</p>
-      </div>
-
-      <div class="modal-body">
-        <p>Standard e-commerce pushes shoppers through high-friction, multi-step checkouts. Maéir Trinkets takes a <strong>conversational commerce</strong> approach instead: a glassmorphic slide-up cart calculates regional shipping, aggregates the order, and hands a cleanly formatted summary to WhatsApp for confirmation and payment &mdash; all wrapped in an editorial, app-like UI. Originally prototyped on Airtable, it was later <strong>re-architected onto a relational Supabase (PostgreSQL) schema</strong> for scalability, data integrity, and a fully custom, decoupled admin experience.</p>
-
-        <div class="metrics">
-          <div class="metric"><div class="v">~90%</div><div class="l">Mobile traffic</div></div>
-          <div class="metric"><div class="v">0</div><div class="l">Platform fees</div></div>
-          <div class="metric"><div class="v">All BD</div><div class="l">Districts served</div></div>
-          <div class="metric"><div class="v">ISR</div><div class="l">+ Row-Level Security</div></div>
-        </div>
-
-        <h4><i class="fas fa-layer-group"></i> Core Stack</h4>
-        <div class="tags">
-          <span class="tag accent">Next.js (App Router)</span>
-          <span class="tag">React + Server Components</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Tailwind CSS</span>
-          <span class="tag">Supabase (PostgreSQL)</span>
-          <span class="tag">Cloudinary</span>
-          <span class="tag">Vercel</span>
-        </div>
-
-        <h4><i class="fas fa-store"></i> Storefront Highlights</h4>
-        <ul>
-          <li><strong>Conversational WhatsApp checkout</strong> &mdash; the order is aggregated, formatted, and handed off to WhatsApp for confirmation and payment, removing traditional checkout friction.</li>
-          <li><strong>Persistent, merge-safe cart</strong> &mdash; a slide-over drawer with quantity controls, size validation, and live subtotals, persisted to <code>localStorage</code> and synced across every page so items are never lost on navigation.</li>
-          <li><strong>Automated logistics</strong> &mdash; real-time delivery charges by district (&#2547;70 within Chattogram, &#2547;140 nationwide), available to all districts of Bangladesh.</li>
-          <li><strong>Interactive 3D gallery</strong> &mdash; a custom glassmorphism modal with staggered 3D CSS transforms for exploring product imagery.</li>
-          <li><strong>Incremental Static Regeneration</strong> &mdash; catalog pages render statically and revalidate on a short interval for near-instant loads with fresh data.</li>
-        </ul>
-
-        <h4><i class="fas fa-mobile-screen"></i> Mobile-First, App-Like Experience</h4>
-        <ul>
-          <li><strong>Glassmorphic bottom navigation</strong> anchored in the thumb zone (Shop &middot; Search &middot; WhatsApp &middot; Bag) with a live cart count.</li>
-          <li><strong>iOS-style bottom sheets</strong> that slide up for Search and Bag, with grab handles and backdrop blur.</li>
-          <li><strong>Swipe-snap galleries</strong> using CSS Scroll Snap, plus shimmer skeletons and spring-style tap feedback that eliminate layout shift.</li>
-        </ul>
-
-        <h4><i class="fas fa-shield-halved"></i> Admin Command Center &mdash; /admin</h4>
-        <ul>
-          <li><strong>PIN-protected access</strong> via a hashed, HTTP-only session cookie.</li>
-          <li><strong>Full Product / Variant / Size CRUD</strong> with direct Cloudinary uploads and cleanup.</li>
-          <li><strong>Order pipeline</strong> with a status-workflow grid and one-click CSV export.</li>
-          <li><strong>Review moderation, announcement banners &amp; inventory analytics</strong> with sales totals, active orders, live product counts, and low-stock alerts.</li>
-        </ul>
-
-        <h4><i class="fas fa-diagram-project"></i> Data Architecture</h4>
-        <p>A normalized relational model with pricing at the product level and stock tracked per variant (and per size for bangles):</p>
-        <pre class="schema"><span class="k">categories</span>
-&#9492;&#9472; <span class="k">products</span>
-   &#9500;&#9472; product_images
-   &#9492;&#9472; <span class="k">variants</span>
-      &#9500;&#9472; variant_images
-      &#9492;&#9472; variant_sizes
-
-<span class="k">orders</span> &#9472; order_items
-reviews &middot; announcements &middot; newsletter_subscribers</pre>
-        <p>Row Level Security exposes only active products and approved reviews to the public, while scoped policies permit inserts such as orders and newsletter sign-ups. All privileged admin mutations run server-side with the Supabase service-role key.</p>
-
-        <div class="callout">
-          <h4><i class="fas fa-lightbulb"></i> The Engineering Solution</h4>
-          <p>The client wanted a bespoke luxury feel but refused the rigidity and monthly fees of Shopify. By decoupling a Next.js frontend from a relational Supabase backend, I delivered a lightning-fast, zero-platform-fee storefront paired with a custom dashboard that makes managing hundreds of SKUs as simple as editing a spreadsheet.</p>
-        </div>
-
-        <div class="modal-cta">
-          <a href="https://maeir-trinkets.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary is-link">Launch live project <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== THE WHITES BANGLADESH — CASE STUDY MODAL ===================== -->
-  <div id="twsModal" class="modal">
-    <div class="modal-card">
-      <button class="modal-close is-link" onclick="closeModal('twsModal')" aria-label="Close"><i class="fas fa-times"></i></button>
-
-      <div class="modal-head">
-        <span class="badge">Case Study</span>
-        <h2>The Whites Bangladesh</h2>
-        <p class="modal-sub">A unified fan platform for Bangladesh&rsquo;s Real Madrid community &mdash; newsroom, member accounts, community, and commerce in a single Next.js 16 app, backed by Supabase and Cloudinary.</p>
-      </div>
-
-      <div class="modal-body">
-        <p>The community lived across social media with no home of its own &mdash; news, merch, and membership scattered between platforms. <strong>The Whites Bangladesh</strong> consolidates all of it into one app-like product: a curated Markdown newsroom, authenticated member accounts, a Fans Zone for supporters, an events hub, and an official store with a persistent cart. It&rsquo;s a single Next.js 16 application on a relational Supabase backend &mdash; one codebase, one auth system, one design language &mdash; rather than a blog, a storefront, and a forum stitched together. It&rsquo;s the rebuild of <em>The Whites Stories</em>, a Real Madrid community that once reached nearly 250k followers, now growing again from the ground up.</p>
-
-        <div class="metrics">
-          <div class="metric"><div class="v">4-in-1</div><div class="l">News &middot; Fans &middot; Shop &middot; Events</div></div>
-          <div class="metric"><div class="v">Next 16</div><div class="l">React 19 + RSC</div></div>
-          <div class="metric"><div class="v">Markdown</div><div class="l">Newsroom CMS</div></div>
-          <div class="metric"><div class="v">Supabase</div><div class="l">Auth + Postgres + RLS</div></div>
-        </div>
-
-        <h4><i class="fas fa-layer-group"></i> Core Stack</h4>
-        <div class="tags">
-          <span class="tag accent">Next.js 16 (App Router)</span>
-          <span class="tag">React 19 + Server Components</span>
-          <span class="tag">TypeScript</span>
-          <span class="tag">Tailwind CSS v4</span>
-          <span class="tag">Supabase (Postgres + Auth)</span>
-          <span class="tag">Cloudinary</span>
-          <span class="tag">Vercel</span>
-        </div>
-
-        <h4><i class="fas fa-newspaper"></i> Editorial Newsroom</h4>
-        <ul>
-          <li><strong>Markdown-authored articles</strong> &mdash; match reports, transfer news, and tactical breakdowns written in Markdown and rendered with <code>react-markdown</code> + <code>remark-breaks</code>, styled by the Tailwind Typography plugin for clean editorial layout.</li>
-          <li><strong>Per-article routes</strong> &mdash; each story gets its own slug (<code>/news/[slug]</code>) with shareable links, dates, and category labels.</li>
-          <li><strong>Fast, fresh delivery</strong> &mdash; statically rendered pages that revalidate so the newsroom stays current without a full rebuild.</li>
-        </ul>
-
-        <h4><i class="fas fa-users"></i> Member Accounts &amp; Community</h4>
-        <ul>
-          <li><strong>Supabase Auth</strong> &mdash; cookie-based, server-rendered sessions via <code>@supabase/ssr</code>, so login state is available inside Server Components and protected routes.</li>
-          <li><strong>Fans Zone</strong> &mdash; a dedicated space for supporters to connect, with an events hub for watch parties and meetups.</li>
-        </ul>
-
-        <h4><i class="fas fa-bag-shopping"></i> Integrated Store</h4>
-        <ul>
-          <li><strong>Official merch catalog</strong> &mdash; kits, scarves, and exclusive drops with Cloudinary-backed product media.</li>
-          <li><strong>Persistent slide-in cart</strong> &mdash; items survive navigation, with a live count and a clean empty state.</li>
-        </ul>
-
-        <h4><i class="fas fa-palette"></i> Design System &amp; UX</h4>
-        <ul>
-          <li><strong>Light / dark theming</strong> via <code>next-themes</code>, with <code>lucide-react</code> iconography and <code>tw-animate-css</code> micro-interactions.</li>
-          <li><strong>Mobile-first, app-like navigation</strong> built for fans browsing primarily on phones.</li>
-        </ul>
-
-        <h4><i class="fas fa-diagram-project"></i> Data Architecture</h4>
-        <p>A normalized relational model on Supabase, with auth-linked profiles and content, commerce, and community as separate domains:</p>
-        <pre class="schema"><span class="k">profiles</span> &#9472; auth.users
-
-<span class="k">articles</span>
-&#9492;&#9472; categories &middot; cover media
-
-<span class="k">products</span>
-&#9492;&#9472; product_images
-
-<span class="k">orders</span> &#9472; order_items
-events &middot; fans_zone</pre>
-        <p>Row Level Security exposes only published articles and active products to the public, while authenticated policies gate member actions. Privileged mutations run server-side with the Supabase service role.</p>
-
-        <div class="callout">
-          <h4><i class="fas fa-lightbulb"></i> The Engineering Solution</h4>
-          <p>The easy path was a Facebook page for content, Shopify for merch, and a separate blog &mdash; three tools, three bills, three logins, no ownership. Instead I consolidated content, identity, community, and commerce into a single Next.js 16 app on one Supabase backend: one codebase, one design language, full control of the data, and zero per-platform fees.</p>
-        </div>
-
-        <div class="modal-cta">
-          <a href="https://www.twsbd.page/" target="_blank" rel="noopener" class="btn btn-primary is-link">Launch live project <i class="fas fa-arrow-up-right-from-square"></i></a>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <!-- ===================== SCRIPTS ===================== -->
   <script>
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const finePointer  = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    /* ---------- Preloader ---------- */
-    function revealSite(){
-      const pre = document.getElementById('pre');
-      pre.classList.add('hide');
-      document.body.classList.add('loaded');
-    }
-    window.addEventListener('load', () => setTimeout(revealSite, reduceMotion ? 200 : 1300));
-    setTimeout(revealSite, 4000); // safety fallback
+    /* ---------- Hero entrance ---------- */
+    // The staggered fade-up starts once the page is ready.
+    window.addEventListener('load', () => document.body.classList.add('loaded'));
+    setTimeout(() => document.body.classList.add('loaded'), 2500); // safety fallback
 
     /* ---------- Footer year ---------- */
     document.getElementById('year').textContent = new Date().getFullYear();
 
     /* ---------- Mobile menu ---------- */
     function toggleMenu(){
-      const m = document.getElementById('mobileMenu');
-      const icon = document.getElementById('menuIcon');
-      const open = m.classList.toggle('open');
-      icon.classList.toggle('fa-bars', !open);
-      icon.classList.toggle('fa-times', open);
+      const menu = document.getElementById('mobileMenu');
+      const btn = document.querySelector('.hamburger');
+      const open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
       document.body.style.overflow = open ? 'hidden' : '';
     }
-
-    /* ---------- Modal ---------- */
-    function openModal(id){ document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
-    function closeModal(id){ document.getElementById(id).classList.remove('active'); document.body.style.overflow=''; }
-    /* Click-outside + Escape dismissal for every modal */
-    document.querySelectorAll('.modal').forEach(m => {
-      m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
-    });
-    document.addEventListener('keydown', e => {
-      if(e.key === 'Escape') document.querySelectorAll('.modal.active').forEach(m => closeModal(m.id));
-    });
 
     /* ---------- Scroll progress + nav state ---------- */
     const nav = document.getElementById('nav');
@@ -1168,103 +1018,80 @@ events &middot; fans_zone</pre>
     function onScroll(){
       const st = window.scrollY;
       const h = document.documentElement.scrollHeight - window.innerHeight;
-      progress.style.width = (h > 0 ? (st/h)*100 : 0) + '%';
+      progress.style.width = (h > 0 ? (st / h) * 100 : 0) + '%';
       nav.classList.toggle('scrolled', st > 40);
     }
     window.addEventListener('scroll', onScroll, { passive:true });
     onScroll();
 
-    /* ---------- Scrollspy ---------- */
+    /* ---------- Scrollspy: highlight the section in view ---------- */
     const navLinkEls = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
     const spyTargets = navLinkEls.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     if('IntersectionObserver' in window && spyTargets.length){
       const spy = new IntersectionObserver(entries => {
         entries.forEach(en => {
           if(en.isIntersecting){
-            navLinkEls.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#'+en.target.id));
+            navLinkEls.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
           }
         });
       }, { rootMargin:'-45% 0px -50% 0px' });
       spyTargets.forEach(t => spy.observe(t));
     }
 
-    /* ---------- Scroll reveal ---------- */
+    /* ---------- Scroll reveal: fade-up once per element ---------- */
     const revealEls = document.querySelectorAll('[data-reveal]');
     if('IntersectionObserver' in window){
       const ro = new IntersectionObserver(entries => {
-        entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('is-in'); ro.unobserve(en.target); } });
-      }, { threshold:0.12, rootMargin:'0px 0px -8% 0px' });
+        entries.forEach(en => {
+          if(en.isIntersecting){ en.target.classList.add('is-in'); ro.unobserve(en.target); }
+        });
+      }, { threshold:0.1, rootMargin:'0px 0px -8% 0px' });
       revealEls.forEach(el => ro.observe(el));
-    } else { revealEls.forEach(el => el.classList.add('is-in')); }
-
-    /* ---------- Card spotlight ---------- */
-    document.querySelectorAll('.card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100)+'%');
-        card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100)+'%');
-      });
-    });
-
-    /* ---------- Typewriter ---------- */
-    const words = ["Software Engineer","Digital Architect","Tech Entrepreneur","AI & NLP Developer"];
-    let wi=0, ci=0, deleting=false;
-    const tw = document.querySelector('.typewriter');
-    function typeLoop(){
-      if(!tw) return;
-      const w = words[wi];
-      tw.textContent = deleting ? w.substring(0, ci-1) : w.substring(0, ci+1);
-      ci += deleting ? -1 : 1;
-      let speed = deleting ? 45 : 95;
-      if(!deleting && ci === w.length){ speed = 2200; deleting = true; }
-      else if(deleting && ci === 0){ deleting = false; wi = (wi+1)%words.length; speed = 450; }
-      setTimeout(typeLoop, speed);
+    } else {
+      revealEls.forEach(el => el.classList.add('is-in'));
     }
-    document.addEventListener('DOMContentLoaded', typeLoop);
 
-    /* ---------- Custom cursor ---------- */
+    /* ---------- Gentle 3D tilt on capability cards ----------
+       Max ±4° rotation, eased back to flat on leave. Skipped on
+       touch devices and when the user prefers reduced motion. */
+    if(finePointer && !reduceMotion){
+      document.querySelectorAll('[data-tilt]').forEach(card => {
+        const MAX = 4; // degrees
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const px = (e.clientX - r.left) / r.width  - .5; // -0.5 … 0.5
+          const py = (e.clientY - r.top)  / r.height - .5;
+          card.style.transform = `rotateX(${(-py * MAX).toFixed(2)}deg) rotateY(${(px * MAX).toFixed(2)}deg) translateY(-2px)`;
+          // Feed the pointer position to the CSS border-glow gradient.
+          card.style.setProperty('--mx', ((px + .5) * 100) + '%');
+          card.style.setProperty('--my', ((py + .5) * 100) + '%');
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    /* ---------- Custom cursor (fine pointers only) ---------- */
     if(finePointer && !reduceMotion){
       document.body.classList.add('cursor-on');
       const dot = document.getElementById('curDot');
       const ring = document.getElementById('curRing');
-      let rx=0, ry=0, tx=0, ty=0;
+      let rx = 0, ry = 0, tx = 0, ty = 0;
       window.addEventListener('mousemove', e => {
         tx = e.clientX; ty = e.clientY;
-        dot.style.left = tx+'px'; dot.style.top = ty+'px';
+        dot.style.left = tx + 'px'; dot.style.top = ty + 'px';
       });
+      // The ring trails the dot with a smooth lerp.
       (function follow(){
-        rx += (tx-rx)*0.18; ry += (ty-ry)*0.18;
-        ring.style.left = rx+'px'; ring.style.top = ry+'px';
+        rx += (tx - rx) * 0.16; ry += (ty - ry) * 0.16;
+        ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
         requestAnimationFrame(follow);
       })();
-      const hoverSel = 'a, button, input, textarea, .is-link, .card';
-      document.querySelectorAll(hoverSel).forEach(el => {
+      // Grow the ring over anything interactive.
+      document.querySelectorAll('a, button, .cap').forEach(el => {
         el.addEventListener('mouseenter', () => ring.classList.add('active'));
         el.addEventListener('mouseleave', () => ring.classList.remove('active'));
       });
     }
-
-    /* ---------- Contact form ---------- */
-    const form = document.getElementById('contact-form');
-    const success = document.getElementById('success-message');
-    const submitBtn = document.getElementById('submitBtn');
-    form.addEventListener('submit', async e => {
-      e.preventDefault();
-      submitBtn.classList.add('loading');
-      submitBtn.innerHTML = 'Sending&hellip;';
-      try{
-        const res = await fetch(form.action, { method:'POST', body:new FormData(form), headers:{ Accept:'application/json' } });
-        if(res.ok){
-          form.reset(); success.style.display='block';
-          submitBtn.innerHTML = 'Sent &#10003;';
-          setTimeout(() => { success.style.display='none'; submitBtn.innerHTML = 'Send message <i class="fas fa-paper-plane"></i>'; submitBtn.classList.remove('loading'); }, 4000);
-        } else { throw new Error(); }
-      }catch(err){
-        submitBtn.classList.remove('loading');
-        submitBtn.innerHTML = 'Try again';
-        setTimeout(() => { submitBtn.innerHTML = 'Send message <i class="fas fa-paper-plane"></i>'; }, 2500);
-      }
-    });
   </script>
 </body>
 </html>
