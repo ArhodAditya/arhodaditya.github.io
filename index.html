@@ -6,7 +6,7 @@
   Quick edits
   • Social links & email ...... search for "SOCIAL_LINKS" (script at the bottom)
   • CV ........................ replace "ADITYA SEN GUPTA-Resume.pdf" (keep the same file name)
-  • Project screenshots ....... assets/*.jpg (desktop 1200×750, phone 440×952)
+  • Project screenshots ....... maeir-*.jpg / tws-*.jpg in the root (desktop 1200×750, phone 440×952)
   • Colours ................... CSS custom properties under "Design tokens"
 -->
 <html lang="en" data-theme="dark">
@@ -29,7 +29,7 @@
 
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#05060B">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFB547'/%3E%3Cstop offset='.55' stop-color='%23FF6B3D'/%3E%3Cstop offset='1' stop-color='%23FF3D8B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2305060B'/%3E%3Cpath d='M16 4.5 26 10.25v11.5L16 27.5 6 21.75v-11.5Z' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M12 20.5 16 11l4 9.5M13.5 17h5' fill='none' stroke='%23F3F5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='.55' stop-color='%230EA5E9'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2305060B'/%3E%3Cpath d='M16 4.5 26 10.25v11.5L16 27.5 6 21.75v-11.5Z' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M12 20.5 16 11l4 9.5M13.5 17h5' fill='none' stroke='%23F3F5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 
   <script>
     /* Theme: dark by default; apply a saved light choice before first paint so there is no flash. */
@@ -49,10 +49,11 @@
 
   <style>
     /* ==========================================================================
-       Design tokens — "Dusk console"
-       The palette comes from the sunset in the portrait: a solar gradient
-       (amber → flare → magenta) over deep space, with ice-cyan for HUD lines.
-       Green = live / available, amber = in progress.
+       Design tokens — sky blue console
+       Dark (default): luminous sky #38BDF8, electric sky #0EA5E9 and cobalt /
+       azure #3B82F6 / #60A5FA over near-black, with light sky for HUD lines.
+       Light: deeper sky #0284C7 / #0369A1 with soft #E0F2FE tints.
+       Green = live / available, ice blue (slate in light) = in progress.
        ========================================================================== */
     @property --angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 
@@ -66,28 +67,30 @@
       --ink: #F3F5FA;
       --ink-2: #AEB6C8;
       --ink-3: #7A8499;
-      --hud: #6EF2FF;
-      --amber: #FFB547;
-      --flare: #FF6B3D;
-      --magenta: #FF3D8B;
+      --hud: #7DD3FC;
+      --sky: #38BDF8;
+      --electric: #0EA5E9;
+      --cobalt: #3B82F6;
+      --azure: #60A5FA;
+      --glow-rgb: 56, 189, 248;
       --live: #3CF5A0;
       --live-ink: #3CF5A0;
       --live-ring: rgba(60, 245, 160, .45);
-      --build: #FFB547;
-      --solar-fill: linear-gradient(100deg, #FFB547 0%, #FF6B3D 50%, #FF3D8B 100%);
-      --solar-text: linear-gradient(100deg, #FFC46B 0%, #FF6B3D 45%, #FF3D8B 75%, #FFB547 100%);
-      --on-solar: #0B0A10;
+      --build: #BAE6FD;
+      --accent-fill: linear-gradient(100deg, #38BDF8 0%, #0EA5E9 50%, #3B82F6 100%);
+      --accent-text: linear-gradient(100deg, #38BDF8 0%, #0EA5E9 35%, #3B82F6 65%, #60A5FA 100%);
+      --on-accent: #03111F;
       --header-bg: rgba(9, 11, 20, .66);
       --chip-bg: rgba(255, 255, 255, .03);
       --tile-bg: rgba(255, 255, 255, .025);
       --sheen: rgba(255, 255, 255, .05);
       --grid-line: rgba(148, 163, 196, .065);
-      --grid-spot: rgba(110, 242, 255, .32);
-      --floor-line: rgba(255, 128, 84, .26);
-      --aurora-1: rgba(255, 107, 61, .20);
-      --aurora-2: rgba(255, 61, 139, .14);
-      --aurora-3: rgba(110, 242, 255, .10);
-      --glow-color: rgba(255, 120, 70, .13);
+      --grid-spot: rgba(125, 211, 252, .32);
+      --floor-line: rgba(56, 189, 248, .24);
+      --aurora-1: rgba(56, 189, 248, .18);
+      --aurora-2: rgba(59, 130, 246, .16);
+      --aurora-3: rgba(14, 165, 233, .10);
+      --glow-color: rgba(56, 189, 248, .12);
       --noise-opacity: .06;
       --shadow: 0 40px 80px -48px rgba(0, 0, 0, .9);
 
@@ -101,9 +104,9 @@
       --ease: cubic-bezier(.2, .7, .2, 1);
       --ease-out: cubic-bezier(.16, 1, .3, 1);
 
-      /* Hand cursor everywhere; the solar hand marks anything clickable. */
+      /* Hand cursor everywhere; the sky blue hand marks anything clickable. */
       --cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cg transform='translate(2 2)' stroke='%2305060B' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23F3F5FA' stroke-width='1.6' d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15z'/%3E%3Cpath fill='none' stroke-width='1.2' d='M10 9v4M14 10v3M18 11v2'/%3E%3C/g%3E%3C/svg%3E") 11 4, pointer;
-      --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FFB547'/%3E%3Cstop offset='.55' stop-color='%23FF6B3D'/%3E%3Cstop offset='1' stop-color='%23FF3D8B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(2 2)' stroke='%2305060B' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='url(%23h)' stroke-width='1.6' d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15z'/%3E%3Cpath fill='none' stroke-width='1.2' d='M10 9v4M14 10v3M18 11v2'/%3E%3C/g%3E%3C/svg%3E") 11 4, pointer;
+      --cursor-active: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 28 28'%3E%3Cdefs%3E%3ClinearGradient id='h' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='.55' stop-color='%230EA5E9'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg transform='translate(2 2)' stroke='%2305060B' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='url(%23h)' stroke-width='1.6' d='M6 14V4a2 2 0 0 1 4 0v5a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v1a2 2 0 0 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15z'/%3E%3Cpath fill='none' stroke-width='1.2' d='M10 9v4M14 10v3M18 11v2'/%3E%3C/g%3E%3C/svg%3E") 11 4, pointer;
     }
 
     :root[data-theme="light"] {
@@ -116,26 +119,28 @@
       --ink: #0A0F1E;
       --ink-2: #444D63;
       --ink-3: #5F6880;
-      --hud: #0E7490;
-      --amber: #D97706;
-      --flare: #E2481F;
-      --magenta: #D6246E;
+      --hud: #0369A1;
+      --sky: #0369A1;
+      --electric: #0284C7;
+      --cobalt: #1D4ED8;
+      --azure: #2563EB;
+      --glow-rgb: 2, 132, 199;
       --live: #059669;
       --live-ink: #047857;
       --live-ring: rgba(5, 150, 105, .35);
-      --build: #D97706;
-      --solar-text: linear-gradient(100deg, #C25E00 0%, #D9431B 45%, #C21A62 75%, #C25E00 100%);
+      --build: #64748B;
+      --accent-text: linear-gradient(100deg, #0284C7 0%, #0369A1 40%, #1D4ED8 75%, #0284C7 100%);
       --header-bg: rgba(255, 255, 255, .72);
-      --chip-bg: rgba(15, 23, 42, .03);
+      --chip-bg: rgba(224, 242, 254, .55);
       --tile-bg: rgba(255, 255, 255, .7);
       --sheen: rgba(255, 255, 255, 0);
       --grid-line: rgba(15, 23, 42, .055);
-      --grid-spot: rgba(14, 116, 144, .30);
-      --floor-line: rgba(14, 116, 144, .22);
-      --aurora-1: rgba(255, 150, 90, .24);
-      --aurora-2: rgba(255, 80, 150, .12);
-      --aurora-3: rgba(40, 190, 220, .16);
-      --glow-color: rgba(255, 140, 80, .14);
+      --grid-spot: rgba(3, 105, 161, .28);
+      --floor-line: rgba(3, 105, 161, .20);
+      --aurora-1: rgba(56, 189, 248, .22);
+      --aurora-2: rgba(59, 130, 246, .12);
+      --aurora-3: rgba(186, 230, 253, .55);
+      --glow-color: rgba(14, 165, 233, .12);
       --noise-opacity: .035;
       --shadow: 0 30px 70px -44px rgba(15, 23, 42, .35);
     }
@@ -177,7 +182,7 @@
     button { font: inherit; color: inherit; }
     strong { font-weight: 700; }
 
-    ::selection { background: rgba(255, 107, 61, .38); color: var(--ink); }
+    ::selection { background: rgba(var(--glow-rgb),.38); color: var(--ink); }
     :focus-visible { outline: 2px solid var(--hud); outline-offset: 3px; }
     main:focus { outline: none; }
 
@@ -202,8 +207,8 @@
       z-index: 100;
       padding: 10px 14px;
       border-radius: 10px;
-      background: var(--solar-fill);
-      color: var(--on-solar);
+      background: var(--accent-fill);
+      color: var(--on-accent);
       font-weight: 700;
       text-decoration: none;
     }
@@ -226,7 +231,7 @@
     .hud-ice { color: var(--hud); }
 
     .grad {
-      background: var(--solar-text);
+      background: var(--accent-text);
       background-size: 200% 100%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -272,7 +277,7 @@
       z-index: 2;
       padding: 1px;
       border-radius: inherit;
-      background: conic-gradient(from var(--angle), transparent 0deg, var(--amber) 50deg, var(--magenta) 110deg, var(--hud) 170deg, transparent 230deg, transparent 360deg);
+      background: conic-gradient(from var(--angle), transparent 0deg, var(--sky) 50deg, var(--cobalt) 110deg, var(--hud) 170deg, transparent 230deg, transparent 360deg);
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       -webkit-mask-composite: xor;
       mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -349,8 +354,8 @@
     .progress span {
       display: block;
       height: 100%;
-      background: var(--solar-fill);
-      box-shadow: 0 0 12px rgba(255, 107, 61, .7);
+      background: var(--accent-fill);
+      box-shadow: 0 0 12px rgba(var(--glow-rgb),.7);
       transform: scaleX(0);
       transform-origin: 0 50%;
     }
@@ -379,12 +384,12 @@
       transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease);
     }
     .btn .icon { width: 18px; height: 18px; transition: transform .3s var(--ease); }
-    .btn-solar {
-      background: var(--solar-fill);
-      color: var(--on-solar);
-      box-shadow: 0 14px 34px -14px rgba(255, 107, 61, .75), inset 0 1px 0 rgba(255, 255, 255, .4);
+    .btn-accent {
+      background: var(--accent-fill);
+      color: var(--on-accent);
+      box-shadow: 0 14px 34px -14px rgba(var(--glow-rgb),.75), inset 0 1px 0 rgba(255, 255, 255, .4);
     }
-    .btn-solar::after {
+    .btn-accent::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -392,9 +397,9 @@
       transform: translateX(-120%);
       transition: transform .8s var(--ease);
     }
-    .btn-solar:hover { box-shadow: 0 18px 46px -12px rgba(255, 107, 61, .9), inset 0 1px 0 rgba(255, 255, 255, .4); }
-    .btn-solar:hover::after { transform: translateX(120%); }
-    .btn-solar:hover .i-go { transform: translateX(4px); }
+    .btn-accent:hover { box-shadow: 0 18px 46px -12px rgba(var(--glow-rgb),.9), inset 0 1px 0 rgba(255, 255, 255, .4); }
+    .btn-accent:hover::after { transform: translateX(120%); }
+    .btn-accent:hover .i-go { transform: translateX(4px); }
     .btn-ghost {
       background: var(--panel);
       border-color: var(--line-2);
@@ -457,7 +462,7 @@
       white-space: nowrap;
       text-decoration: none;
     }
-    .brand-mark { width: 30px; height: 30px; flex: none; color: var(--ink); filter: drop-shadow(0 0 8px rgba(255, 107, 61, .35)); }
+    .brand-mark { width: 30px; height: 30px; flex: none; color: var(--ink); filter: drop-shadow(0 0 8px rgba(var(--glow-rgb),.35)); }
 
     .nav-links { display: none; }
     .nav-links a {
@@ -479,8 +484,8 @@
       width: 16px; height: 2px;
       margin-left: -8px;
       border-radius: 2px;
-      background: var(--solar-fill);
-      box-shadow: 0 0 10px rgba(255, 107, 61, .8);
+      background: var(--accent-fill);
+      box-shadow: 0 0 10px rgba(var(--glow-rgb),.8);
       transform: scaleX(0);
       transition: transform .3s var(--ease);
     }
@@ -531,7 +536,7 @@
       transition: opacity .5s var(--ease-out), transform .5s var(--ease-out), color .2s var(--ease);
       transition-delay: calc(var(--i, 0) * 60ms + 80ms);
     }
-    .menu-links a:hover { color: var(--amber); }
+    .menu-links a:hover { color: var(--sky); }
     html.menu-open .menu-links a { opacity: 1; transform: none; }
     .menu-num { font-family: var(--font-mono); font-size: .78rem; font-weight: 600; letter-spacing: .08em; color: var(--hud); }
     .menu-foot { margin-top: auto; padding-top: 28px; display: grid; gap: 18px; }
@@ -580,15 +585,15 @@
     }
     .name-line { display: block; }
     .name-line-2 { position: relative; isolation: isolate; }
-    .name-solar {
+    .name-accent {
       display: inline-block;
       padding-bottom: .08em;
-      background: var(--solar-text);
+      background: var(--accent-text);
       background-size: 220% 100%;
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      filter: drop-shadow(0 0 28px rgba(255, 107, 61, .28));
+      filter: drop-shadow(0 0 28px rgba(var(--glow-rgb),.28));
     }
     .name-ghost {
       position: absolute;
@@ -619,8 +624,8 @@
       width: .55em; height: 1.05em;
       margin-left: 3px;
       vertical-align: -.16em;
-      background: var(--amber);
-      box-shadow: 0 0 10px var(--amber);
+      background: var(--sky);
+      box-shadow: 0 0 10px var(--sky);
       animation: blink 1s steps(1) infinite;
     }
 
@@ -640,7 +645,7 @@
       color: var(--ink-2);
       transition: color .2s var(--ease), border-color .2s var(--ease), box-shadow .2s var(--ease), transform .2s var(--ease);
     }
-    .social-icon:hover { color: var(--amber); border-color: var(--amber); box-shadow: 0 0 22px -8px var(--amber); transform: translateY(-2px); }
+    .social-icon:hover { color: var(--sky); border-color: var(--sky); box-shadow: 0 0 22px -8px var(--sky); transform: translateY(-2px); }
     .social-icon .icon { width: 18px; height: 18px; }
 
     /* Holographic portrait */
@@ -649,7 +654,7 @@
       position: absolute;
       inset: 6% 0 -4% 6%;
       z-index: -2;
-      background: radial-gradient(closest-side, rgba(255, 107, 61, .45), rgba(255, 61, 139, .16) 55%, transparent);
+      background: radial-gradient(closest-side, rgba(var(--glow-rgb),.45), rgba(59, 130, 246,.16) 55%, transparent);
     }
     .holo-orbit {
       position: absolute;
@@ -657,7 +662,7 @@
       z-index: -1;
       width: 108%;
       aspect-ratio: 1;
-      border: 1px dashed rgba(110, 242, 255, .28);
+      border: 1px dashed rgba(125, 211, 252,.28);
       border-radius: 50%;
       transform: translate(-50%, -50%);
       animation: orbit 36s linear infinite;
@@ -668,7 +673,7 @@
       width: 9px; height: 9px;
       border-radius: 50%;
     }
-    .holo-orbit::before { top: 50%; left: -5px; background: var(--amber); box-shadow: 0 0 14px var(--amber); }
+    .holo-orbit::before { top: 50%; left: -5px; background: var(--sky); box-shadow: 0 0 14px var(--sky); }
     .holo-orbit::after { top: 12%; right: 12%; width: 6px; height: 6px; background: var(--hud); box-shadow: 0 0 12px var(--hud); }
 
     .holo-frame {
@@ -678,7 +683,7 @@
       border: 1px solid var(--line-2);
       border-radius: 26px;
       background: #090B12;
-      box-shadow: 0 50px 100px -50px rgba(255, 107, 61, .55), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+      box-shadow: 0 50px 100px -50px rgba(var(--glow-rgb),.55), 0 0 0 1px rgba(255, 255, 255, .04) inset;
       transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
       transition: transform .25s var(--ease);
     }
@@ -702,12 +707,12 @@
       left: 0; right: 0; top: 0;
       z-index: 1;
       height: 22%;
-      background: linear-gradient(180deg, transparent, rgba(110, 242, 255, .08) 70%, rgba(110, 242, 255, .36) 98%, transparent);
+      background: linear-gradient(180deg, transparent, rgba(125, 211, 252,.08) 70%, rgba(125, 211, 252,.36) 98%, transparent);
       mix-blend-mode: screen;
       pointer-events: none;
       animation: scan 6s cubic-bezier(.45, 0, .2, 1) infinite;
     }
-    .holo-corner { position: absolute; z-index: 2; width: 22px; height: 22px; border: 0 solid #6EF2FF; filter: drop-shadow(0 0 6px rgba(110, 242, 255, .7)); }
+    .holo-corner { position: absolute; z-index: 2; width: 22px; height: 22px; border: 0 solid #7DD3FC; filter: drop-shadow(0 0 6px rgba(125, 211, 252,.7)); }
     .c-tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
     .c-tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
     .c-bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
@@ -757,7 +762,7 @@
     .holo-tag-a { top: 10%; left: -9%; }
     .holo-tag-b { bottom: 11%; right: -6%; animation-delay: -3s; }
 
-    /* Horizon floor — the sunset line from the portrait, rendered as a grid */
+    /* Horizon floor — a glowing sky blue horizon line over a perspective grid */
     .horizon {
       position: absolute;
       left: 0; right: 0; bottom: 0;
@@ -774,8 +779,8 @@
       position: absolute;
       left: 0; right: 0; top: 0;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--amber) 25%, var(--flare) 50%, var(--magenta) 75%, transparent);
-      box-shadow: 0 0 36px 6px rgba(255, 107, 61, .35);
+      background: linear-gradient(90deg, transparent, var(--sky) 25%, var(--electric) 50%, var(--cobalt) 75%, transparent);
+      box-shadow: 0 0 36px 6px rgba(var(--glow-rgb),.35);
       opacity: .8;
     }
     .floor {
@@ -795,7 +800,7 @@
       margin-top: clamp(56px, 8vw, 96px);
       overflow: hidden;
       border-block: 1px solid var(--line);
-      background: linear-gradient(90deg, rgba(255, 107, 61, .07), rgba(110, 242, 255, .05));
+      background: linear-gradient(90deg, rgba(var(--glow-rgb),.07), rgba(125, 211, 252,.05));
       -webkit-backdrop-filter: blur(6px);
       backdrop-filter: blur(6px);
       -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -817,7 +822,7 @@
       color: var(--ink-2);
       white-space: nowrap;
     }
-    .marquee-list li::after { content: "✦" / ""; color: var(--amber); text-shadow: 0 0 10px var(--amber); }
+    .marquee-list li::after { content: "✦" / ""; color: var(--sky); text-shadow: 0 0 10px var(--sky); }
 
     @media (min-width: 1024px) {
       .hero-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); }
@@ -857,7 +862,7 @@
       flex: 1;
       height: 1px;
       background:
-        linear-gradient(90deg, transparent, var(--amber), var(--magenta), transparent) no-repeat -160px 0 / 160px 100%,
+        linear-gradient(90deg, transparent, var(--sky), var(--cobalt), transparent) no-repeat -160px 0 / 160px 100%,
         linear-gradient(90deg, var(--line-2), var(--line) 70%, transparent);
       animation: stream 4.5s linear infinite;
     }
@@ -961,7 +966,7 @@
       border: 5px solid #0B0D15;
       border-radius: 24px;
       outline: 1px solid var(--line-2);
-      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .95), 0 0 40px -12px rgba(255, 107, 61, .45);
+      box-shadow: 0 30px 60px -24px rgba(0, 0, 0, .95), 0 0 40px -12px rgba(var(--glow-rgb),.45);
       transition: transform .7s var(--ease-out);
     }
     .screen-phone img { width: 100%; aspect-ratio: 9 / 19; object-fit: cover; object-position: top; }
@@ -979,7 +984,7 @@
       background: var(--tile-bg);
       transition: border-color .3s var(--ease), transform .3s var(--ease), box-shadow .3s var(--ease);
     }
-    .feature:hover { border-color: var(--line-2); transform: translateY(-3px); box-shadow: 0 20px 40px -28px rgba(255, 107, 61, .6); }
+    .feature:hover { border-color: var(--line-2); transform: translateY(-3px); box-shadow: 0 20px 40px -28px rgba(var(--glow-rgb),.6); }
     .feature-idx { font-family: var(--font-mono); font-size: .7rem; font-weight: 600; letter-spacing: .14em; color: var(--hud); }
     .feature h4 { margin-top: 10px; font-size: 1.06rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.3; }
     .feature p { margin-top: 8px; font-size: .95rem; color: var(--ink-2); }
@@ -1003,7 +1008,7 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: linear-gradient(90deg, rgba(255, 107, 61, .12), rgba(255, 61, 139, .06) 45%, transparent 80%);
+      background: linear-gradient(90deg, rgba(var(--glow-rgb),.12), rgba(59, 130, 246,.06) 45%, transparent 80%);
       opacity: 0;
       transition: opacity .35s var(--ease);
     }
@@ -1017,7 +1022,7 @@
       line-height: 1.05;
       letter-spacing: -.045em;
       white-space: nowrap;
-      background: var(--solar-text);
+      background: var(--accent-text);
       background-size: 200% 100%;
       -webkit-background-clip: text;
       background-clip: text;
@@ -1035,7 +1040,7 @@
       transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
     }
     .launch-arrow .icon { width: 42%; height: 42%; transition: transform .35s var(--ease); }
-    .launch:hover .launch-arrow { background: var(--solar-fill); border-color: transparent; color: var(--on-solar); box-shadow: 0 0 36px -6px rgba(255, 107, 61, .85); }
+    .launch:hover .launch-arrow { background: var(--accent-fill); border-color: transparent; color: var(--on-accent); box-shadow: 0 0 36px -6px rgba(var(--glow-rgb),.85); }
     .launch:hover .launch-arrow .icon { transform: translate(2px, -2px); }
 
     .building {
@@ -1055,7 +1060,7 @@
       position: absolute;
       inset: 0;
       width: 28%;
-      background: linear-gradient(90deg, transparent, var(--amber), var(--magenta), transparent);
+      background: linear-gradient(90deg, transparent, var(--sky), var(--cobalt), transparent);
       animation: indeterminate 2.2s var(--ease) infinite;
     }
 
@@ -1080,7 +1085,7 @@
       border: 1px solid var(--line-2);
       border-radius: 13px;
       background: var(--panel-2);
-      box-shadow: 0 0 26px -12px var(--flare);
+      box-shadow: 0 0 26px -12px var(--electric);
     }
     .stack-icon .icon { width: 24px; height: 24px; }
     .stack-title { margin-top: 18px; font-size: 1.3rem; letter-spacing: -.025em; }
@@ -1134,15 +1139,15 @@
       letter-spacing: .08em;
       color: var(--ink-2);
     }
-    .edu-node.is-current { border-color: var(--amber); color: var(--ink); box-shadow: 0 0 20px -8px var(--amber); }
-    .edu-link { position: relative; width: 44px; height: 1px; background: linear-gradient(90deg, var(--line-2), var(--amber)); }
+    .edu-node.is-current { border-color: var(--sky); color: var(--ink); box-shadow: 0 0 20px -8px var(--sky); }
+    .edu-link { position: relative; width: 44px; height: 1px; background: linear-gradient(90deg, var(--line-2), var(--sky)); }
     .edu-link::after {
       content: "";
       position: absolute;
       right: -1px; top: -3px;
       width: 7px; height: 7px;
-      border-top: 1px solid var(--amber);
-      border-right: 1px solid var(--amber);
+      border-top: 1px solid var(--sky);
+      border-right: 1px solid var(--sky);
       transform: rotate(45deg);
     }
     .pill {
@@ -1174,7 +1179,7 @@
       position: absolute;
       inset: 0;
       z-index: 0;
-      background: linear-gradient(115deg, transparent 32%, rgba(110, 242, 255, .16) 45%, rgba(255, 61, 139, .14) 55%, transparent 68%);
+      background: linear-gradient(115deg, transparent 32%, rgba(125, 211, 252,.16) 45%, rgba(59, 130, 246,.14) 55%, transparent 68%);
       transform: translateX(-100%);
       transition: transform 1.1s var(--ease);
       pointer-events: none;
@@ -1219,7 +1224,7 @@
       transition: background .35s var(--ease), color .35s var(--ease), border-color .35s var(--ease), box-shadow .35s var(--ease);
     }
     .article-arrow .icon { width: 20px; height: 20px; transition: transform .35s var(--ease); }
-    .article:hover .article-arrow { background: var(--solar-fill); color: var(--on-solar); border-color: transparent; box-shadow: 0 0 34px -8px rgba(255, 107, 61, .85); }
+    .article:hover .article-arrow { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; box-shadow: 0 0 34px -8px rgba(var(--glow-rgb),.85); }
     .article:hover .article-arrow .icon { transform: translate(2px, -2px); }
 
     .board {
@@ -1229,16 +1234,16 @@
       border: 1px solid var(--line);
       border-radius: 18px;
       background:
-        radial-gradient(70% 90% at 50% 50%, rgba(110, 242, 255, .07), transparent 70%),
-        repeating-linear-gradient(90deg, rgba(110, 242, 255, .025) 0 40px, transparent 40px 80px),
+        radial-gradient(70% 90% at 50% 50%, rgba(125, 211, 252,.07), transparent 70%),
+        repeating-linear-gradient(90deg, rgba(125, 211, 252,.025) 0 40px, transparent 40px 80px),
         var(--panel-2);
     }
     .board svg { width: 100%; height: 100%; }
     .board-pitch { fill: none; stroke: var(--hud); stroke-width: 1.2; opacity: .55; }
-    .board-run { fill: none; stroke: var(--amber); stroke-width: 2; stroke-dasharray: 7 7; stroke-linecap: round; animation: dash 1.4s linear infinite; }
-    .board-head { fill: var(--amber); }
+    .board-run { fill: none; stroke: var(--sky); stroke-width: 2; stroke-dasharray: 7 7; stroke-linecap: round; animation: dash 1.4s linear infinite; }
+    .board-head { fill: var(--sky); }
     .board-o { fill: none; stroke: var(--ink); stroke-width: 2; }
-    .board-x { stroke: var(--magenta); stroke-width: 2.4; stroke-linecap: round; }
+    .board-x { stroke: var(--cobalt); stroke-width: 2.4; stroke-linecap: round; }
     .board-label {
       position: absolute;
       left: 7%; bottom: 9%;
@@ -1263,7 +1268,7 @@
        ========================================================================== */
     .contact-kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
     .contact-title { max-width: 13ch; font-size: clamp(2.8rem, 1.3rem + 6.4vw, 6.6rem); line-height: .95; letter-spacing: -.058em; }
-    .contact-title .grad { filter: drop-shadow(0 0 30px rgba(255, 107, 61, .3)); }
+    .contact-title .grad { filter: drop-shadow(0 0 30px rgba(var(--glow-rgb),.3)); }
     .contact-sub { margin-top: 24px; max-width: 54ch; font-size: clamp(1.05rem, 1rem + .4vw, 1.25rem); color: var(--ink-2); }
     .contact-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 36px; }
     .email-text {
@@ -1276,7 +1281,7 @@
       overflow-wrap: anywhere;
       transition: color .2s var(--ease), border-color .2s var(--ease);
     }
-    .email-text:hover { color: var(--ink); border-color: var(--amber); }
+    .email-text:hover { color: var(--ink); border-color: var(--sky); }
 
     .socials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: clamp(40px, 5vw, 60px); }
     .social-tile {
@@ -1290,11 +1295,11 @@
       text-decoration: none;
       transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s var(--ease);
     }
-    .social-tile:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: 0 26px 50px -30px rgba(255, 107, 61, .65); }
+    .social-tile:hover { transform: translateY(-4px); border-color: var(--line-2); box-shadow: 0 26px 50px -30px rgba(var(--glow-rgb),.65); }
     .social-tile-top { display: flex; align-items: flex-start; justify-content: space-between; }
     .social-tile-top .icon { width: 26px; height: 26px; color: var(--ink-2); transition: color .3s var(--ease); }
     .social-tile-top .tile-arrow { width: 16px; height: 16px; color: var(--ink-3); transition: transform .3s var(--ease), color .3s var(--ease); }
-    .social-tile:hover .social-tile-top .icon { color: var(--amber); }
+    .social-tile:hover .social-tile-top .icon { color: var(--sky); }
     .social-tile:hover .social-tile-top .tile-arrow { transform: translate(2px, -2px); color: var(--ink); }
     .social-tile-label { display: block; font-weight: 800; letter-spacing: -.015em; }
     .social-tile-handle { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: .72rem; color: var(--ink-3); overflow-wrap: anywhere; }
@@ -1327,7 +1332,7 @@
       color: var(--ink-3);
     }
     .to-top { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); text-decoration: none; transition: color .2s var(--ease); }
-    .to-top:hover { color: var(--amber); }
+    .to-top:hover { color: var(--sky); }
     .to-top .icon { width: 15px; height: 15px; }
 
     /* ==========================================================================
@@ -1365,7 +1370,7 @@
       html { scroll-behavior: smooth; }
       .fx-aurora { animation: aurora 26s ease-in-out infinite alternate; }
       .dot-live { animation: pulse 2.4s var(--ease) infinite; }
-      .name-solar { animation: shimmer 7s ease-in-out infinite alternate, jolt 8s steps(1) infinite; }
+      .name-accent { animation: shimmer 7s ease-in-out infinite alternate, jolt 8s steps(1) infinite; }
       .name-ghost { animation: glitch 8s steps(1) infinite; }
       .launch:hover .launch-domain { animation: shimmer 2.4s ease-in-out infinite alternate; }
 
@@ -1412,8 +1417,8 @@
   <!-- Icon sprite: <use href="#i-…">. Brand marks are filled; interface icons are stroked. -->
   <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="g-solar" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-        <stop offset="0" stop-color="#FFB547"/><stop offset=".55" stop-color="#FF6B3D"/><stop offset="1" stop-color="#FF3D8B"/>
+      <linearGradient id="g-accent" x1="0" y1="0" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+        <stop offset="0" style="stop-color: var(--sky)"/><stop offset=".55" style="stop-color: var(--electric)"/><stop offset="1" style="stop-color: var(--cobalt)"/>
       </linearGradient>
     </defs>
     <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></symbol>
@@ -1432,11 +1437,11 @@
     <symbol id="i-moon" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 8h16M4 16h10"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
-    <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-solar)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/><path d="M12.5 13h5M12.5 16h3"/></g></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-solar)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></g></symbol>
-    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-solar)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></g></symbol>
-    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-solar)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.6 12.8 7 21.5l5-2.8 5 2.8-1.6-8.7"/></g></symbol>
-    <symbol id="i-translate" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-solar)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10M9 3v2M11.5 5c-.8 3.6-3.4 6.6-7 8"/><path d="M6.5 8.5c1.2 2 3 3.6 5.2 4.6"/><path d="m12.5 21 4.5-10 4.5 10M14.2 17.5h5.6"/></g></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/><path d="M12.5 13h5M12.5 16h3"/></g></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.66 3.58 3 8 3s8-1.34 8-3v-13"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></g></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></g></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="5.5"/><path d="M8.6 12.8 7 21.5l5-2.8 5 2.8-1.6-8.7"/></g></symbol>
+    <symbol id="i-translate" viewBox="0 0 24 24"><g fill="none" stroke="url(#g-accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h10M9 3v2M11.5 5c-.8 3.6-3.4 6.6-7 8"/><path d="M6.5 8.5c1.2 2 3 3.6 5.2 4.6"/><path d="m12.5 21 4.5-10 4.5 10M14.2 17.5h5.6"/></g></symbol>
   </svg>
 
   <!-- ======================================================================
@@ -1447,7 +1452,7 @@
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
         <defs>
           <linearGradient id="g-brand" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stop-color="#FFB547"/><stop offset=".55" stop-color="#FF6B3D"/><stop offset="1" stop-color="#FF3D8B"/>
+            <stop offset="0" style="stop-color: var(--sky)"/><stop offset=".55" style="stop-color: var(--electric)"/><stop offset="1" style="stop-color: var(--cobalt)"/>
           </linearGradient>
         </defs>
         <path d="M16 2.5 27.5 9.1v13.8L16 29.5 4.5 22.9V9.1Z" fill="none" stroke="url(#g-brand)" stroke-width="1.8"/>
@@ -1469,7 +1474,7 @@
         <svg class="icon i-moon" aria-hidden="true"><use href="#i-moon"/></svg>
         <svg class="icon i-sun" aria-hidden="true"><use href="#i-sun"/></svg>
       </button>
-      <a class="btn btn-solar btn-sm nav-cv" href="./ADITYA%20SEN%20GUPTA-Resume.pdf" target="_blank" rel="noopener" data-magnetic>Resume / CV</a>
+      <a class="btn btn-accent btn-sm nav-cv" href="./ADITYA%20SEN%20GUPTA-Resume.pdf" target="_blank" rel="noopener" data-magnetic>Resume / CV</a>
       <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
         <svg class="icon i-menu" aria-hidden="true"><use href="#i-menu"/></svg>
         <svg class="icon i-close" aria-hidden="true"><use href="#i-close"/></svg>
@@ -1488,7 +1493,7 @@
       </ul>
     </nav>
     <div class="menu-foot">
-      <a class="btn btn-solar" href="./ADITYA%20SEN%20GUPTA-Resume.pdf" target="_blank" rel="noopener">Resume / CV</a>
+      <a class="btn btn-accent" href="./ADITYA%20SEN%20GUPTA-Resume.pdf" target="_blank" rel="noopener">Resume / CV</a>
       <ul class="social-icons" data-social-list="icons" aria-label="Social links"></ul>
     </div>
   </div>
@@ -1508,7 +1513,7 @@
 
           <h1 class="hero-name" id="hero-title" data-hero style="--i:1">
             <span class="name-line">Aditya</span>
-            <span class="name-line name-line-2"><span class="name-ghost" aria-hidden="true">Sen Gupta</span><span class="name-solar">Sen Gupta</span></span>
+            <span class="name-line name-line-2"><span class="name-ghost" aria-hidden="true">Sen Gupta</span><span class="name-accent">Sen Gupta</span></span>
           </h1>
 
           <ul class="hero-roles" aria-label="Roles" data-hero style="--i:2">
@@ -1520,7 +1525,7 @@
           <p class="hero-bio" data-hero style="--i:3">I design, build, and operate production web platforms—from custom <span class="nowrap">e-commerce</span> storefronts to high-traffic sports media and community hubs. Based in Chattogram, Bangladesh, I work primarily with <strong>Next.js</strong>, <strong>React</strong>, <strong>Tailwind CSS</strong>, and <strong>Supabase</strong> to turn real business and community needs into fast, reliable web products.</p>
 
           <div class="hero-actions" data-hero style="--i:4">
-            <a class="btn btn-solar" href="#work" data-magnetic>Explore Selected Work<svg class="icon i-go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn-accent" href="#work" data-magnetic>Explore Selected Work<svg class="icon i-go" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="btn btn-ghost" href="./ADITYA%20SEN%20GUPTA-Resume.pdf" download data-magnetic>Download CV<svg class="icon i-down" aria-hidden="true"><use href="#i-download"/></svg></a>
           </div>
 
@@ -1609,10 +1614,10 @@
                     <span class="screen-dots"><i></i><i></i><i></i></span>
                     <span class="screen-url"><svg class="icon"><use href="#i-lock"/></svg>maeirtrinkets.com</span>
                   </div>
-                  <img src="assets/maeir-desktop.jpg" alt="Maéir Trinkets home page on desktop" width="1200" height="750" loading="lazy" decoding="async">
+                  <img src="maeir-desktop.jpg" alt="Maéir Trinkets home page on desktop" width="1200" height="750" loading="lazy" decoding="async">
                 </figure>
                 <figure class="screen screen-phone">
-                  <img src="assets/maeir-mobile.jpg" alt="Maéir Trinkets home page on a phone" width="440" height="952" loading="lazy" decoding="async">
+                  <img src="maeir-mobile.jpg" alt="Maéir Trinkets home page on a phone" width="440" height="952" loading="lazy" decoding="async">
                 </figure>
               </div>
             </div>
@@ -1682,10 +1687,10 @@
                     <span class="screen-dots"><i></i><i></i><i></i></span>
                     <span class="screen-url"><svg class="icon"><use href="#i-lock"/></svg>twsbd.page</span>
                   </div>
-                  <img src="assets/tws-desktop.jpg" alt="The Whites Stories home page on desktop" width="1200" height="750" loading="lazy" decoding="async">
+                  <img src="tws-desktop.jpg" alt="The Whites Stories home page on desktop" width="1200" height="750" loading="lazy" decoding="async">
                 </figure>
                 <figure class="screen screen-phone">
-                  <img src="assets/tws-mobile.jpg" alt="The Whites Stories home page on a phone" width="440" height="952" loading="lazy" decoding="async">
+                  <img src="tws-mobile.jpg" alt="The Whites Stories home page on a phone" width="440" height="952" loading="lazy" decoding="async">
                 </figure>
               </div>
             </div>
@@ -1929,7 +1934,7 @@
           <p class="contact-sub">Open to freelance web development, custom <span class="nowrap">e-commerce</span> builds, and junior software engineering roles.</p>
 
           <div class="contact-actions">
-            <a class="btn btn-solar btn-lg" href="mailto:adityasengupta000@gmail.com" data-email-link data-magnetic>Send email<svg class="icon i-go" aria-hidden="true"><use href="#i-send"/></svg></a>
+            <a class="btn btn-accent btn-lg" href="mailto:adityasengupta000@gmail.com" data-email-link data-magnetic>Send email<svg class="icon i-go" aria-hidden="true"><use href="#i-send"/></svg></a>
             <a class="email-text" href="mailto:adityasengupta000@gmail.com" data-email-link data-email-text>adityasengupta000@gmail.com</a>
           </div>
         </div>

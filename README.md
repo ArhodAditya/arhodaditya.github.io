@@ -17,9 +17,9 @@ Portfolio of **Aditya Sen Gupta**, a Computer Science undergraduate and full-sta
 
 ## Design
 
-The site uses a futuristic, dark-first "dusk console" look. Its solar gradient (amber → flare → magenta) comes from the sunset in the portrait. Ice-cyan is used for interface lines, green marks anything live, and amber marks work in progress. A light theme is one click away in the navbar, and the site remembers the visitor's choice.
+The site uses a futuristic, dark-first look with a sky blue palette on near-black: luminous sky (`#38BDF8`), electric sky (`#0EA5E9`) and cobalt / azure (`#3B82F6` / `#60A5FA`). In the light theme the blues deepen to `#0284C7` / `#0369A1`, with soft `#E0F2FE` tints, so text and badges stay crisp. Green marks anything live, and a soft ice blue (slate in light mode) marks work in progress. A light theme is one click away in the navbar, and the site remembers the visitor's choice.
 
-- **Hand cursor everywhere.** Over anything clickable it switches to a solar-gradient hand.
+- **Hand cursor everywhere.** Over anything clickable it switches to a sky blue gradient hand.
 - **Ambient effects:** an aurora background, a grid that brightens under the cursor, card spotlights and animated borders, a scanning portrait frame, and a horizon grid.
 - **Project cards** show real desktop and phone screenshots of each live site, and end with the live domain as a large link.
 - **Motion:** scroll reveals, typed roles and decoding readouts. All motion is turned off for visitors who prefer reduced motion.
@@ -36,16 +36,16 @@ Everything lives in one self-contained `index.html`: semantic HTML5, modern CSS 
 | `index.html` | The whole site: markup, styles and scripts |
 | `adityapfp.png` | Hero portrait |
 | `ADITYA SEN GUPTA-Resume.pdf` | CV, linked from the navbar, mobile menu and hero |
-| `assets/maeir-desktop.jpg`, `assets/maeir-mobile.jpg` | Maéir Trinkets screenshots |
-| `assets/tws-desktop.jpg`, `assets/tws-mobile.jpg` | The Whites Stories screenshots |
+| `maeir-desktop.jpg`, `maeir-mobile.jpg` | Maéir Trinkets screenshots (repository root) |
+| `tws-desktop.jpg`, `tws-mobile.jpg` | The Whites Stories screenshots (repository root) |
 | `mt.png` | Maéir Trinkets brand image (not currently used on the page) |
 
 ## Editing
 
 - **Social links and email:** open `index.html` and search for `SOCIAL_LINKS` in the script at the bottom of the file. The hero icons, the mobile menu and the Contact tiles are all built from that list, so each link only needs changing once. LinkedIn and Facebook are placeholders, so add your handle to each. The `EMAIL` constant next to the list drives both "Send email" links.
 - **CV:** replace `ADITYA SEN GUPTA-Resume.pdf` with a new file of the same name. You don't need to change any HTML. The link is written as `ADITYA%20SEN%20GUPTA-Resume.pdf` because spaces in URLs have to be encoded, but it points to the same file.
-- **Project screenshots:** replace the files in `assets/` and keep their names. Use JPEGs at about 1200 × 750 for desktop and 440 × 952 for phone.
-- **Colours:** the theme colours are CSS custom properties under "Design tokens" at the top of the `<style>` block. `:root` holds the dark theme and `:root[data-theme="light"]` holds the light theme.
+- **Project screenshots:** replace `maeir-desktop.jpg`, `maeir-mobile.jpg`, `tws-desktop.jpg` and `tws-mobile.jpg` in the repository root, keeping the same lowercase names. GitHub Pages file names are case-sensitive. Use JPEGs at about 1200 × 750 for desktop and 440 × 952 for phone.
+- **Colours:** the theme colours are CSS custom properties under "Design tokens" at the top of the `<style>` block. `:root` holds the dark theme and `:root[data-theme="light"]` holds the light theme. `--sky`, `--electric`, `--cobalt` and `--azure` are the accent blues, `--accent-fill` and `--accent-text` are the gradients, and `--glow-rgb` drives every glow.
 
 ## Run locally
 
@@ -60,7 +60,7 @@ Then open the address the command prints.
 
 ## Deploy
 
-GitHub Pages serves the root of the default branch, so pushing to `main` publishes the site. Remember to commit the `assets/` folder too.
+GitHub Pages serves the root of the default branch, so pushing to `main` publishes the site. Commit the four screenshot JPEGs in the root alongside `index.html`.
 
 ---
 
