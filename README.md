@@ -1,1 +1,67 @@
 # arhodaditya.github.io
+
+Portfolio of **Aditya Sen Gupta**, a Computer Science undergraduate and full-stack web developer based in Chattogram, Bangladesh. I design, build, and operate production web platforms with Next.js, React, Tailwind CSS, and Supabase.
+
+**Live site:** https://arhodaditya.github.io/
+
+## What's on the page
+
+| Section | Contents |
+| --- | --- |
+| Hero | Availability status, typed roles, intro, CV download, social links, holographic portrait with a live Chattogram clock |
+| 01 / Selected Work | [Maéir Trinkets](https://maeirtrinkets.com/) (e-commerce) and [The Whites Stories](https://twsbd.page/) (media, community & merch): live screenshots, key features, stack |
+| 02 / Technical Stack | Frontend & UI · Backend, Data & Cloud · Core CS & Workflow |
+| 03 / Education | B.Sc. in Computer Science & Engineering (East Delta University), AIUB credit transfer, certifications |
+| 04 / Featured Writing | *The Necessary Antidote: Madrid's Mourinho Era* |
+| 05 / Contact & Socials | Send email button, social links, local time |
+
+## Design
+
+The site uses a futuristic, dark-first "dusk console" look. Its solar gradient (amber → flare → magenta) comes from the sunset in the portrait. Ice-cyan is used for interface lines, green marks anything live, and amber marks work in progress. A light theme is one click away in the navbar, and the site remembers the visitor's choice.
+
+- **Hand cursor everywhere.** Over anything clickable it switches to a solar-gradient hand.
+- **Ambient effects:** an aurora background, a grid that brightens under the cursor, card spotlights and animated borders, a scanning portrait frame, and a horizon grid.
+- **Project cards** show real desktop and phone screenshots of each live site, and end with the live domain as a large link.
+- **Motion:** scroll reveals, typed roles and decoding readouts. All motion is turned off for visitors who prefer reduced motion.
+- **Fonts:** Plus Jakarta Sans and JetBrains Mono, loaded from Google Fonts.
+
+## How it's built
+
+Everything lives in one self-contained `index.html`: semantic HTML5, modern CSS (custom properties, grid, container queries, `@property`) and vanilla JavaScript. There are no frameworks, no dependencies and no build step. The layout is responsive and has been checked at 390 × 844, 412 × 915 and 1440 × 900 (plus 360, 768, 1024 and 1280 widths).
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole site: markup, styles and scripts |
+| `adityapfp.png` | Hero portrait |
+| `ADITYA SEN GUPTA-Resume.pdf` | CV, linked from the navbar, mobile menu and hero |
+| `assets/maeir-desktop.jpg`, `assets/maeir-mobile.jpg` | Maéir Trinkets screenshots |
+| `assets/tws-desktop.jpg`, `assets/tws-mobile.jpg` | The Whites Stories screenshots |
+| `mt.png` | Maéir Trinkets brand image (not currently used on the page) |
+
+## Editing
+
+- **Social links and email:** open `index.html` and search for `SOCIAL_LINKS` in the script at the bottom of the file. The hero icons, the mobile menu and the Contact tiles are all built from that list, so each link only needs changing once. LinkedIn and Facebook are placeholders, so add your handle to each. The `EMAIL` constant next to the list drives both "Send email" links.
+- **CV:** replace `ADITYA SEN GUPTA-Resume.pdf` with a new file of the same name. You don't need to change any HTML. The link is written as `ADITYA%20SEN%20GUPTA-Resume.pdf` because spaces in URLs have to be encoded, but it points to the same file.
+- **Project screenshots:** replace the files in `assets/` and keep their names. Use JPEGs at about 1200 × 750 for desktop and 440 × 952 for phone.
+- **Colours:** the theme colours are CSS custom properties under "Design tokens" at the top of the `<style>` block. `:root` holds the dark theme and `:root[data-theme="light"]` holds the light theme.
+
+## Run locally
+
+Open `index.html` directly in a browser, or serve the folder with either of these:
+
+```bash
+npx serve .                 # Node.js
+python -m http.server 8000  # Python 3
+```
+
+Then open the address the command prints.
+
+## Deploy
+
+GitHub Pages serves the root of the default branch, so pushing to `main` publishes the site. Remember to commit the `assets/` folder too.
+
+---
+
+© 2026 Aditya Sen Gupta · Chattogram, Bangladesh
