@@ -1,0 +1,103 @@
+/**
+ * Fits ADITYA / SEN GUPTA into the Elias hero (src/components/ui/elias-author-hero.tsx stays untouched).
+ *
+ * The block's composition is drawn around a five- and six-letter name, ELIAS / MONROE (3.00em and 4.68em wide in
+ * Inter Black). This name is longer: ADITYA is 4.10em and SEN GUPTA 5.95em, so at the block's sizes the first line
+ * would run under the book card and the second past the page edge. The two lines are set smaller instead,
+ * keeping the original proportions: ADITYA ends ~50 units short of the book card, as ELIAS does, and SEN GUPTA
+ * starts where MONROE starts, clear of the introduction column. Everything the block positions from the name
+ * (the second line, the letter pad, the book card's height, the unit that fits short windows) follows.
+ *
+ * Every selector starts with [data-slot='elias'] so it outranks the block's own rules, which load later.
+ */
+
+/* Phones and tablets: ADITYA spans about 80% of the figure, as ELIAS does, and SEN GUPTA the full width */
+[data-slot='elias'] .ea-name-first {
+  font-size: 19.8cqw;
+}
+
+[data-slot='elias'] .ea-name-last {
+  font-size: 17.1cqw;
+}
+
+/*
+ * The framed figure on phones and tablets. Relative to this narrower figure the head is wide enough to hide two
+ * letters, so the portrait stands a little lower (its head rises only into the lower half of SEN GUPTA, whose
+ * capitals span 16.5-28.9cqw) and is centred on the space between the words (37cqw; the head sits at 0.51 of
+ * the portrait's height across). The figure is 92.5cqw tall on phones and 80.5cqw from 640px.
+ */
+@media not ((min-width: 1024px) and (min-aspect-ratio: 5/4)) {
+  [data-slot='elias'] .ea-portrait {
+    top: 24cqw;
+    left: 2cqw;
+    height: calc(100% - 24cqw);
+  }
+}
+
+@media (min-width: 640px) and (not ((min-width: 1024px) and (min-aspect-ratio: 5/4))) {
+  [data-slot='elias'] .ea-portrait {
+    left: 8cqw;
+  }
+}
+
+/* The wide composition, on the block's 1280-unit grid */
+@media (min-width: 1024px) and (min-aspect-ratio: 5/4) {
+  [data-slot='elias'] .ea-stage {
+    min-height: calc(var(--ea-w) * 572 / 1600 + 40px);
+  }
+
+  [data-slot='elias'] .ea-canvas {
+    /*
+     * The name block is 64 units shorter than ELIAS / MONROE (178 to the second line, not 242), and the
+     * introduction gets 15 more (its three role lines and headline run longer than the demo's), so the
+     * composition needs 178 + 44 + 320 + 30 = 572 units of height, not 621
+     */
+    --ea-u: max(min(100cqw / 1280, (100cqh - 40px) / 572), 100cqw / 1600);
+    --ea-slack: max(0px, 100cqh - 621 * var(--ea-u));
+    /* ADITYA's cap height (0.7275 x 220) plus an 18 unit gap, then SEN GUPTA's cap height (0.7275 x 172) */
+    --ea-last-top: calc(var(--ea-top) + 178 * var(--ea-u));
+    --ea-last-base: calc(var(--ea-top) + 303 * var(--ea-u));
+
+    /*
+     * This photo is cropped closer than the block's (head and shoulders, not to the waist), so the head is larger
+     * and would hide whole letters. It rises into ADITYA from halfway down the line instead of near its top,
+     * and is centred over the space between SEN and GUPTA (633 units from the right edge; the head sits at 63.5%
+     * of the cut-out's width, 0.51 of its height), so both words keep most of their letters. Its floor is 200px
+     * rather than the block's 221px: the four social links end at 220px and the sleeve starts 8% into the image.
+     */
+    --ea-head: calc(90 * var(--ea-u));
+    --ea-portrait-left: max(100cqw - 633 * var(--ea-u) - var(--ea-portrait-h) * 0.51, 200px);
+  }
+
+  [data-slot='elias'] .ea-name-first {
+    font-size: calc(220 * var(--ea-u));
+  }
+
+  [data-slot='elias'] .ea-name-last {
+    font-size: calc(172 * var(--ea-u));
+  }
+
+  /* The book card still spans the first line's height, its caption ending just above SEN GUPTA */
+  [data-slot='elias'] .ea-book-frame {
+    height: calc(136 * var(--ea-u));
+  }
+
+  /* The social links keep clear of the (longer) introduction: 320 units under its top rather than 305 */
+  [data-slot='elias'] .ea-socials {
+    top: max(
+      var(--ea-last-top) + 44 * var(--ea-u) + max(320 * var(--ea-u), 296px),
+      100% - 78 * var(--ea-u) - 40px
+    );
+  }
+}
+
+/* The opening splash: each line set to ELIAS / MONROE's width (~905 of 1000), then drawn together and recentred */
+[data-slot='elias'] .ea-splash-name text:first-child {
+  font-size: 220.6px;
+  transform: translateY(-9.8px);
+}
+
+[data-slot='elias'] .ea-splash-name text:last-child {
+  font-size: 152.1px;
+  transform: translateY(-48.7px);
+}

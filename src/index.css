@@ -1,0 +1,202 @@
+@import 'tailwindcss';
+@import './styles/elias-name-fit.css';
+
+/* ==========================================================================
+   Design tokens: the Elias hero's editorial palette, carried into every section
+   Warm paper, ink type, one vermilion accent and hairline rules.
+   ========================================================================== */
+@theme {
+  --color-paper: #f4f2ee;
+  --color-paper-hi: #fbf9f5;
+  --color-sheet: #efe9df;
+  --color-ink: #171412;
+  /* Secondary text: the hero's #77716e is a touch light for body copy, this passes WCAG AA on paper */
+  --color-ash: #625c58;
+  --color-vermilion: #ff4829;
+  --color-rule: rgb(23 20 18 / 0.14);
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --font-display: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ease-ink: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-ticker: ticker 48s linear infinite;
+
+  @keyframes ticker {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ==========================================================================
+   shadcn/ui tokens, mapped onto the same palette so any component added with
+   `npx shadcn add …` lands in the editorial look
+   ========================================================================== */
+:root {
+  --radius: 0.625rem;
+  --background: #f4f2ee;
+  --foreground: #171412;
+  --card: #fbf9f5;
+  --card-foreground: #171412;
+  --popover: #fbf9f5;
+  --popover-foreground: #171412;
+  --primary: #171412;
+  --primary-foreground: #f4f2ee;
+  --secondary: #efe9df;
+  --secondary-foreground: #171412;
+  --muted: #efe9df;
+  --muted-foreground: #625c58;
+  --accent: #e9e3d8;
+  --accent-foreground: #171412;
+  --destructive: #c2311a;
+  --border: rgb(23 20 18 / 0.14);
+  --input: rgb(23 20 18 / 0.22);
+  --ring: #ff4829;
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* ==========================================================================
+   Utilities shared by the sections below the hero
+   ========================================================================== */
+
+/* The hero's container: a 16, 24 then 40px gutter, content never wider than 1440px */
+@utility page-wrap {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @media (width >= 640px) {
+    padding-inline: 24px;
+  }
+
+  @media (width >= 1024px) {
+    padding-inline: 40px;
+  }
+}
+
+/* Emphasis inside carried-over copy: strong in ink, code on a paper chip */
+@utility rich-text {
+  & strong {
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  & em,
+  & i {
+    font-style: italic;
+  }
+
+  & code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    color: var(--color-ink);
+    background: var(--color-sheet);
+    border-radius: 4px;
+    padding: 0.08em 0.36em;
+    white-space: nowrap;
+  }
+}
+
+/* The hero's live dot: a vermilion point with a ring that breathes out from it */
+@utility live-dot {
+  position: relative;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-vermilion);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: inherit;
+    animation: breathe 2.4s var(--ease-ink) infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &::after {
+      animation: none;
+    }
+  }
+}
+
+@keyframes breathe {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+/* The runs on the article's tactics board march along their dashes */
+@keyframes march {
+  to {
+    stroke-dashoffset: -30;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background: var(--color-vermilion);
+    color: var(--color-paper-hi);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 3px;
+  }
+}
