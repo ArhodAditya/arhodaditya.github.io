@@ -1,54 +1,78 @@
+import type { CSSProperties } from 'react'
 import { ArrowUpRightIcon } from 'lucide-react'
 import { BrandIcon } from '@/components/brand-icon'
 import { LiveClock } from '@/components/live-clock'
 import { Reveal } from '@/components/reveal'
 import { Accent, SectionHeader } from '@/components/section-header'
 import { InkLink } from '@/components/ui/ink-link'
-import { CONTACT } from '@/content/portfolio'
-import { SITE, SOCIAL_LINKS } from '@/content/site'
+import { useContent } from '@/content/context'
+import { asset } from '@/lib/asset'
+import { Rich } from '@/lib/rich'
+import { cn } from '@/lib/utils'
 
 /**
- * 04 / Contact & Socials, on a page of ink: the hero's splash colour returns to close the page, the way it opened.
+ * Contact, on a page of ink: the hero's splash colour returns to close the page, the way it opened.
  */
-export function ContactSection() {
+export function ContactSection({ index }: { index: string }) {
+  const { contact, profile } = useContent()
+  const SITE = profile
+  const SOCIAL_LINKS = profile.socials
+  const mailto = `mailto:${profile.email}${contact.emailSubject ? `?subject=${encodeURIComponent(contact.emailSubject)}` : ''}`
+
   return (
     <section id='contact' aria-labelledby='contact-title' className='bg-ink text-paper'>
       <div className='page-wrap pt-24 pb-16 md:pt-32 md:pb-20'>
         <SectionHeader
-          index='04'
+          index={index}
           id='contact-title'
           tone='paper'
           readout='Contact & Socials'
           className='mb-10 md:mb-12'
           title={
             <>
-              {CONTACT.title.lead} <Accent>{CONTACT.title.accent}</Accent>
+              {contact.titleLead} <Accent>{contact.titleAccent}</Accent>
             </>
           }
         />
 
-        <p className='max-w-2xl text-xl/relaxed text-paper/70 md:text-2xl/relaxed'>{CONTACT.sub}</p>
+        <p className='max-w-3xl text-xl/relaxed text-paper/70 md:text-2xl/relaxed [&_strong]:font-semibold [&_strong]:text-paper'>
+          <Rich text={contact.sub} />
+        </p>
 
         <div className='mt-10 flex flex-wrap items-center gap-x-8 gap-y-5'>
-          <InkLink href={`mailto:${SITE.email}`} tone='paper' size='lg' arrow='up-right'>
-            Send email
+          <InkLink href={mailto} tone='paper' size='lg' arrow='up-right'>
+            {contact.cta}
           </InkLink>
           <a
-            href={`mailto:${SITE.email}`}
+            href={mailto}
             className='text-lg break-all text-paper underline decoration-vermilion decoration-2 underline-offset-[6px] transition-colors hover:text-vermilion md:text-xl'
           >
             {SITE.email}
           </a>
         </div>
 
+        <p className='mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] text-paper/60'>
+          {contact.note && <span>{contact.note}</span>}
+          {profile.resume && (
+            <a
+              href={asset(profile.resume)}
+              download
+              className='font-semibold text-paper underline decoration-vermilion decoration-2 underline-offset-4 transition-colors hover:text-vermilion'
+            >
+              Download CV (PDF)
+            </a>
+          )}
+        </p>
+
         {/* Revealed as one sheet: the hairlines are the grid's own background showing through 1px gaps */}
         <Reveal className='mt-16 lg:mt-20'>
           <ul
             aria-label='Social links'
-            className='grid grid-cols-2 gap-px border border-paper/15 bg-paper/15 lg:grid-cols-5'
+            style={{ '--cols': SOCIAL_LINKS.length } as CSSProperties}
+            className='grid grid-cols-2 gap-px border border-paper/15 bg-paper/15 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]'
           >
             {SOCIAL_LINKS.map(link => (
-              <li key={link.id} className='bg-ink last:col-span-2 lg:last:col-span-1'>
+              <li key={`${link.id}-${link.href}`} className={cn('bg-ink lg:col-span-1', SOCIAL_LINKS.length % 2 === 1 && 'last:col-span-2 lg:last:col-span-1')}>
                 <a
                   href={link.href}
                   target='_blank'

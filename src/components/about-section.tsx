@@ -1,17 +1,17 @@
 import { Fragment, type ReactNode } from 'react'
-import { ArrowRightIcon, AwardIcon, CpuIcon, DatabaseIcon, LanguagesIcon, LayoutPanelLeftIcon } from 'lucide-react'
+import { ArrowRightIcon, AwardIcon, CpuIcon, DatabaseIcon, LayoutPanelLeftIcon, MegaphoneIcon } from 'lucide-react'
 import { LiveClock } from '@/components/live-clock'
 import { Reveal } from '@/components/reveal'
 import { Accent, SectionHeader } from '@/components/section-header'
 import { InkLink } from '@/components/ui/ink-link'
-import { ABOUT, EDUCATION, STACK } from '@/content/portfolio'
-import { SITE } from '@/content/site'
+import { useContent } from '@/content/context'
+import { asset } from '@/lib/asset'
+import { Rich } from '@/lib/rich'
 import { cn } from '@/lib/utils'
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
-const STACK_ICONS = { layout: LayoutPanelLeftIcon, database: DatabaseIcon, cpu: CpuIcon }
-const CERT_ICONS = { award: AwardIcon, language: LanguagesIcon }
+const SKILL_ICONS = { layout: LayoutPanelLeftIcon, database: DatabaseIcon, megaphone: MegaphoneIcon, cpu: CpuIcon }
 
 /** A sub-section title inside About: number in vermilion, title in display type, readout to the right */
 function SubHeader({ id, index, title, readout }: { id: string; index: string; title: string; readout: string }) {
@@ -29,37 +29,32 @@ function SubHeader({ id, index, title, readout }: { id: string; index: string; t
 }
 
 /**
- * The readouts that framed the old hero portrait, typed up on a sheet like the hero's letter: the file number,
- * where and when it is in Chattogram, and the online stamp.
+ * At a glance, typed up on a sheet like the hero's letter: where, when (a live clock), what Aditya is open to and
+ * what he is doing now, with a stamp that says he is available.
  */
-function Dossier() {
-  const rows: [string, ReactNode][] = [
-    ['Name', SITE.name],
-    ['Base', SITE.location],
-    ['Coordinates', SITE.coordinates],
-    [
-      'Local time',
+function Glance() {
+  const { about, hero, profile } = useContent()
+  const rows: [string, ReactNode][] = about.glance.map(row => [
+    row.term,
+    row.detail === '{clock}' ? (
       <>
-        <LiveClock /> {SITE.timeZoneLabel}
-      </>,
-    ],
-    ['Portfolio', ABOUT.dossier.liveProjects],
-    ['Pairing', ABOUT.dossier.pairing],
-  ]
+        <LiveClock /> {profile.timeZoneLabel}
+      </>
+    ) : (
+      <Rich text={row.detail} />
+    ),
+  ])
 
   return (
     <div className='relative -rotate-[1.2deg] rounded-[4px] bg-paper-hi px-6 pt-6 pb-4 shadow-[0_26px_50px_-26px_rgb(23_20_18/0.5)] sm:px-8 sm:pt-7'>
-      <p className='font-mono text-[11px] tracking-[0.24em] text-ash uppercase'>File · {ABOUT.dossier.id}</p>
-      <p className='absolute top-4 right-4 grid size-[74px] rotate-12 place-items-center rounded-full border-2 border-vermilion text-center text-[10.5px] leading-tight font-bold tracking-[0.16em] text-vermilion uppercase'>
-        <span>
-          <span className='sr-only'>Status: </span>
-          {ABOUT.dossier.status}
-        </span>
+      <p className='font-mono text-[11px] tracking-[0.24em] text-ash uppercase'>At a glance</p>
+      <p className='absolute top-4 right-4 grid size-[78px] rotate-12 place-items-center rounded-full border-2 border-vermilion text-center text-[10px] leading-tight font-bold tracking-[0.14em] text-vermilion uppercase'>
+        <span>{hero.status.label}</span>
       </p>
       <dl className='mt-10 font-mono text-[13px] sm:text-[14px]'>
-        {rows.map(([term, detail]) => (
+        {rows.map(([term, detail], index) => (
           <div
-            key={term}
+            key={`${term}-${index}`}
             className='flex items-baseline justify-between gap-4 border-b border-dashed border-ink/15 py-3 last:border-b-0'
           >
             <dt className='shrink-0 text-ash'>{term}</dt>
@@ -71,24 +66,31 @@ function Dossier() {
   )
 }
 
-function StackBlock() {
-  return (
-    <div id='stack' className='mt-28 md:mt-36'>
-      <SubHeader id='stack-title' index='02.1' title='Technical Stack' readout={STACK.readout} />
+function SkillsBlock({ index }: { index: string }) {
+  const { about } = useContent()
+  const groups = about.skills
+  const total = groups.reduce((sum, group) => sum + group.items.length, 0)
+  if (groups.length === 0) return null
 
-      <div className='grid sm:grid-cols-3'>
-        {STACK.groups.map((group, index) => {
-          const Icon = STACK_ICONS[group.icon]
+  return (
+    <div id='skills' className='mt-28 md:mt-36'>
+      <SubHeader id='skills-title' index={index} title={about.skillsTitle} readout={`${groups.length} areas · ${total} skills`} />
+
+      <div className='grid sm:grid-cols-2 xl:grid-cols-4'>
+        {groups.map((group, i) => {
+          const Icon = SKILL_ICONS[group.icon] ?? CpuIcon
 
           return (
             <Reveal
-              key={group.title}
-              delay={index * 0.08}
+              key={`${group.title}-${i}`}
+              delay={i * 0.08}
               className={cn(
-                'border-b border-rule pt-6 pb-10 sm:border-b-0 sm:px-6 sm:pt-2 lg:px-9',
-                index > 0 && 'sm:border-l',
-                index === 0 && 'sm:pl-0 lg:pl-0',
-                index === STACK.groups.length - 1 && 'sm:pr-0 lg:pr-0',
+                'border-b border-rule pt-6 pb-10 sm:px-6 sm:pt-2 xl:border-b-0 xl:px-7',
+                i % 2 === 1 && 'sm:border-l',
+                i > 0 && 'xl:border-l',
+                i % 2 === 0 && 'sm:pl-0',
+                i === 0 && 'xl:pl-0',
+                i === groups.length - 1 && 'xl:pr-0',
               )}
             >
               <div className='flex items-center justify-between'>
@@ -115,42 +117,45 @@ function StackBlock() {
   )
 }
 
-function EducationBlock() {
+function EducationBlock({ index }: { index: string }) {
+  const { education } = useContent()
+  const hasCerts = education.certifications.length > 0
+
   return (
     <div id='education' className='mt-28 md:mt-36'>
-      <SubHeader id='education-title' index='02.2' title='Education' readout={EDUCATION.readout} />
+      <SubHeader id='education-title' index={index} title={education.title} readout={`${education.degree.split(' in ')[0]} · ${education.status}`} />
 
       <div className='grid gap-14 lg:grid-cols-12 lg:gap-x-14'>
-        <Reveal className='lg:col-span-8'>
+        <Reveal className={hasCerts ? 'lg:col-span-8' : 'lg:col-span-12'}>
           <div className='flex flex-wrap items-center gap-x-5 gap-y-3'>
             <p className='flex items-center gap-2 font-mono text-[11px] tracking-[0.2em] uppercase'>
-              <span className='sr-only'>{EDUCATION.path.label}</span>
+              <span className='sr-only'>{`Credit transfer from ${education.path.from} to ${education.path.to}`}</span>
               <span aria-hidden className='text-ash'>
                 Path
               </span>
               <span aria-hidden className='rounded-full border border-ink/25 px-2.5 py-1 text-ash'>
-                {EDUCATION.path.from}
+                {education.path.from}
               </span>
               <ArrowRightIcon aria-hidden className='size-4 text-vermilion' strokeWidth={2} />
               <span aria-hidden className='rounded-full bg-ink px-2.5 py-1 text-paper-hi'>
-                {EDUCATION.path.to}
+                {education.path.to}
               </span>
             </p>
             <p className='inline-flex items-center gap-2.5 rounded-full border border-ink/20 px-3 py-1 font-mono text-[11px] tracking-[0.18em] text-ink uppercase'>
               <span aria-hidden className='live-dot' />
-              {EDUCATION.status}
+              {education.status}
             </p>
           </div>
 
           <h4 className='mt-8 font-display text-[clamp(1.875rem,4vw,3.25rem)] leading-[0.94] font-black tracking-[-0.02em] text-balance uppercase'>
-            {EDUCATION.degree}
+            {education.degree}
           </h4>
-          <p className='mt-5 text-lg font-medium text-ink'>{EDUCATION.school}</p>
-          <p className='mt-2 max-w-2xl text-[15px]/relaxed text-ash'>{EDUCATION.note}</p>
+          <p className='mt-5 text-lg font-medium text-ink'>{education.school}</p>
+          <p className='mt-2 max-w-2xl text-[15px]/relaxed text-ash'>{education.note}</p>
 
           <h5 className='mt-9 font-mono text-[11px] tracking-[0.2em] text-ash uppercase'>Focus areas</h5>
           <ul className='mt-3 flex flex-wrap gap-2'>
-            {EDUCATION.focus.map(area => (
+            {education.focus.map(area => (
               <li key={area} className='rounded-full border border-ink/20 px-3 py-1 text-[13px] font-medium text-ink'>
                 {area}
               </li>
@@ -158,16 +163,15 @@ function EducationBlock() {
           </ul>
         </Reveal>
 
+        {hasCerts && (
         <Reveal delay={0.1} className='lg:col-span-4'>
           <h4 className='font-mono text-[11px] tracking-[0.2em] text-ash uppercase'>Certifications</h4>
           <ul className='mt-3 border-t border-rule'>
-            {EDUCATION.certifications.map(cert => {
-              const Icon = CERT_ICONS[cert.icon]
-
+            {education.certifications.map(cert => {
               return (
                 <li key={cert.name} className='flex items-center gap-4 border-b border-rule py-5'>
                   <span aria-hidden className='grid size-11 shrink-0 place-items-center rounded-full bg-sheet text-vermilion'>
-                    <Icon className='size-5' strokeWidth={1.7} />
+                    <AwardIcon className='size-5' strokeWidth={1.7} />
                   </span>
                   <span>
                     <span className='block text-[17px] font-semibold text-ink'>{cert.name}</span>
@@ -180,45 +184,48 @@ function EducationBlock() {
             })}
           </ul>
         </Reveal>
+        )}
       </div>
     </div>
   )
 }
 
-/** 02 / About: who, where and what with, then the full stack and education. */
-export function AboutSection() {
+/** About: who and where, at a glance, the skills, then education. */
+export function AboutSection({ index }: { index: string }) {
+  const { about, profile } = useContent()
+
   return (
     <section id='about' aria-labelledby='about-title' className='border-t border-rule'>
       <div className='page-wrap py-24 md:py-32'>
         <SectionHeader
-          index='02'
+          index={index}
           id='about-title'
           title={
             <>
-              About <Accent>me</Accent>
+              {about.title} <Accent>{about.accent}</Accent>
             </>
           }
-          readout={ABOUT.readout}
+          readout={about.readout}
         />
 
         <div className='grid gap-16 lg:grid-cols-12 lg:gap-x-14'>
           <Reveal className='lg:col-span-7'>
             <p className='inline-flex items-start gap-3 rounded-[18px] border border-ink/20 px-4 py-2 text-[13px] leading-snug font-medium text-ink'>
               <span aria-hidden className='live-dot mt-[5px] shrink-0' />
-              {SITE.availability}
+              {profile.availability}
             </p>
 
             <p className='rich-text mt-8 text-[clamp(1.375rem,2.3vw,2rem)] leading-[1.4] font-light text-pretty text-ink'>
-              {ABOUT.bio}
+              <Rich text={about.bio} />
             </p>
 
             <ul
               aria-label='Roles'
               className='mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] font-medium tracking-[0.16em] text-ink uppercase'
             >
-              {SITE.roles.map((role, index) => (
+              {profile.roles.map((role, i) => (
                 <Fragment key={role}>
-                  {index > 0 && (
+                  {i > 0 && (
                     <li aria-hidden className='text-vermilion'>
                       /
                     </li>
@@ -229,20 +236,22 @@ export function AboutSection() {
             </ul>
 
             <div className='mt-10 flex flex-wrap gap-3'>
-              <InkLink href={SITE.resume} download arrow='down'>
-                Download CV
-              </InkLink>
-              <InkLink href='#work'>Explore selected work</InkLink>
+              <InkLink href='#contact'>Start a project</InkLink>
+              {profile.resume && (
+                <InkLink href={asset(profile.resume)} download arrow='down'>
+                  Download CV
+                </InkLink>
+              )}
             </div>
           </Reveal>
 
           <Reveal delay={0.12} className='lg:col-span-5 lg:pt-2'>
-            <Dossier />
+            <Glance />
           </Reveal>
         </div>
 
-        <StackBlock />
-        <EducationBlock />
+        <SkillsBlock index={`${index}.1`} />
+        <EducationBlock index={`${index}.2`} />
       </div>
     </section>
   )

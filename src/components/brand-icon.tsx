@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { SocialId } from '@/content/site'
+import type { SocialId } from '@/content'
 import { cn } from '@/lib/utils'
 
 /* The brand marks from the original site's icon sprite (Lucide no longer ships brand icons) */

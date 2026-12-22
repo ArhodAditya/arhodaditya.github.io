@@ -1,7 +1,8 @@
 import { ArrowUpRightIcon } from 'lucide-react'
 import { Reveal } from '@/components/reveal'
 import { Accent, SectionHeader } from '@/components/section-header'
-import { WRITING } from '@/content/portfolio'
+import type { Article } from '@/content'
+import { useContent } from '@/content/context'
 
 /** The article's tactics board, redrawn in ink hairlines with vermilion runs that march on hover */
 function TacticsBoard() {
@@ -50,45 +51,37 @@ function TacticsBoard() {
   )
 }
 
-/** 03 / Featured Writing: one long read, the whole card a link to it. */
-export function WritingSection() {
-  return (
-    <section id='writing' aria-labelledby='writing-title' className='border-t border-rule'>
-      <div className='page-wrap py-24 md:py-32'>
-        <SectionHeader
-          index='03'
-          id='writing-title'
-          title={
-            <>
-              Featured <Accent>Writing</Accent>
-            </>
-          }
-          readout={WRITING.readout}
-        />
+function formatDate(iso: string) {
+  const date = new Date(`${iso}T00:00:00`)
+  if (Number.isNaN(date.getTime())) return iso
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+}
 
-        <Reveal>
+function ArticleCard({ article }: { article: Article }) {
+  return (
+    <Reveal>
           <article className='group/article relative grid overflow-hidden rounded-[14px] border border-ink/15 bg-paper-hi transition-shadow duration-500 ease-ink hover:shadow-[0_30px_60px_-34px_rgb(23_20_18/0.45)] has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-vermilion lg:grid-cols-12'>
             <div className='flex flex-col p-6 sm:p-10 lg:col-span-7 lg:p-14'>
               <p className='font-mono text-[11px] tracking-[0.2em] text-ash uppercase'>
-                {WRITING.kicker} <span className='tracking-normal normal-case'>{WRITING.source}</span>
+                {article.kicker} {article.source && <span className='tracking-normal normal-case'>({article.source})</span>}
               </p>
               <h3 className='mt-6 font-display text-[clamp(2rem,4.6vw,4.25rem)] leading-[0.92] font-black tracking-[-0.02em] text-balance uppercase'>
                 <a
-                  href={WRITING.url}
+                  href={article.url}
                   target='_blank'
                   rel='noreferrer'
                   className='decoration-vermilion decoration-[3px] underline-offset-[6px] group-hover/article:underline after:absolute after:inset-0 focus-visible:outline-none'
                 >
-                  {WRITING.title}
+                  {article.title}
                   <span className='sr-only'> (opens in a new tab)</span>
                 </a>
               </h3>
-              <p className='mt-6 max-w-xl text-lg/relaxed text-ash'>{WRITING.description}</p>
+              <p className='mt-6 max-w-xl text-lg/relaxed text-ash'>{article.description}</p>
               <p
                 aria-hidden
                 className='mt-10 inline-flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-ink uppercase lg:mt-auto lg:pt-12'
               >
-                {WRITING.cta}
+                Read article
                 <span className='relative grid size-9 place-items-center overflow-hidden rounded-full bg-vermilion text-paper-hi'>
                   <ArrowUpRightIcon
                     strokeWidth={2}
@@ -104,10 +97,38 @@ export function WritingSection() {
 
             <div aria-hidden className='relative flex flex-col justify-center gap-4 bg-sheet p-6 sm:p-10 lg:col-span-5'>
               <TacticsBoard />
-              <span className='font-mono text-[11px] tracking-[0.2em] text-ash uppercase'>{WRITING.boardLabel}</span>
+              <span className='font-mono text-[11px] tracking-[0.2em] text-ash uppercase'>{article.boardLabel}</span>
             </div>
           </article>
-        </Reveal>
+    </Reveal>
+  )
+}
+
+/** Featured Writing: long reads, each card a link to the article. */
+export function WritingSection({ index }: { index: string }) {
+  const { writing } = useContent()
+  if (writing.articles.length === 0) return null
+  const latest = writing.articles[0]?.published
+
+  return (
+    <section id='writing' aria-labelledby='writing-title' className='border-t border-rule'>
+      <div className='page-wrap py-24 md:py-32'>
+        <SectionHeader
+          index={index}
+          id='writing-title'
+          title={
+            <>
+              {writing.title} <Accent>{writing.accent}</Accent>
+            </>
+          }
+          readout={latest ? `Latest · ${formatDate(latest)}` : `${writing.articles.length} articles`}
+        />
+
+        <div className='space-y-8'>
+          {writing.articles.map((article, i) => (
+            <ArticleCard key={`${article.url}-${i}`} article={article} />
+          ))}
+        </div>
       </div>
     </section>
   )

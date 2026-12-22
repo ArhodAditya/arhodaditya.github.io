@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react'
-import { SITE } from '@/content/site'
+import { useEffect, useMemo, useState } from 'react'
+import { useContent } from '@/content/context'
 import { cn } from '@/lib/utils'
 
-const format = (() => {
+function makeFormat(timeZone: string) {
   try {
     const formatter = new Intl.DateTimeFormat('en-GB', {
-      timeZone: SITE.timeZone,
+      timeZone,
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
@@ -16,10 +16,12 @@ const format = (() => {
   } catch {
     return null
   }
-})()
+}
 
-/** The time in Chattogram (GMT+6), ticking once a second. */
+/** The time where Aditya is (Chattogram, GMT+6 by default), ticking once a second. */
 export function LiveClock({ className }: { className?: string }) {
+  const { timeZone } = useContent().profile
+  const format = useMemo(() => makeFormat(timeZone), [timeZone])
   const [now, setNow] = useState(() => format?.(new Date()) ?? '--:--:--')
 
   useEffect(() => {
@@ -28,7 +30,7 @@ export function LiveClock({ className }: { className?: string }) {
     const timer = window.setInterval(() => setNow(format(new Date())), 1000)
 
     return () => window.clearInterval(timer)
-  }, [])
+  }, [format])
 
   return <span className={cn('tabular-nums', className)}>{now}</span>
 }
