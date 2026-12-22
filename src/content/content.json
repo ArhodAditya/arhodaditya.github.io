@@ -532,6 +532,23 @@
         ]
       },
       {
+        "org": "The Whites Stories",
+        "orgNote": "Real Madrid fan community platform",
+        "url": "https://twsbd.page/",
+        "role": "Founder",
+        "period": "Ongoing",
+        "type": "Founder",
+        "points": [
+          "Built the newsroom, Fans Zone and merch store as one Next.js and Supabase app.",
+          "Grow the community and run marketing and merch sales."
+        ],
+        "tags": [
+          "Community",
+          "Content",
+          "E-commerce"
+        ]
+      },
+      {
         "org": "Maéir Trinkets",
         "orgNote": "Premium jewelry e-commerce brand",
         "url": "https://maeirtrinkets.com/",
@@ -550,35 +567,19 @@
         ]
       },
       {
-        "org": "The Whites Stories",
-        "orgNote": "Real Madrid fan community platform",
-        "url": "https://twsbd.page/",
-        "role": "Founder",
-        "period": "Ongoing",
-        "type": "Founder",
+        "org": "Peña Madridista Bangladesh",
+        "orgNote": "The first officially recognized Real Madrid supporters' club in Bangladesh",
+        "url": "https://pmadridistabd.com/",
+        "role": "Managing Editor",
+        "period": "Oct 2022 - March 2025",
+        "type": "Part-time | Remote",
         "points": [
-          "Built the newsroom, Fans Zone and merch store as one Next.js and Supabase app.",
-          "Grow the community and run marketing and merch sales."
+          "Posted Real Madrid news, updates, and other relevant football content.",
+          "Planned matchday posts, selected the best content to share, and provided timely updates to keep followers engaged."
         ],
         "tags": [
-          "Community",
-          "Content",
-          "E-commerce"
-        ]
-      },
-      {
-        "org": "ParaMona&Beee",
-        "orgNote": "Minimalist streetwear clothing brand",
-        "url": "",
-        "role": "Founder",
-        "period": "",
-        "type": "Founder",
-        "points": [
-          "Founded a minimalist streetwear clothing brand."
-        ],
-        "tags": [
-          "Brand",
-          "Apparel"
+          "Digital Media",
+          "Content Strategy"
         ]
       }
     ]
