@@ -1158,15 +1158,27 @@ const BriefCard = () => {
   // Refs
   const waitedRef = useRef({ step: '', ms: 0 })
 
+  const observerRef = useRef< ResizeObserver | null >(null)
+
+  /**
+   * Watches the sheet on screen now; a sheet that leaves stops being watched, and a size of 0 (a sheet already
+   * taken off the page) is ignored, so the held height is always the last written sheet's
+   */
   const measure = useCallback((node: HTMLDivElement | null) => {
+    observerRef.current?.disconnect()
+    observerRef.current = null
+
     if (!node) return
 
-    const observer = new ResizeObserver(() => setSheetHeight(node.offsetHeight))
+    const observer = new ResizeObserver(() => {
+      if (node.offsetHeight > 0) setSheetHeight(node.offsetHeight)
+    })
 
     observer.observe(node)
-
-    return () => observer.disconnect()
+    observerRef.current = observer
   }, [])
+
+  useEffect(() => () => observerRef.current?.disconnect(), [])
 
   // Hooks
   const reduceMotion = useReduce()
