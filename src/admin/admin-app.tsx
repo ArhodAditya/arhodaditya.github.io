@@ -396,7 +396,7 @@ export function AdminApp() {
 
   return (
     <EditorToolsContext.Provider value={tools}>
-      <div className='flex h-dvh flex-col bg-paper text-ink'>
+      <div className='flex h-dvh flex-col overflow-hidden bg-paper text-ink'>
         {/* Top bar */}
         <header className='flex items-center gap-3 border-b border-ink/10 bg-paper-hi px-3 py-2.5 sm:px-5'>
           <a href={liveUrl} target='_blank' rel='noreferrer' className='font-display text-xl font-black tracking-[-0.04em] text-vermilion uppercase'>
@@ -528,7 +528,7 @@ export function AdminApp() {
           </nav>
 
           {/* Form */}
-          <main className={cn('min-w-0 flex-1 overflow-y-auto', mobileView === 'preview' && 'hidden xl:block')}>
+          <main className={cn('min-w-0 flex-1 overflow-x-hidden overflow-y-auto', mobileView === 'preview' && 'hidden xl:block')}>
             {/* Section picker for phones */}
             <div className='border-b border-ink/10 bg-paper-hi px-4 py-2.5 md:hidden'>
               <label htmlFor='section-picker' className='sr-only'>

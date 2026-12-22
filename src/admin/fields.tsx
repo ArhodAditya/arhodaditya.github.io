@@ -730,7 +730,7 @@ function GroupEditor({ field, value, onChange, depth }: { field: Extract<Field, 
   const [open, setOpen] = useState(!field.collapsed)
 
   return (
-    <fieldset className='rounded-[12px] border border-ink/15 bg-paper/60'>
+    <fieldset className='min-w-0 rounded-[12px] border border-ink/15 bg-paper/60'>
       <legend className='sr-only'>{field.label}</legend>
       <button type='button' aria-expanded={open} onClick={() => setOpen(current => !current)} className='flex w-full items-center gap-2.5 px-3.5 py-3 text-left'>
         <ChevronDownIcon className={cn('size-4 text-ash transition-transform', !open && '-rotate-90')} />
