@@ -1152,7 +1152,7 @@ const BriefCard = () => {
   const [typed, setTyped] = useState(0)
   const [stage, setStage] = useState< Stage >('typing')
 
-  // The written sheet's height, held while the envelope shows so the page below never jumps
+  // The written sheet's own height, held only while the envelope shows, so the page below never jumps
   const [sheetHeight, setSheetHeight] = useState< number >()
 
   // Refs
@@ -1289,7 +1289,7 @@ const BriefCard = () => {
       animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
-      <div className='ea-pad-inner' style={sheetHeight ? { minHeight: sheetHeight } : undefined}>
+      <div className='ea-pad-inner' style={stage === 'sealing' && sheetHeight ? { minHeight: sheetHeight } : undefined}>
         <AnimatePresence mode='wait' initial={false}>
           {stage !== 'sealing' ? (
             <m.div
