@@ -1152,33 +1152,8 @@ const BriefCard = () => {
   const [typed, setTyped] = useState(0)
   const [stage, setStage] = useState< Stage >('typing')
 
-  // The written sheet's own height, held only while the envelope shows, so the page below never jumps
-  const [sheetHeight, setSheetHeight] = useState< number >()
-
   // Refs
   const waitedRef = useRef({ step: '', ms: 0 })
-
-  const observerRef = useRef< ResizeObserver | null >(null)
-
-  /**
-   * Watches the sheet on screen now; a sheet that leaves stops being watched, and a size of 0 (a sheet already
-   * taken off the page) is ignored, so the held height is always the last written sheet's
-   */
-  const measure = useCallback((node: HTMLDivElement | null) => {
-    observerRef.current?.disconnect()
-    observerRef.current = null
-
-    if (!node) return
-
-    const observer = new ResizeObserver(() => {
-      if (node.offsetHeight > 0) setSheetHeight(node.offsetHeight)
-    })
-
-    observer.observe(node)
-    observerRef.current = observer
-  }, [])
-
-  useEffect(() => () => observerRef.current?.disconnect(), [])
 
   // Hooks
   const reduceMotion = useReduce()
@@ -1252,6 +1227,7 @@ const BriefCard = () => {
   if (!BRIEF) return null
 
   const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE }
+  const sealing = stage === 'sealing'
   const footer = BRIEF.footer.split('{clock}')
 
   // How much of each fact is on the sheet yet; the rest holds its place, unseen
@@ -1301,17 +1277,17 @@ const BriefCard = () => {
       animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
-      <div className='ea-pad-inner' style={stage === 'sealing' && sheetHeight ? { minHeight: sheetHeight } : undefined}>
-        <AnimatePresence mode='wait' initial={false}>
-          {stage !== 'sealing' ? (
+      {/* The sheet keeps its place while it is sealed, so the card never changes height and the page never moves */}
+      <div className='ea-pad-inner'>
+        <div className='ea-brief-stack'>
             <m.div
               key={`sheet-${round}`}
-              ref={measure}
+              aria-hidden={sealing || undefined}
               className='ea-brief'
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 40, scale: 0.94 }}
+              initial={{ opacity: 0, y: 28, scale: 1 }}
+              animate={sealing ? { opacity: 0, y: 40, scale: 0.94 } : { opacity: 1, y: 0, scale: 1 }}
               transition={swap}
+              style={sealing ? { pointerEvents: 'none' } : undefined}
             >
               <div className='ea-brief-head'>
                 <p className='ea-brief-eyebrow'>{BRIEF.eyebrow}</p>
@@ -1372,23 +1348,26 @@ const BriefCard = () => {
                 )}
               </div>
             </m.div>
-          ) : (
-            <m.div
-              key={`envelope-${round}`}
-              aria-hidden
-              className='ea-letter-envelope-view'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, x: '70%', rotate: 8 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
-            >
-              <p className='ea-brief-eyebrow'>
-                {BRIEF.sealing} · {todayLabel()}
-              </p>
-              <Envelope date={todayLabel()} />
-            </m.div>
-          )}
-        </AnimatePresence>
+
+          <AnimatePresence initial={false}>
+            {sealing && (
+              <m.div
+                key={`envelope-${round}`}
+                aria-hidden
+                className='ea-letter-envelope-view'
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1, transition: reduceMotion ? { duration: 0 } : { delay: 0.35, duration: 0.6, ease: EASE } }}
+                exit={{ opacity: 0, x: '70%', rotate: 8 }}
+                transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
+              >
+                <p className='ea-brief-eyebrow'>
+                  {BRIEF.sealing} · {todayLabel()}
+                </p>
+                <Envelope date={todayLabel()} />
+              </m.div>
+            )}
+          </AnimatePresence>
+        </div>
       </div>
     </m.section>
   )
@@ -2819,11 +2798,19 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 }
 
-/* The sealing view: its caption above the envelope, both centred in the card's space at every width */
-.ea-letter-envelope-view {
+/* The sheet and the envelope share one place: the sheet holds the size, the envelope lies over it */
+.ea-brief-stack {
   position: relative;
   display: flex;
   flex: 1;
+  flex-direction: column;
+}
+
+/* The sealing view: its caption above the envelope, both centred over the sheet's place at every width */
+.ea-letter-envelope-view {
+  position: absolute;
+  inset: 0;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
