@@ -252,7 +252,7 @@ export const SECTIONS: Section[] = [
           brandMark: null,
           featuresTitle: 'What I built',
           features: [],
-          book: { coverLines: ['New'], art: 'sunrise', cover: '#efe9df', type: '#171412', spine: '#ff4829', chapterTitle: '' },
+          book: { coverLines: ['New'], chapter: '', art: 'sunrise', cover: '#efe9df', type: '#171412', spine: '#ff4829', chapterTitle: '' },
         }),
         fields: [
           text('name', 'Name', { required: true }),
@@ -305,6 +305,7 @@ export const SECTIONS: Section[] = [
             collapsed: true,
             fields: [
               strings('coverLines', 'Cover title lines', { addLabel: 'Add line' }),
+              text('chapter', 'First-page label', { placeholder: 'E-commerce' }),
               text('chapterTitle', 'First-page title'),
               {
                 kind: 'select',

@@ -88,6 +88,8 @@ export interface ProjectFeature {
 
 export interface ProjectBook {
   coverLines: string[]
+  /** Short label on the book's first page, e.g. E-commerce */
+  chapter: string
   art: BookArt
   cover: string
   type: string

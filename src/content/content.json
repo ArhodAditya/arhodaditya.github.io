@@ -17,36 +17,118 @@
     "resume": "/ADITYA%20SEN%20GUPTA-Resume.pdf",
     "url": "https://arhodaditya.github.io/",
     "availability": "Taking on freelance builds and open to remote product and engineering roles",
-    "roles": ["Full-Stack Developer", "Growth Marketer", "Founder"],
+    "roles": [
+      "Full-Stack Developer",
+      "Growth Marketer",
+      "Founder"
+    ],
     "socials": [
-      { "id": "linkedin", "label": "LinkedIn", "short": "LinkedIn", "handle": "@aditya-sen-gupta", "href": "https://www.linkedin.com/in/aditya-sen-gupta/", "inHero": true },
-      { "id": "github", "label": "GitHub", "short": "GitHub", "handle": "@ArhodAditya", "href": "https://github.com/ArhodAditya", "inHero": true },
-      { "id": "x", "label": "X (Twitter)", "short": "X", "handle": "@AdityaArhod", "href": "https://x.com/AdityaArhod", "inHero": true },
-      { "id": "instagram", "label": "Instagram", "short": "Instagram", "handle": "@aditya._.sg", "href": "https://www.instagram.com/aditya._.sg", "inHero": true },
-      { "id": "facebook", "label": "Facebook", "short": "Facebook", "handle": "Aditya Sen Gupta", "href": "https://www.facebook.com/profile.php?id=61589653262794", "inHero": false }
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "short": "LinkedIn",
+        "handle": "@aditya-sen-gupta",
+        "href": "https://www.linkedin.com/in/aditya-sen-gupta/",
+        "inHero": true
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "short": "GitHub",
+        "handle": "@ArhodAditya",
+        "href": "https://github.com/ArhodAditya",
+        "inHero": true
+      },
+      {
+        "id": "x",
+        "label": "X (Twitter)",
+        "short": "X",
+        "handle": "@AdityaArhod",
+        "href": "https://x.com/AdityaArhod",
+        "inHero": true
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "short": "Instagram",
+        "handle": "@aditya._.sg",
+        "href": "https://www.instagram.com/aditya._.sg",
+        "inHero": true
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "short": "Facebook",
+        "handle": "Aditya Sen Gupta",
+        "href": "https://www.facebook.com/profile.php?id=61589653262794",
+        "inHero": false
+      }
     ]
   },
   "hero": {
-    "status": { "label": "Available", "detail": "Freelance & remote" },
-    "cta": { "label": "Let’s talk", "href": "#contact" },
-    "roles": ["Full-Stack Developer", "Growth Marketer", "Founder"],
-    "headline": ["I build web products,", "then help them find", "their audience."],
+    "status": {
+      "label": "Available",
+      "detail": "Freelance & remote"
+    },
+    "cta": {
+      "label": "Let’s talk",
+      "href": "#contact"
+    },
+    "roles": [
+      "Full-Stack Developer",
+      "Growth Marketer",
+      "Founder"
+    ],
+    "headline": [
+      "I build web products,",
+      "then help them find",
+      "their audience."
+    ],
     "description": "E-commerce, real-time apps and launch support for founders and teams, working remotely from Bangladesh.",
-    "portrait": { "src": "/adityapfp-cutout.webp", "alt": "Aditya Sen Gupta", "width": 821, "height": 1023 },
+    "portrait": {
+      "src": "/adityapfp-cutout.webp",
+      "alt": "Aditya Sen Gupta",
+      "width": 821,
+      "height": 1023
+    },
     "letter": {
       "eyebrow": "A note to tomorrow",
       "greeting": "Dear tomorrow,",
       "stamp": "Seal & ship",
       "sealing": "Sealed for tomorrow",
       "notes": [
-        { "theme": "Build", "text": "I will turn one real business need into a fast, reliable web product." },
-        { "theme": "Grow", "text": "I will help one more product find the people it was built for." },
-        { "theme": "Learn", "text": "I will learn the tool I don’t know yet by shipping something with it." },
-        { "theme": "Connect", "text": "I will say yes to one more founder with something to build or grow." },
-        { "theme": "Build", "text": "I will ship the next Bid XI update and write up how it works." },
-        { "theme": "Grow", "text": "I will answer one hard question in public and make it useful." },
-        { "theme": "Learn", "text": "I will finish one more semester and keep building alongside it." },
-        { "theme": "Connect", "text": "I will meet one more team I can make something good with." }
+        {
+          "theme": "Build",
+          "text": "I will turn one real business need into a fast, reliable web product."
+        },
+        {
+          "theme": "Grow",
+          "text": "I will help one more product find the people it was built for."
+        },
+        {
+          "theme": "Learn",
+          "text": "I will learn the tool I don’t know yet by shipping something with it."
+        },
+        {
+          "theme": "Connect",
+          "text": "I will say yes to one more founder with something to build or grow."
+        },
+        {
+          "theme": "Build",
+          "text": "I will ship the next Bid XI update and write up how it works."
+        },
+        {
+          "theme": "Grow",
+          "text": "I will answer one hard question in public and make it useful."
+        },
+        {
+          "theme": "Learn",
+          "text": "I will finish one more semester and keep building alongside it."
+        },
+        {
+          "theme": "Connect",
+          "text": "I will meet one more team I can make something good with."
+        }
       ]
     }
   },
@@ -74,28 +156,58 @@
       {
         "title": "Web apps & e-commerce",
         "body": "Custom storefronts and web apps on **Next.js**, **React** and **Supabase**, from the first screen to the admin dashboard, deployed and ready to sell.",
-        "points": ["Storefronts, carts and checkout", "Member accounts and admin dashboards", "Fast, mobile-first builds"],
+        "points": [
+          "Storefronts, carts and checkout",
+          "Member accounts and admin dashboards",
+          "Fast, mobile-first builds"
+        ],
         "proof": [
-          { "label": "Maéir Trinkets", "href": "#maeir" },
-          { "label": "Helia", "href": "#helia" }
+          {
+            "label": "Maéir Trinkets",
+            "href": "#maeir"
+          },
+          {
+            "label": "Helia",
+            "href": "#helia"
+          }
         ]
       },
       {
         "title": "Real-time & interactive",
         "body": "Multiplayer rooms, live tools and interactive features that stay in sync for everyone, hosted at the edge on **Cloudflare**.",
-        "points": ["Live rooms over WebSockets", "Games and interactive fan tools", "Fast edge hosting on Cloudflare"],
+        "points": [
+          "Live rooms over WebSockets",
+          "Games and interactive fan tools",
+          "Fast edge hosting on Cloudflare"
+        ],
         "proof": [
-          { "label": "Bid XI", "href": "#bidxi" },
-          { "label": "The Whites Stories", "href": "#tws" }
+          {
+            "label": "Bid XI",
+            "href": "#bidxi"
+          },
+          {
+            "label": "The Whites Stories",
+            "href": "#tws"
+          }
         ]
       },
       {
         "title": "Launch & growth",
         "body": "Community building, content and launch support, so the people a product is for actually find it and stick around.",
-        "points": ["Community and Reddit growth", "Guides, case studies and reports", "Launch planning and platform research"],
+        "points": [
+          "Community and Reddit growth",
+          "Guides, case studies and reports",
+          "Launch planning and platform research"
+        ],
         "proof": [
-          { "label": "DataCops", "href": "#experience" },
-          { "label": "The Whites Stories", "href": "#tws" }
+          {
+            "label": "DataCops",
+            "href": "#experience"
+          },
+          {
+            "label": "The Whites Stories",
+            "href": "#tws"
+          }
         ]
       }
     ]
@@ -116,18 +228,41 @@
         "overview": "A custom luxury e-commerce storefront for an imported glass-bangles and jewelry brand in Chattogram, delivering to every district of Bangladesh. I co-founded the brand, built the store and run its marketing and sales.",
         "summary": "A custom luxury storefront for a jewelry brand, delivering nationwide across Bangladesh.",
         "facts": [
-          { "term": "Role", "detail": "Co-Founder · Full-stack build, marketing & sales" },
-          { "term": "Catalogue", "detail": "150+ pieces, delivered to every district" }
+          {
+            "term": "Role",
+            "detail": "Co-Founder · Full-stack build, marketing & sales"
+          },
+          {
+            "term": "Catalogue",
+            "detail": "150+ pieces, delivered to every district"
+          }
         ],
-        "stack": ["Next.js", "React", "Tailwind CSS", "Supabase", "PostgreSQL", "Cloudinary", "Vercel"],
+        "stack": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Cloudinary",
+          "Vercel"
+        ],
         "domain": "maeirtrinkets.com",
         "url": "https://maeirtrinkets.com/",
         "sourceUrl": "",
         "screens": {
-          "desktop": { "src": "/maeir-desktop.jpg", "alt": "Maéir Trinkets home page on desktop" },
-          "mobile": { "src": "/maeir-mobile.jpg", "alt": "Maéir Trinkets home page on a phone" }
+          "desktop": {
+            "src": "/maeir-desktop.jpg",
+            "alt": "Maéir Trinkets home page on desktop"
+          },
+          "mobile": {
+            "src": "/maeir-mobile.jpg",
+            "alt": "Maéir Trinkets home page on a phone"
+          }
         },
-        "brandMark": { "src": "/mt.webp", "alt": "The Maéir Trinkets monogram" },
+        "brandMark": {
+          "src": "/mt.webp",
+          "alt": "The Maéir Trinkets monogram"
+        },
         "featuresTitle": "What I built",
         "features": [
           {
@@ -148,7 +283,12 @@
           }
         ],
         "book": {
-          "coverLines": ["Maéir", "Trin-", "kets"],
+          "coverLines": [
+            "Maéir",
+            "Trin-",
+            "kets"
+          ],
+          "chapter": "E-commerce",
           "art": "path",
           "cover": "#e2daf0",
           "type": "#171412",
@@ -167,16 +307,34 @@
         "overview": "A free browser game where 2–6 friends join one room, bid against each other in a live cricket mega auction, then captain their squads through a ball-by-ball hand-cricket season. No sign-up, and it plays on phones.",
         "summary": "A live cricket mega-auction game where 2–6 friends bid in one room, then clash ball by ball.",
         "facts": [
-          { "term": "Role", "detail": "Creator · Product, design & full-stack build" },
-          { "term": "Modes", "detail": "Solo against bot captains, or online rooms for 2–6 players" }
+          {
+            "term": "Role",
+            "detail": "Creator · Product, design & full-stack build"
+          },
+          {
+            "term": "Modes",
+            "detail": "Solo against bot captains, or online rooms for 2–6 players"
+          }
         ],
-        "stack": ["React", "TypeScript", "Cloudflare Workers", "PartyServer", "WebSockets"],
+        "stack": [
+          "React",
+          "TypeScript",
+          "Cloudflare Workers",
+          "PartyServer",
+          "WebSockets"
+        ],
         "domain": "bidxi.tech",
         "url": "https://bidxi.tech/",
         "sourceUrl": "",
         "screens": {
-          "desktop": { "src": "/bidxi-desktop.jpg", "alt": "Bid XI title screen on desktop, with a featured legend card" },
-          "mobile": { "src": "/bidxi-mobile.jpg", "alt": "Bid XI title screen on a phone" }
+          "desktop": {
+            "src": "/bidxi-desktop.jpg",
+            "alt": "Bid XI title screen on desktop, with a featured legend card"
+          },
+          "mobile": {
+            "src": "/bidxi-mobile.jpg",
+            "alt": "Bid XI title screen on a phone"
+          }
         },
         "brandMark": null,
         "featuresTitle": "What I built",
@@ -199,7 +357,11 @@
           }
         ],
         "book": {
-          "coverLines": ["Bid", "XI"],
+          "coverLines": [
+            "Bid",
+            "XI"
+          ],
+          "chapter": "Multiplayer game",
           "art": "lamp",
           "cover": "#f1e2b3",
           "type": "#171412",
@@ -218,16 +380,35 @@
         "overview": "An independent home for Bangladeshi Real Madrid supporters (*Pasión Blanca, desde Bangladesh*) that combines a newsroom, interactive fan tools and merchandise drops in one app. I built it and grow its community.",
         "summary": "A newsroom, fan zone and merch store for Bangladeshi Real Madrid supporters, in one app.",
         "facts": [
-          { "term": "Role", "detail": "Founder · Lead developer & community growth" },
-          { "term": "Platform", "detail": "Newsroom, Fans Zone and store in one app" }
+          {
+            "term": "Role",
+            "detail": "Founder · Lead developer & community growth"
+          },
+          {
+            "term": "Platform",
+            "detail": "Newsroom, Fans Zone and store in one app"
+          }
         ],
-        "stack": ["Next.js", "React", "Tailwind CSS", "Supabase", "Cloudinary", "Vercel"],
+        "stack": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Supabase",
+          "Cloudinary",
+          "Vercel"
+        ],
         "domain": "twsbd.page",
         "url": "https://twsbd.page/",
         "sourceUrl": "",
         "screens": {
-          "desktop": { "src": "/tws-desktop.jpg", "alt": "The Whites Stories home page on desktop" },
-          "mobile": { "src": "/tws-mobile.jpg", "alt": "The Whites Stories home page on a phone" }
+          "desktop": {
+            "src": "/tws-desktop.jpg",
+            "alt": "The Whites Stories home page on desktop"
+          },
+          "mobile": {
+            "src": "/tws-mobile.jpg",
+            "alt": "The Whites Stories home page on a phone"
+          }
         },
         "brandMark": null,
         "featuresTitle": "What I built",
@@ -250,7 +431,12 @@
           }
         ],
         "book": {
-          "coverLines": ["The", "Whites", "Stories"],
+          "coverLines": [
+            "The",
+            "Whites",
+            "Stories"
+          ],
+          "chapter": "Media & community",
           "art": "days",
           "cover": "#d3e6f1",
           "type": "#171412",
@@ -269,15 +455,31 @@
         "overview": "A Bangladesh-localized e-commerce platform I built from scratch for my B.Sc. coursework: an 8-table MySQL schema, storefront with bKash, Nagad and cash on delivery, and an admin with Chart.js analytics and CSV/PDF exports.",
         "summary": "A from-scratch PHP and MySQL store with an analytics admin, built solo for my CSE degree.",
         "facts": [
-          { "term": "Role", "detail": "Solo full-stack developer" }
+          {
+            "term": "Role",
+            "detail": "Solo full-stack developer"
+          }
         ],
-        "stack": ["PHP 8", "MySQL", "PDO", "JavaScript", "Bootstrap 5", "Chart.js"],
+        "stack": [
+          "PHP 8",
+          "MySQL",
+          "PDO",
+          "JavaScript",
+          "Bootstrap 5",
+          "Chart.js"
+        ],
         "domain": "heliashop.site.je",
         "url": "https://heliashop.site.je/",
         "sourceUrl": "https://github.com/ArhodAditya/helia-ecommerce",
         "screens": {
-          "desktop": { "src": "/helia-desktop.jpg", "alt": "Helia storefront home page on desktop" },
-          "mobile": { "src": "/helia-mobile.jpg", "alt": "Helia storefront home page on a phone" }
+          "desktop": {
+            "src": "/helia-desktop.jpg",
+            "alt": "Helia storefront home page on desktop"
+          },
+          "mobile": {
+            "src": "/helia-mobile.jpg",
+            "alt": "Helia storefront home page on a phone"
+          }
         },
         "brandMark": null,
         "featuresTitle": "Highlights",
@@ -292,7 +494,10 @@
           }
         ],
         "book": {
-          "coverLines": ["Helia"],
+          "coverLines": [
+            "Helia"
+          ],
+          "chapter": "Full-stack build",
           "art": "sunrise",
           "cover": "#f8dccb",
           "type": "#171412",
@@ -319,7 +524,12 @@
           "Write the weekly *Case of the Week* series, playbook guides and weekly reports, and run content for the r/Grow_With_DataCops community.",
           "Help soft-launch Kard, a second product from the same team, including researching launch platforms."
         ],
-        "tags": ["Community growth", "Reddit", "Content", "Product launch"]
+        "tags": [
+          "Community growth",
+          "Reddit",
+          "Content",
+          "Product launch"
+        ]
       },
       {
         "org": "Maéir Trinkets",
@@ -332,7 +542,12 @@
           "Built and run the storefront end to end: catalogue, checkout, member accounts, admin and AI assistant.",
           "Lead the brand’s marketing, audience growth and sales."
         ],
-        "tags": ["Next.js", "Supabase", "Marketing", "Sales"]
+        "tags": [
+          "Next.js",
+          "Supabase",
+          "Marketing",
+          "Sales"
+        ]
       },
       {
         "org": "The Whites Stories",
@@ -345,7 +560,11 @@
           "Built the newsroom, Fans Zone and merch store as one Next.js and Supabase app.",
           "Grow the community and run marketing and merch sales."
         ],
-        "tags": ["Community", "Content", "E-commerce"]
+        "tags": [
+          "Community",
+          "Content",
+          "E-commerce"
+        ]
       },
       {
         "org": "ParaMona&Beee",
@@ -354,8 +573,13 @@
         "role": "Founder",
         "period": "",
         "type": "Founder",
-        "points": ["Founded a minimalist streetwear clothing brand."],
-        "tags": ["Brand", "Apparel"]
+        "points": [
+          "Founded a minimalist streetwear clothing brand."
+        ],
+        "tags": [
+          "Brand",
+          "Apparel"
+        ]
       }
     ]
   },
@@ -365,33 +589,83 @@
     "readout": "B.Sc. CSE · Chattogram",
     "bio": "I’m a full-stack developer and growth marketer in Chattogram, Bangladesh. I build production web products with **Next.js**, **React**, **TypeScript** and **Supabase**, and I’ve run the marketing and sales for the businesses I co-founded, so I build with the people who’ll use the product in mind. I’m finishing a B.Sc. in Computer Science and work remotely.",
     "glance": [
-      { "term": "Based in", "detail": "Chattogram, Bangladesh" },
-      { "term": "Local time", "detail": "{clock}" },
-      { "term": "Open to", "detail": "Freelance projects · Remote roles" },
-      { "term": "Now", "detail": "Community & Growth at DataCops" },
-      { "term": "Languages", "detail": "English · Bangla" }
+      {
+        "term": "Based in",
+        "detail": "Chattogram, Bangladesh"
+      },
+      {
+        "term": "Local time",
+        "detail": "{clock}"
+      },
+      {
+        "term": "Open to",
+        "detail": "Freelance projects · Remote roles"
+      },
+      {
+        "term": "Now",
+        "detail": "Community & Growth at DataCops"
+      },
+      {
+        "term": "Languages",
+        "detail": "English · Bangla"
+      }
     ],
     "skillsTitle": "Skills",
     "skills": [
       {
         "icon": "layout",
         "title": "Frontend",
-        "items": ["Next.js (App Router)", "React", "TypeScript", "JavaScript (ES6+)", "Tailwind CSS", "HTML5 & CSS3", "Responsive design", "Chart.js"]
+        "items": [
+          "Next.js (App Router)",
+          "React",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "Tailwind CSS",
+          "HTML5 & CSS3",
+          "Responsive design",
+          "Chart.js"
+        ]
       },
       {
         "icon": "database",
         "title": "Backend & cloud",
-        "items": ["Supabase", "PostgreSQL", "MySQL", "Row-Level Security", "REST APIs", "PHP", "Cloudflare Workers", "WebSockets (PartyServer)", "Cloudinary", "Vercel"]
+        "items": [
+          "Supabase",
+          "PostgreSQL",
+          "MySQL",
+          "Row-Level Security",
+          "REST APIs",
+          "PHP",
+          "Cloudflare Workers",
+          "WebSockets (PartyServer)",
+          "Cloudinary",
+          "Vercel"
+        ]
       },
       {
         "icon": "megaphone",
         "title": "Growth & marketing",
-        "items": ["Community building", "Reddit marketing", "Content & copywriting", "Product launches", "Conversion tracking basics", "Weekly reporting"]
+        "items": [
+          "Community building",
+          "Reddit marketing",
+          "Content & copywriting",
+          "Product launches",
+          "Conversion tracking basics",
+          "Weekly reporting"
+        ]
       },
       {
         "icon": "cpu",
         "title": "Foundations & workflow",
-        "items": ["C++", "Java (OOP)", "SQL & database design", "Data structures & algorithms", "Computer networking", "Git & GitHub", "AI-assisted development (Claude Code)"]
+        "items": [
+          "C++",
+          "Java (OOP)",
+          "SQL & database design",
+          "Data structures & algorithms",
+          "Computer networking",
+          "Git & GitHub",
+          "AI-assisted development (Claude Code)"
+        ]
       }
     ]
   },
@@ -401,8 +675,17 @@
     "degree": "B.Sc. in Computer Science & Engineering",
     "school": "East Delta University, Chattogram, Bangladesh",
     "note": "Transferred foundational credits from American International University-Bangladesh (AIUB).",
-    "path": { "from": "AIUB", "to": "EDU" },
-    "focus": ["Algorithms", "Database Management Systems", "Computer Networking", "Digital Logic Design", "Engineering Mathematics"],
+    "path": {
+      "from": "AIUB",
+      "to": "EDU"
+    },
+    "focus": [
+      "Algorithms",
+      "Database Management Systems",
+      "Computer Networking",
+      "Digital Logic Design",
+      "Engineering Mathematics"
+    ],
     "certifications": []
   },
   "writing": {

@@ -35,7 +35,7 @@ export function buildHeroProps(content: SiteContent): EliasProps {
       topics: project.stack.slice(0, 2),
       art: project.book.art,
       colors: { cover: project.book.cover, type: project.book.type, spine: project.book.spine },
-      chapter: `${String(index + 1).padStart(2, '0')} · ${project.kicker}`,
+      chapter: `${String(index + 1).padStart(2, '0')} · ${project.book.chapter || project.kicker}`,
       chapterTitle: project.book.chapterTitle,
       text: project.summary,
     })),
