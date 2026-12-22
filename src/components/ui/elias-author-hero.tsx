@@ -1089,12 +1089,33 @@ const BriefCard = () => {
   })
   const footer = BRIEF.footer.split('{clock}')
 
+  // The arrow stays on the line of the fact's last word, so it never wraps onto a line of its own
+  const linked = (value: string) => {
+    const cut = value.trimEnd().lastIndexOf(' ')
+    const arrow = <ArrowUpRightIcon aria-hidden className='ea-brief-arrow' />
+
+    return cut < 0 ? (
+      <span className='ea-brief-tail'>
+        {value}
+        {arrow}
+      </span>
+    ) : (
+      <>
+        <span>{value.slice(0, cut + 1)}</span>
+        <span className='ea-brief-tail'>
+          <span>{value.slice(cut + 1)}</span>
+          {arrow}
+        </span>
+      </>
+    )
+  }
+
   return (
     <m.section
       aria-label={BRIEF.eyebrow}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
-      animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
+      animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
       <div className='ea-pad-inner'>
@@ -1116,8 +1137,7 @@ const BriefCard = () => {
                 <dd className='ea-brief-value'>
                   {fact.href ? (
                     <a className='ea-brief-link' {...linkProps(fact.href)}>
-                      <span>{fact.value}</span>
-                      <ArrowUpRightIcon aria-hidden className='ea-brief-arrow' />
+                      {linked(fact.value)}
                     </a>
                   ) : (
                     fact.value
@@ -2393,9 +2413,9 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 .ea-brief-row {
   display: grid;
-  grid-template-columns: 5.6em 1fr;
+  grid-template-columns: 5.2em 1fr;
   align-items: baseline;
-  gap: 12px;
+  gap: 10px;
   padding-block: 9px;
   border-top: 1px solid rgb(23 20 18 / 0.1);
 }
@@ -2422,9 +2442,13 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   text-decoration: none;
 }
 
-.ea-brief-link > span {
+.ea-brief-link span:not(.ea-brief-tail) {
   background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ea-brief-tail {
+  white-space: nowrap;
 }
 
 .ea-brief-arrow {
@@ -2445,7 +2469,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 @media (hover: hover) {
-  .ea-brief-link:hover > span {
+  .ea-brief-link:hover span:not(.ea-brief-tail) {
     background-size: 100% 1px;
   }
 
