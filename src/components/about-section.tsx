@@ -29,7 +29,7 @@ function SubHeader({ id, index, title, readout }: { id: string; index: string; t
 }
 
 /**
- * At a glance, typed up on a sheet like the hero's letter: where, when (a live clock), what Aditya is open to and
+ * At a glance, typed up on a sheet like the hero's short-version card: where, when (a live clock), what Aditya is open to and
  * what he is doing now, with a stamp that says he is available.
  */
 function Glance() {

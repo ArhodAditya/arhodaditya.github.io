@@ -4,8 +4,11 @@ import { asset } from '@/lib/asset'
 
 /**
  * Maps content.json onto the Elias hero's props: the books are the projects marked "Show in hero", and the
- * letter types out the notes one after another, each with its theme.
+ * short-version card shows the facts, with {projects} as the number of projects and {clock} as the live time.
  */
+// A file in /public resolves against the site's base path; anchors and full links pass through
+const localHref = (href: string) => (href.startsWith('/') ? asset(href) : href.trim())
+
 export function buildHeroProps(content: SiteContent): EliasProps {
   const { profile, hero, work } = content
   const books = work.projects.filter(project => project.inHero)
@@ -40,16 +43,15 @@ export function buildHeroProps(content: SiteContent): EliasProps {
       text: project.summary,
     })),
     bookCard: { href: '#work', open: 'Open', close: 'Close and show the next project', folio: '1' },
-    letter: {
-      eyebrow: hero.letter.eyebrow,
-      greeting: hero.letter.greeting,
-      stamp: hero.letter.stamp,
-      postmark: 'Tomorrow',
-      seal: profile.firstName.charAt(0).toUpperCase(),
-      sealing: hero.letter.sealing,
-      messages: hero.letter.notes.map(note => note.text),
-      themes: hero.letter.notes.map(note => note.theme),
-      counter: 'Note',
+    brief: {
+      eyebrow: hero.brief.eyebrow,
+      badge: { value: hero.brief.badge.value.replace('{projects}', String(work.projects.length)), label: hero.brief.badge.label },
+      facts: hero.brief.facts
+        .filter(fact => fact.label.trim() || fact.value.trim())
+        .map(fact => ({ label: fact.label, value: fact.value, href: localHref(fact.href) })),
+      footer: hero.brief.footer,
+      link: { label: hero.brief.link.label, href: localHref(hero.brief.link.href) },
+      timeZone: profile.timeZone,
     },
     socialLinks: profile.socials.filter(link => link.inHero).map(link => ({ label: link.short, href: link.href })),
   }
