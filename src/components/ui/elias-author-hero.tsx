@@ -76,6 +76,12 @@ export interface EliasBrief {
   link?: { label: string; href: string }
   /** IANA time zone for {clock}, e.g. Asia/Dhaka */
   timeZone?: string
+  /** Caption shown with the sealed envelope, e.g. "Sealed & sent" */
+  sealing?: string
+  /** Word printed in the postmark above the date, e.g. a city */
+  postmark?: string
+  /** The monogram pressed into the wax seal */
+  seal?: string
 }
 
 export interface EliasSocialLink {
@@ -1065,29 +1071,185 @@ const useLocalTime = (timeZone: string | undefined) => {
 const linkProps = (href: string) =>
   href.startsWith('#') || href.startsWith('/') ? { href } : { href, target: '_blank', rel: 'noreferrer' }
 
+type Stage = 'typing' | 'pressing' | 'reading' | 'sealing'
+
+// The card's typewriter pace and its pauses, in seconds
+const BRIEF_TIMING = { perCharacter: 0.032, betweenRows: 0.35, beforePress: 0.9, press: 0.8, read: 9, sealHold: 4.8 }
+
+// Today's date as the postmark shows it, read when the envelope is drawn
+const todayLabel = () => new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+
+type EnvelopeProps = { date: string }
+
 /**
- * The short version: a sheet of paper under the name that answers what a hiring manager asks first. What this
- * person does now, what they have shipped, where they have been and what they build with, then where and when
- * they are, with a live clock. Each row slides up in turn as the hero opens.
+ * The envelope from the back, built in code, and the sealing in four beats: the letter slides down into the
+ * pocket, the flap swings shut over it, the orange wax seal is pressed, and the postmark for the day it opens
+ * is stamped on the bottom fold
+ */
+const Envelope = ({ date }: EnvelopeProps) => {
+  // Hooks
+  const { BRIEF } = useElias()
+  const reduceMotion = useReduce()
+
+  // Vars
+  const timing = (delay: number, duration: number) =>
+    reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE }
+
+  return (
+    <span aria-hidden className='ea-envelope'>
+      {/* The letter, behind the folds and in front of the envelope's back, so it disappears into the pocket */}
+      <m.span
+        className='ea-envelope-letter'
+        initial={{ transform: 'translateY(-78%)' }}
+        animate={{ transform: 'translateY(6%)' }}
+        transition={timing(0.2, 1.05)}
+      />
+      <span className='ea-envelope-side ea-envelope-left' />
+      <span className='ea-envelope-side ea-envelope-right' />
+      <span className='ea-envelope-bottom' />
+      <m.span
+        className='ea-envelope-flap'
+        initial={{ transform: 'rotateX(180deg)', opacity: 0 }}
+        animate={{ transform: 'rotateX(0deg)', opacity: 1 }}
+        transition={timing(1.2, 0.95)}
+      >
+        <span className='ea-envelope-flap-shape' />
+      </m.span>
+      <m.span
+        className='ea-wax-seal font-ea-display'
+        initial={{ transform: 'scale(2.2)', opacity: 0 }}
+        animate={{ transform: 'scale(1)', opacity: 1 }}
+        transition={timing(2.25, 0.55)}
+      >
+        {BRIEF?.seal}
+      </m.span>
+      <m.span
+        className='ea-postmark'
+        initial={{ transform: 'scale(1.7) rotate(-34deg)', opacity: 0 }}
+        animate={{ transform: 'scale(1) rotate(-12deg)', opacity: 1 }}
+        transition={timing(2.75, 0.55)}
+      >
+        <span>{BRIEF?.postmark}</span>
+        <span className='ea-postmark-date'>{date}</span>
+      </m.span>
+    </span>
+  )
+}
+
+/**
+ * The short version, written like a letter. A fresh sheet arrives and each fact is typed onto it like a
+ * typewriter, row by row; the stamp presses once the last one is finished, and the sheet rests so it can be read.
+ * Then it is packed into an envelope, sealed and postmarked, and a fresh sheet arrives to type it again. Every
+ * fact keeps its place on the sheet from the start, so nothing shifts as it types. Under reduced motion the sheet
+ * simply rests, written, and the facts are links from the first moment.
  */
 const BriefCard = () => {
   // Context
   const { BRIEF, MOTION } = useElias()
 
+  // States
+  const [round, setRound] = useState(0)
+  const [typed, setTyped] = useState(0)
+  const [stage, setStage] = useState< Stage >('typing')
+
+  // The written sheet's height, held while the envelope shows so the page below never jumps
+  const [sheetHeight, setSheetHeight] = useState< number >()
+
+  // Refs
+  const waitedRef = useRef({ step: '', ms: 0 })
+
+  const measure = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+
+    const observer = new ResizeObserver(() => setSheetHeight(node.offsetHeight))
+
+    observer.observe(node)
+
+    return () => observer.disconnect()
+  }, [])
+
   // Hooks
   const reduceMotion = useReduce()
   const started = useIntroStarted()
+  const onScreen = useHeroOnScreen()
   const time = useLocalTime(BRIEF?.timeZone)
+
+  // Vars
+  const facts = BRIEF?.facts ?? []
+  const total = facts.reduce((sum, fact) => sum + fact.value.length, 0)
+  const shownCount = reduceMotion ? total : typed
+  const finished = shownCount >= total
+
+  // Which row the caret is on and how far into it, so a short pause can fall between rows
+  let cursorRow = -1
+  let left = shownCount
+
+  for (let index = 0; index < facts.length; index++) {
+    if (left < facts[index].value.length) {
+      cursorRow = index
+      break
+    }
+
+    left -= facts[index].value.length
+  }
+
+  /**
+   * One step at a time: the next character, the press, the rest, the sealing, then a fresh sheet. Off screen or in
+   * a hidden tab it holds, and waitedRef keeps how long the step had waited so it picks up with the rest
+   */
+  useEffect(() => {
+    if (!started || reduceMotion || !onScreen || total === 0) return
+
+    let delay: number
+    let step: () => void
+
+    if (stage === 'typing' && typed < total) {
+      const atRowStart = cursorRow > 0 && left === 0
+
+      delay = BRIEF_TIMING.perCharacter + (atRowStart ? BRIEF_TIMING.betweenRows : 0)
+      step = () => setTyped(count => count + 1)
+    } else if (stage === 'typing') {
+      delay = BRIEF_TIMING.beforePress
+      step = () => setStage('pressing')
+    } else if (stage === 'pressing') {
+      delay = BRIEF_TIMING.press
+      step = () => setStage('reading')
+    } else if (stage === 'reading') {
+      delay = BRIEF_TIMING.read
+      step = () => setStage('sealing')
+    } else {
+      delay = BRIEF_TIMING.sealHold
+      step = () => {
+        setRound(current => current + 1)
+        setTyped(0)
+        setStage('typing')
+      }
+    }
+
+    const key = `${round}:${stage}:${typed}`
+    const waited = waitedRef.current.step === key ? waitedRef.current.ms : 0
+    const begun = performance.now() - waited
+    const timer = window.setTimeout(step, Math.max(0, delay * 1000 - waited))
+
+    return () => {
+      waitedRef.current = { step: key, ms: performance.now() - begun }
+      window.clearTimeout(timer)
+    }
+  }, [started, reduceMotion, onScreen, total, round, stage, typed, cursorRow, left])
 
   if (!BRIEF) return null
 
-  const base = MOTION.delays.pad + 0.35
-  const rise = (step: number) => ({
-    initial: { opacity: 0, transform: 'translateY(10px)' },
-    animate: started ? { opacity: 1, transform: 'translateY(0px)' } : undefined,
-    transition: reveal(reduceMotion, base + step * 0.09, 0.8)
-  })
+  const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE }
   const footer = BRIEF.footer.split('{clock}')
+
+  // How much of each fact is on the sheet yet; the rest holds its place, unseen
+  const starts = facts.map((_, index) => facts.slice(0, index).reduce((sum, fact) => sum + fact.value.length, 0))
+
+  const rows = facts.map((fact, index) => {
+    const count = Math.max(0, Math.min(fact.value.length, shownCount - starts[index]))
+
+    return { ...fact, count, done: count === fact.value.length }
+  })
 
   // The arrow stays on the line of the fact's last word, so it never wraps onto a line of its own
   const linked = (value: string) => {
@@ -1110,6 +1272,15 @@ const BriefCard = () => {
     )
   }
 
+  // A fact while it is typed: the typed part, the caret, then the rest of the line held in place but unseen
+  const typing = (value: string, count: number, caret: boolean) => (
+    <span aria-hidden>
+      {value.slice(0, count)}
+      {caret && <span className='ea-letter-caret' />}
+      <span className='ea-brief-unwritten'>{value.slice(count)}</span>
+    </span>
+  )
+
   return (
     <m.section
       aria-label={BRIEF.eyebrow}
@@ -1118,55 +1289,94 @@ const BriefCard = () => {
       animate={started ? { clipPath: 'inset(-10% -10% -10% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
-      <div className='ea-pad-inner'>
-        <div className='ea-brief'>
-          <div className='ea-brief-head'>
-            <p className='ea-brief-eyebrow'>{BRIEF.eyebrow}</p>
-            {BRIEF.badge && BRIEF.badge.value && (
-              <p className='ea-brief-badge'>
-                <span className='ea-brief-badge-value'>{BRIEF.badge.value}</span>
-                <span className='ea-brief-badge-label'>{BRIEF.badge.label}</span>
+      <div className='ea-pad-inner' style={sheetHeight ? { minHeight: sheetHeight } : undefined}>
+        <AnimatePresence mode='wait' initial={false}>
+          {stage !== 'sealing' ? (
+            <m.div
+              key={`sheet-${round}`}
+              ref={measure}
+              className='ea-brief'
+              initial={{ opacity: 0, y: 28 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 40, scale: 0.94 }}
+              transition={swap}
+            >
+              <div className='ea-brief-head'>
+                <p className='ea-brief-eyebrow'>{BRIEF.eyebrow}</p>
+                {BRIEF.badge && BRIEF.badge.value && (
+                  <p className={cn('ea-brief-badge', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
+                    <span className='ea-brief-badge-value'>{BRIEF.badge.value}</span>
+                    <span className='ea-brief-badge-label'>{BRIEF.badge.label}</span>
+                  </p>
+                )}
+              </div>
+
+              <dl className='ea-brief-facts'>
+                {rows.map((fact, index) => {
+                  const caret = stage === 'typing' && !reduceMotion && index === (cursorRow < 0 ? -1 : cursorRow)
+
+                  return (
+                    <div key={`${fact.label}-${index}`} className='ea-brief-row'>
+                      <dt className={cn('ea-brief-term', fact.count === 0 && !caret && 'ea-brief-unwritten')}>
+                        {fact.label}
+                      </dt>
+                      <dd className='ea-brief-value'>
+                        {/* Screen readers get each fact once, whole, instead of every typed character */}
+                        {!fact.done && <span className='sr-only'>{fact.value}</span>}
+                        {fact.done ? (
+                          fact.href ? (
+                            <a className='ea-brief-link' {...linkProps(fact.href)}>
+                              {linked(fact.value)}
+                            </a>
+                          ) : (
+                            fact.value
+                          )
+                        ) : (
+                          typing(fact.value, fact.count, caret)
+                        )}
+                      </dd>
+                    </div>
+                  )
+                })}
+              </dl>
+
+              <div className='ea-brief-foot'>
+                <p className='ea-brief-place'>
+                  <span aria-hidden className='ea-brief-dot' />
+                  <span>
+                    {footer.map((part, index) => (
+                      <Fragment key={index}>
+                        {index > 0 && <time className='ea-brief-time'>{time ?? '--:--'}</time>}
+                        {part}
+                      </Fragment>
+                    ))}
+                  </span>
+                </p>
+                {BRIEF.link && BRIEF.link.label && BRIEF.link.href && (
+                  <a className='ea-brief-cta' {...linkProps(BRIEF.link.href)}>
+                    {BRIEF.link.label}
+                    <ArrowRightIcon aria-hidden className='ea-brief-arrow' />
+                  </a>
+                )}
+              </div>
+            </m.div>
+          ) : (
+            <m.div
+              key={`envelope-${round}`}
+              aria-hidden
+              className='ea-letter-envelope-view'
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0, x: '70%', rotate: 8 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
+            >
+              <p className='ea-brief-eyebrow'>
+                {BRIEF.sealing} · {todayLabel()}
               </p>
-            )}
-          </div>
-
-          <dl className='ea-brief-facts'>
-            {BRIEF.facts.map((fact, index) => (
-              <m.div key={`${fact.label}-${index}`} className='ea-brief-row' {...rise(index)}>
-                <dt className='ea-brief-term'>{fact.label}</dt>
-                <dd className='ea-brief-value'>
-                  {fact.href ? (
-                    <a className='ea-brief-link' {...linkProps(fact.href)}>
-                      {linked(fact.value)}
-                    </a>
-                  ) : (
-                    fact.value
-                  )}
-                </dd>
-              </m.div>
-            ))}
-          </dl>
-
-          <m.div className='ea-brief-foot' {...rise(BRIEF.facts.length)}>
-            <p className='ea-brief-place'>
-              <span aria-hidden className='ea-brief-dot' />
-              <span>
-                {footer.map((part, index) => (
-                  <Fragment key={index}>
-                    {index > 0 && <time className='ea-brief-time'>{time ?? '--:--'}</time>}
-                    {part}
-                  </Fragment>
-                ))}
-              </span>
-            </p>
-            {BRIEF.link && BRIEF.link.label && BRIEF.link.href && (
-              <a className='ea-brief-cta' {...linkProps(BRIEF.link.href)}>
-                {BRIEF.link.label}
-                <ArrowRightIcon aria-hidden className='ea-brief-arrow' />
-              </a>
-            )}
-          </m.div>
-        </div>
+              <Envelope date={todayLabel()} />
+            </m.div>
+          )}
+        </AnimatePresence>
       </div>
     </m.section>
   )
@@ -2357,7 +2567,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   border-radius: 4px;
   background: #fbf9f5;
   box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
-  transform: rotate(-1.2deg);
+  rotate: -1.2deg;
   overflow: hidden;
 }
 
@@ -2554,6 +2764,197 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   text-transform: uppercase;
 }
 
+
+/* The stamp is dim while the sheet is typed, full once it is finished, and pressed flat in orange */
+.ea-brief-badge {
+  opacity: 0.35;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s,
+    color 0.3s,
+    opacity 0.4s;
+}
+
+.ea-brief-badge.is-ready {
+  opacity: 1;
+}
+
+.ea-brief-badge.is-pressed {
+  background: var(--color-ea-accent);
+  color: var(--color-ea-page);
+  transform: rotate(0deg) scale(0.9);
+}
+
+/* The part of a fact not typed yet: it keeps the line's place, unseen */
+.ea-brief-unwritten {
+  visibility: hidden;
+}
+
+/* The typewriter's caret: an orange block that blinks after the last typed character */
+.ea-letter-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1.05em;
+  margin-left: 1px;
+  background: var(--color-ea-accent);
+  vertical-align: -0.18em;
+  animation: ea-caret 1s steps(2, jump-none) infinite;
+}
+
+@keyframes ea-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* The sealing view: its caption above the envelope, both centred in the card's space at every width */
+.ea-letter-envelope-view {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+/**
+ * The envelope from the back: paper body, two side folds and a bottom fold meeting under a top flap that is
+ * hinged at the top edge. Sized in its own width (cqw) so the seal and postmark keep their proportions.
+ */
+.ea-envelope {
+  position: relative;
+  display: block;
+  width: min(100%, 320px);
+  aspect-ratio: 1.62;
+  border-radius: 6px;
+  background: #e6dccb;
+  box-shadow:
+    0 22px 40px -22px rgb(23 20 18 / 0.55),
+    0 2px 6px -2px rgb(23 20 18 / 0.18);
+  container-type: inline-size;
+  perspective: 900px;
+}
+
+.ea-envelope > span {
+  position: absolute;
+}
+
+/* The letter being packed: a folded sheet with a few typed lines, slid down behind the folds */
+.ea-envelope-letter {
+  inset: 6% 7% auto;
+  height: 86%;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
+      no-repeat,
+    #fbf9f5;
+  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
+}
+
+.ea-envelope-side {
+  inset: 0;
+  border-radius: 6px;
+  background: #ece3d4;
+}
+
+.ea-envelope-left {
+  clip-path: polygon(0 0, 52% 56%, 0 100%);
+}
+
+.ea-envelope-right {
+  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
+}
+
+.ea-envelope-bottom {
+  inset: 0;
+  border-radius: 6px;
+  background: #f4eee4;
+  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
+}
+
+/* The flap's soft shadow comes from a filter on its wrapper, since a clip-path would cut a box-shadow off */
+.ea-envelope-flap {
+  inset: 0 0 auto;
+  height: 60%;
+  filter: drop-shadow(0 3px 3px rgb(23 20 18 / 0.18));
+  transform-origin: top center;
+}
+
+.ea-envelope-flap-shape {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+/* The wax seal, pressed where the flap's tip meets the folds: a slightly domed disc with a raised rim */
+.ea-wax-seal {
+  top: 60%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 17cqw;
+  aspect-ratio: 1;
+  margin: -8.5cqw 0 0 -8.5cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
+  box-shadow:
+    0 3px 6px rgb(23 20 18 / 0.3),
+    inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
+  color: rgb(246 244 240 / 0.9);
+  font-size: 7.5cqw;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* A round postmark on the bottom fold, with cancellation bars running off to its left */
+.ea-postmark {
+  right: 7%;
+  bottom: 9%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 23cqw;
+  aspect-ratio: 1;
+  border: 0.5cqw solid var(--color-ea-accent);
+  border-radius: 50%;
+  color: var(--color-ea-accent);
+  font-size: 2.6cqw;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.ea-postmark::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border: 0.25cqw solid currentColor;
+  border-radius: 50%;
+}
+
+.ea-postmark::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  right: 100%;
+  width: 26cqw;
+  height: 40%;
+  background: repeating-linear-gradient(to bottom, currentColor 0 0.4cqw, transparent 0.4cqw 2.2cqw);
+  opacity: 0.7;
+}
+
+.ea-postmark-date {
+  font-family: var(--font-ea-mono);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
 /**
  * Landscape screens from 1024px: the design's composition, measured on a 1280px grid in units of --ea-u, so
  * it scales with the container (1.0625px at 1440, never more). The canvas fills the hero below the navbar.
@@ -2712,7 +3113,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   .ea-brief {
     padding: calc(20 * var(--ea-u)) calc(24 * var(--ea-u)) calc(22 * var(--ea-u));
     border-radius: 4px 4px 0 0;
-    transform: rotate(-1deg);
+    rotate: -1deg;
     transform-origin: 50% 100%;
   }
 
@@ -2748,6 +3149,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
   .ea-brief-foot {
     padding-top: calc(12 * var(--ea-u));
+  }
+
+  .ea-envelope {
+    width: min(100%, 330 * var(--ea-u));
   }
 
   /**
@@ -3125,7 +3530,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (prefers-reduced-motion: reduce) {
   .ea-nav-status-dot::after,
-  .ea-brief-dot::after {
+  .ea-brief-dot::after,
+  .ea-letter-caret {
     animation: none;
   }
 }

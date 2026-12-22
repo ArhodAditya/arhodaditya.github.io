@@ -161,7 +161,7 @@ export const SECTIONS: Section[] = [
         kind: 'group',
         key: 'brief',
         label: 'The “Short version” card',
-        help: 'The card beside your portrait. Answer what a hiring manager asks first: what you do now, what you’ve shipped, where you’ve been and what you build with.',
+        help: 'The card beside your portrait. It types itself out like a letter, then seals into an envelope. Answer what a hiring manager asks first: what you do now, what you’ve shipped, where you’ve been and what you build with.',
         fields: [
           text('eyebrow', 'Heading', { placeholder: 'The short version' }),
           {
@@ -195,6 +195,8 @@ export const SECTIONS: Section[] = [
             label: 'Link at the bottom',
             fields: [text('label', 'Label', { placeholder: 'Download CV', maxLength: 20 }), text('href', 'Goes to', { help: 'Your CV file, a section like #contact, or a full link. Leave the label empty to hide it.' })],
           },
+          text('sealing', 'Caption on the envelope', { help: 'After the facts are typed and read, the card is sealed in an envelope with this caption and today’s date.', placeholder: 'Signed, sealed, sent', maxLength: 28 }),
+          text('postmark', 'Word on the postmark', { placeholder: 'Chattogram', maxLength: 12 }),
         ],
       },
     ],
