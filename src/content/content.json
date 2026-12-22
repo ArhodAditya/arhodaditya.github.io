@@ -1,0 +1,714 @@
+{
+  "seo": {
+    "title": "Aditya Sen Gupta — Full-Stack Developer & Growth Marketer",
+    "description": "Full-stack developer and growth marketer in Bangladesh. I build e-commerce, real-time and web products with Next.js, React and Supabase, then help them find an audience. Open to remote freelance work and roles.",
+    "ogImage": "/og-card.jpg",
+    "ogImageAlt": "Aditya Sen Gupta, full-stack developer and growth marketer",
+    "jobTitle": "Full-Stack Developer & Growth Marketer"
+  },
+  "profile": {
+    "name": "Aditya Sen Gupta",
+    "firstName": "Aditya",
+    "lastName": "Sen Gupta",
+    "location": "Chattogram, Bangladesh",
+    "timeZone": "Asia/Dhaka",
+    "timeZoneLabel": "GMT+6",
+    "email": "adityasengupta000@gmail.com",
+    "resume": "/ADITYA%20SEN%20GUPTA-Resume.pdf",
+    "url": "https://arhodaditya.github.io/",
+    "availability": "Taking on freelance builds and open to remote product and engineering roles",
+    "roles": [
+      "Full-Stack Developer",
+      "Growth Marketer",
+      "Founder"
+    ],
+    "socials": [
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "short": "LinkedIn",
+        "handle": "@aditya-sen-gupta",
+        "href": "https://www.linkedin.com/in/aditya-sen-gupta/",
+        "inHero": true
+      },
+      {
+        "id": "github",
+        "label": "GitHub",
+        "short": "GitHub",
+        "handle": "@ArhodAditya",
+        "href": "https://github.com/ArhodAditya",
+        "inHero": true
+      },
+      {
+        "id": "x",
+        "label": "X (Twitter)",
+        "short": "X",
+        "handle": "@AdityaArhod",
+        "href": "https://x.com/AdityaArhod",
+        "inHero": true
+      },
+      {
+        "id": "instagram",
+        "label": "Instagram",
+        "short": "Instagram",
+        "handle": "@aditya._.sg",
+        "href": "https://www.instagram.com/aditya._.sg",
+        "inHero": true
+      },
+      {
+        "id": "facebook",
+        "label": "Facebook",
+        "short": "Facebook",
+        "handle": "Aditya Sen Gupta",
+        "href": "https://www.facebook.com/profile.php?id=61589653262794",
+        "inHero": false
+      }
+    ]
+  },
+  "hero": {
+    "status": {
+      "label": "Available",
+      "detail": "Freelance & remote"
+    },
+    "cta": {
+      "label": "Let’s talk",
+      "href": "#contact"
+    },
+    "roles": [
+      "Full-Stack Developer",
+      "Growth Marketer",
+      "Founder"
+    ],
+    "headline": [
+      "I build web products,",
+      "then help them find",
+      "their audience."
+    ],
+    "description": "E-commerce, real-time apps and launch support for founders and teams, working remotely from Bangladesh.",
+    "portrait": {
+      "src": "/adityapfp-cutout.webp",
+      "alt": "Aditya Sen Gupta",
+      "width": 821,
+      "height": 1023
+    },
+    "letter": {
+      "eyebrow": "A note to tomorrow",
+      "greeting": "Dear tomorrow,",
+      "stamp": "Seal & ship",
+      "sealing": "Sealed for tomorrow",
+      "notes": [
+        {
+          "theme": "Build",
+          "text": "I will turn one real business need into a fast, reliable web product."
+        },
+        {
+          "theme": "Grow",
+          "text": "I will help one more product find the people it was built for."
+        },
+        {
+          "theme": "Learn",
+          "text": "I will learn the tool I don’t know yet by shipping something with it."
+        },
+        {
+          "theme": "Connect",
+          "text": "I will say yes to one more founder with something to build or grow."
+        },
+        {
+          "theme": "Build",
+          "text": "I will ship the next Bid XI update and write up how it works."
+        },
+        {
+          "theme": "Grow",
+          "text": "I will answer one hard question in public and make it useful."
+        },
+        {
+          "theme": "Learn",
+          "text": "I will finish one more semester and keep building alongside it."
+        },
+        {
+          "theme": "Connect",
+          "text": "I will meet one more team I can make something good with."
+        }
+      ]
+    }
+  },
+  "ticker": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Supabase",
+    "PostgreSQL",
+    "Cloudflare Workers",
+    "WebSockets",
+    "Cloudinary",
+    "Vercel",
+    "Community growth",
+    "Content marketing",
+    "Claude Code"
+  ],
+  "services": {
+    "title": "What I",
+    "accent": "do",
+    "readout": "Build · Real-time · Grow",
+    "intro": "I build the product and I know how to get it in front of people. Most freelancers do one of these. I’ve done both for businesses I co-founded.",
+    "items": [
+      {
+        "title": "Web apps & e-commerce",
+        "body": "Custom storefronts and web apps on **Next.js**, **React** and **Supabase**, from the first screen to the admin dashboard, deployed and ready to sell.",
+        "points": [
+          "Storefronts, carts and checkout",
+          "Member accounts and admin dashboards",
+          "Fast, mobile-first builds"
+        ],
+        "proof": [
+          {
+            "label": "Maéir Trinkets",
+            "href": "#maeir"
+          },
+          {
+            "label": "Helia",
+            "href": "#helia"
+          }
+        ]
+      },
+      {
+        "title": "Real-time & interactive",
+        "body": "Multiplayer rooms, live tools and interactive features that stay in sync for everyone, hosted at the edge on **Cloudflare**.",
+        "points": [
+          "Live rooms over WebSockets",
+          "Games and interactive fan tools",
+          "Fast edge hosting on Cloudflare"
+        ],
+        "proof": [
+          {
+            "label": "Bid XI",
+            "href": "#bidxi"
+          },
+          {
+            "label": "The Whites Stories",
+            "href": "#tws"
+          }
+        ]
+      },
+      {
+        "title": "Launch & growth",
+        "body": "Community building, content and launch support, so the people a product is for actually find it and stick around.",
+        "points": [
+          "Community and Reddit growth",
+          "Guides, case studies and reports",
+          "Launch planning and platform research"
+        ],
+        "proof": [
+          {
+            "label": "DataCops",
+            "href": "#experience"
+          },
+          {
+            "label": "The Whites Stories",
+            "href": "#tws"
+          }
+        ]
+      }
+    ]
+  },
+  "work": {
+    "title": "Selected",
+    "accent": "Work",
+    "moreTitle": "More work",
+    "projects": [
+      {
+        "id": "maeir",
+        "featured": true,
+        "inHero": true,
+        "kicker": "E-Commerce Platform",
+        "name": "Maéir Trinkets",
+        "status": "Live · Production",
+        "context": "",
+        "overview": "A custom luxury e-commerce storefront for an imported glass-bangles and jewelry brand in Chattogram, delivering to every district of Bangladesh. I co-founded the brand, built the store and run its marketing and sales.",
+        "summary": "A custom luxury storefront for a jewelry brand, delivering nationwide across Bangladesh.",
+        "facts": [
+          {
+            "term": "Role",
+            "detail": "Co-Founder · Full-stack build, marketing & sales"
+          },
+          {
+            "term": "Catalogue",
+            "detail": "150+ pieces, delivered to every district"
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Supabase",
+          "PostgreSQL",
+          "Cloudinary",
+          "Vercel"
+        ],
+        "domain": "maeirtrinkets.com",
+        "url": "https://maeirtrinkets.com/",
+        "sourceUrl": "",
+        "screens": {
+          "desktop": {
+            "src": "/maeir-desktop.jpg",
+            "alt": "Maéir Trinkets home page on desktop"
+          },
+          "mobile": {
+            "src": "/maeir-mobile.jpg",
+            "alt": "Maéir Trinkets home page on a phone"
+          }
+        },
+        "brandMark": {
+          "src": "/mt.webp",
+          "alt": "The Maéir Trinkets monogram"
+        },
+        "featuresTitle": "What I built",
+        "features": [
+          {
+            "title": "Curated storefront",
+            "body": "Product *Rooms*, a *Signature Lines* showcase, *The Edit* new-arrivals carousel and *Shop by Occasion* collections across a **150+ piece catalogue**, with filters, an in-stock toggle and price sorting."
+          },
+          {
+            "title": "Checkout that converts",
+            "body": "A persistent bag with an **itemised bill**, wishlist, instant search, colour and size variants with a size guide, **back-in-stock requests**, zone-based delivery pricing and **WhatsApp Concierge** checkout."
+          },
+          {
+            "title": "Accounts & AI assistant",
+            "body": "**Member accounts** with password or email-code sign-in and order history, plus an **AI shopping assistant** that answers in English, Bangla and Banglish, and a verified-client *Guest Book*."
+          },
+          {
+            "title": "Admin & backend",
+            "body": "**Next.js App Router**, **Supabase** (PostgreSQL with Row-Level Security) and **Cloudinary** image optimization, with a role-guarded admin for products, occasions, pairings and orders."
+          }
+        ],
+        "book": {
+          "coverLines": [
+            "Maéir",
+            "Trin-",
+            "kets"
+          ],
+          "chapter": "E-commerce",
+          "art": "path",
+          "cover": "#e2daf0",
+          "type": "#171412",
+          "spine": "#cfa3b4",
+          "chapterTitle": "150+ pieces, every district"
+        }
+      },
+      {
+        "id": "bidxi",
+        "featured": true,
+        "inHero": true,
+        "kicker": "Real-Time Multiplayer Game",
+        "name": "Bid XI",
+        "status": "Live",
+        "context": "Solo build · Product, design & code",
+        "overview": "A free browser game where 2–6 friends join one room, bid against each other in a live cricket mega auction, then captain their squads through a ball-by-ball hand-cricket season. No sign-up, and it plays on phones.",
+        "summary": "A live cricket mega-auction game where 2–6 friends bid in one room, then clash ball by ball.",
+        "facts": [
+          {
+            "term": "Role",
+            "detail": "Creator · Product, design & full-stack build"
+          },
+          {
+            "term": "Modes",
+            "detail": "Solo against bot captains, or online rooms for 2–6 players"
+          }
+        ],
+        "stack": [
+          "React",
+          "TypeScript",
+          "Cloudflare Workers",
+          "PartyServer",
+          "WebSockets"
+        ],
+        "domain": "bidxi.tech",
+        "url": "https://bidxi.tech/",
+        "sourceUrl": "",
+        "screens": {
+          "desktop": {
+            "src": "/bidxi-desktop.jpg",
+            "alt": "Bid XI title screen on desktop, with a featured legend card"
+          },
+          "mobile": {
+            "src": "/bidxi-mobile.jpg",
+            "alt": "Bid XI title screen on a phone"
+          }
+        },
+        "brandMark": null,
+        "featuresTitle": "What I built",
+        "features": [
+          {
+            "title": "Live auction rooms",
+            "body": "Create a room, share the code and bid in real time against up to five friends. Everyone sees the same lot, the same bids and the same gavel, with **spectators** and one-tap **rematches**."
+          },
+          {
+            "title": "Researched player pool",
+            "body": "**90 players** researched from the 2026 season, **10 franchises** to choose from, star levels and keepers, plus an **Add Players** builder for custom cards in any room."
+          },
+          {
+            "title": "Powers & bot captains",
+            "body": "Player powers like *Double Runs* and *Twin Shield* change how each ball plays out, and solo mode puts you against bot captains with their own bidding styles."
+          },
+          {
+            "title": "Built for real time",
+            "body": "A **Cloudflare Workers** and **PartyServer** backend holds each room, and a shared, versioned message protocol keeps every browser in step, covered by end-to-end tests."
+          }
+        ],
+        "book": {
+          "coverLines": [
+            "Bid",
+            "XI"
+          ],
+          "chapter": "Multiplayer game",
+          "art": "lamp",
+          "cover": "#f1e2b3",
+          "type": "#171412",
+          "spine": "#27406b",
+          "chapterTitle": "Bid, build, clash"
+        }
+      },
+      {
+        "id": "tws",
+        "featured": true,
+        "inHero": true,
+        "kicker": "Media, Community & Merch Platform",
+        "name": "The Whites Stories",
+        "status": "Live · Production",
+        "context": "",
+        "overview": "An independent home for Bangladeshi Real Madrid supporters (*Pasión Blanca, desde Bangladesh*) that combines a newsroom, interactive fan tools and merchandise drops in one app. I built it and grow its community.",
+        "summary": "A newsroom, fan zone and merch store for Bangladeshi Real Madrid supporters, in one app.",
+        "facts": [
+          {
+            "term": "Role",
+            "detail": "Founder · Lead developer & community growth"
+          },
+          {
+            "term": "Platform",
+            "detail": "Newsroom, Fans Zone and store in one app"
+          }
+        ],
+        "stack": [
+          "Next.js",
+          "React",
+          "Tailwind CSS",
+          "Supabase",
+          "Cloudinary",
+          "Vercel"
+        ],
+        "domain": "twsbd.page",
+        "url": "https://twsbd.page/",
+        "sourceUrl": "",
+        "screens": {
+          "desktop": {
+            "src": "/tws-desktop.jpg",
+            "alt": "The Whites Stories home page on desktop"
+          },
+          "mobile": {
+            "src": "/tws-mobile.jpg",
+            "alt": "The Whites Stories home page on a phone"
+          }
+        },
+        "brandMark": null,
+        "featuresTitle": "What I built",
+        "features": [
+          {
+            "title": "Multi-author newsroom",
+            "body": "Match reports, transfer coverage and tactical breakdowns with author profiles, categories and SEO structure, with several writers publishing **bylined analysis** through the 2026–27 season."
+          },
+          {
+            "title": "Interactive Fans Zone",
+            "body": "A **globe and timeline** of all 15 European Cups, a **Squad Builder** to pick a formation and share a dream XI, and a moderated *Fan Voices* wall."
+          },
+          {
+            "title": "Merch store",
+            "body": "Pre-order and drop storefront for **2026–27 jerseys**, hoodies and turf trainers, with variants, a persistent cart drawer and nationwide shipping."
+          },
+          {
+            "title": "Members & mobile",
+            "body": "**Member login** for profiles and reviews, a light and dark theme, and an **app-style bottom bar** on phones for Home, Shop, News and Cart."
+          }
+        ],
+        "book": {
+          "coverLines": [
+            "The",
+            "Whites",
+            "Stories"
+          ],
+          "chapter": "Media & community",
+          "art": "days",
+          "cover": "#d3e6f1",
+          "type": "#171412",
+          "spine": "#e9c46a",
+          "chapterTitle": "Pasión Blanca, desde Bangladesh"
+        }
+      },
+      {
+        "id": "helia",
+        "featured": false,
+        "inHero": false,
+        "kicker": "Full-Stack E-Commerce",
+        "name": "Helia",
+        "status": "Live",
+        "context": "CSE coursework · Solo build",
+        "overview": "A Bangladesh-localized e-commerce platform I built from scratch for my B.Sc. coursework: an 8-table MySQL schema, storefront with bKash, Nagad and cash on delivery, and an admin with Chart.js analytics and CSV/PDF exports.",
+        "summary": "A from-scratch PHP and MySQL store with an analytics admin, built solo for my CSE degree.",
+        "facts": [
+          {
+            "term": "Role",
+            "detail": "Solo full-stack developer"
+          }
+        ],
+        "stack": [
+          "PHP 8",
+          "MySQL",
+          "PDO",
+          "JavaScript",
+          "Bootstrap 5",
+          "Chart.js"
+        ],
+        "domain": "heliashop.site.je",
+        "url": "https://heliashop.site.je/",
+        "sourceUrl": "https://github.com/ArhodAditya/helia-ecommerce",
+        "screens": {
+          "desktop": {
+            "src": "/helia-desktop.jpg",
+            "alt": "Helia storefront home page on desktop"
+          },
+          "mobile": {
+            "src": "/helia-mobile.jpg",
+            "alt": "Helia storefront home page on a phone"
+          }
+        },
+        "brandMark": null,
+        "featuresTitle": "Highlights",
+        "features": [
+          {
+            "title": "Normalized schema",
+            "body": "Eight related tables with foreign keys and an `order_items` bridge for accurate order history and stock."
+          },
+          {
+            "title": "Secure by default",
+            "body": "`PDO` prepared statements against SQL injection, escaped output against XSS and secrets kept out of git."
+          }
+        ],
+        "book": {
+          "coverLines": [
+            "Helia"
+          ],
+          "chapter": "Full-stack build",
+          "art": "sunrise",
+          "cover": "#f8dccb",
+          "type": "#171412",
+          "spine": "#ff9f80",
+          "chapterTitle": "Schema to deployment"
+        }
+      }
+    ]
+  },
+  "experience": {
+    "title": "Experience",
+    "accent": "",
+    "readout": "Roles & ventures",
+    "items": [
+      {
+        "org": "DataCops",
+        "orgNote": "UK-registered marketing analytics startup",
+        "url": "https://joindatacops.com/",
+        "role": "Community & Growth · Technical Voice",
+        "period": "Dec 2026 – Present",
+        "type": "Part-time · Remote",
+        "points": [
+          "Answer ad-tracking and conversion-tracking troubleshooting questions on Reddit as the growth team’s technical voice.",
+          "Write the weekly *Case of the Week* series, playbook guides and weekly reports, and run content for the r/Grow_With_DataCops community.",
+          "Help soft-launch Kard, a second product from the same team, including researching launch platforms."
+        ],
+        "tags": [
+          "Community growth",
+          "Reddit",
+          "Content",
+          "Product launch"
+        ]
+      },
+      {
+        "org": "Maéir Trinkets",
+        "orgNote": "Premium jewelry e-commerce brand",
+        "url": "https://maeirtrinkets.com/",
+        "role": "Co-Founder",
+        "period": "Ongoing",
+        "type": "Founder",
+        "points": [
+          "Built and run the storefront end to end: catalogue, checkout, member accounts, admin and AI assistant.",
+          "Lead the brand’s marketing, audience growth and sales."
+        ],
+        "tags": [
+          "Next.js",
+          "Supabase",
+          "Marketing",
+          "Sales"
+        ]
+      },
+      {
+        "org": "The Whites Stories",
+        "orgNote": "Real Madrid fan community platform",
+        "url": "https://twsbd.page/",
+        "role": "Founder",
+        "period": "Ongoing",
+        "type": "Founder",
+        "points": [
+          "Built the newsroom, Fans Zone and merch store as one Next.js and Supabase app.",
+          "Grow the community and run marketing and merch sales."
+        ],
+        "tags": [
+          "Community",
+          "Content",
+          "E-commerce"
+        ]
+      },
+      {
+        "org": "ParaMona&Beee",
+        "orgNote": "Minimalist streetwear clothing brand",
+        "url": "",
+        "role": "Founder",
+        "period": "",
+        "type": "Founder",
+        "points": [
+          "Founded a minimalist streetwear clothing brand."
+        ],
+        "tags": [
+          "Brand",
+          "Apparel"
+        ]
+      }
+    ]
+  },
+  "about": {
+    "title": "About",
+    "accent": "me",
+    "readout": "B.Sc. CSE · Chattogram",
+    "bio": "I’m a full-stack developer and growth marketer in Chattogram, Bangladesh. I build production web products with **Next.js**, **React**, **TypeScript** and **Supabase**, and I’ve run the marketing and sales for the businesses I co-founded, so I build with the people who’ll use the product in mind. I’m finishing a B.Sc. in Computer Science and work remotely.",
+    "glance": [
+      {
+        "term": "Based in",
+        "detail": "Chattogram, Bangladesh"
+      },
+      {
+        "term": "Local time",
+        "detail": "{clock}"
+      },
+      {
+        "term": "Open to",
+        "detail": "Freelance projects · Remote roles"
+      },
+      {
+        "term": "Now",
+        "detail": "Community & Growth at DataCops"
+      },
+      {
+        "term": "Languages",
+        "detail": "English · Bangla"
+      }
+    ],
+    "skillsTitle": "Skills",
+    "skills": [
+      {
+        "icon": "layout",
+        "title": "Frontend",
+        "items": [
+          "Next.js (App Router)",
+          "React",
+          "TypeScript",
+          "JavaScript (ES6+)",
+          "Tailwind CSS",
+          "HTML5 & CSS3",
+          "Responsive design",
+          "Chart.js"
+        ]
+      },
+      {
+        "icon": "database",
+        "title": "Backend & cloud",
+        "items": [
+          "Supabase",
+          "PostgreSQL",
+          "MySQL",
+          "Row-Level Security",
+          "REST APIs",
+          "PHP",
+          "Cloudflare Workers",
+          "WebSockets (PartyServer)",
+          "Cloudinary",
+          "Vercel"
+        ]
+      },
+      {
+        "icon": "megaphone",
+        "title": "Growth & marketing",
+        "items": [
+          "Community building",
+          "Reddit marketing",
+          "Content & copywriting",
+          "Product launches",
+          "Conversion tracking basics",
+          "Weekly reporting"
+        ]
+      },
+      {
+        "icon": "cpu",
+        "title": "Foundations & workflow",
+        "items": [
+          "C++",
+          "Java (OOP)",
+          "SQL & database design",
+          "Data structures & algorithms",
+          "Computer networking",
+          "Git & GitHub",
+          "AI-assisted development (Claude Code)"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "title": "Education",
+    "status": "In progress",
+    "degree": "B.Sc. in Computer Science & Engineering",
+    "school": "East Delta University, Chattogram, Bangladesh",
+    "note": "Transferred foundational credits from American International University-Bangladesh (AIUB).",
+    "path": {
+      "from": "AIUB",
+      "to": "EDU"
+    },
+    "focus": [
+      "Algorithms",
+      "Database Management Systems",
+      "Computer Networking",
+      "Digital Logic Design",
+      "Engineering Mathematics"
+    ],
+    "certifications": []
+  },
+  "writing": {
+    "title": "Featured",
+    "accent": "Writing",
+    "articles": [
+      {
+        "kicker": "Tactical History · The Whites Stories",
+        "source": "twsbd.page",
+        "title": "The Necessary Antidote: Madrid’s Mourinho Era",
+        "url": "https://www.twsbd.page/news/the-necessary-antidote-madrids-mourinho-era",
+        "published": "2026-06-21",
+        "description": "A structural breakdown of the tactical and cultural shift José Mourinho brought to Real Madrid, and how his tenure acted as a counter-force in modern football.",
+        "boardLabel": "Counter-attack · 2010–13"
+      }
+    ]
+  },
+  "contact": {
+    "titleLead": "Have something to build",
+    "titleAccent": "or grow?",
+    "sub": "Tell me what you’re making, where it stands and when you need it. I take on **freelance builds**, **e-commerce projects** and **launch work**, and I’m open to **remote product and engineering roles**.",
+    "cta": "Email me",
+    "emailSubject": "Project enquiry from your portfolio",
+    "note": "The fastest way to reach me is email or LinkedIn."
+  }
+}

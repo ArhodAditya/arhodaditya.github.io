@@ -3,33 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Aditya Sen Gupta — Full-Stack Web Developer</title>
-    <meta
-      name="description"
-      content="Computer Science undergraduate and full-stack web developer in Chattogram, Bangladesh. I design, build, and operate production web platforms with Next.js, React, Tailwind CSS, and Supabase."
-    />
-    <meta name="author" content="Aditya Sen Gupta" />
-    <link rel="canonical" href="https://arhodaditya.github.io/" />
+    <!-- The title, description and share card are written from src/content/content.json at build time -->
+    <title>__SEO_TITLE__</title>
+    <meta name="description" content="__SEO_DESCRIPTION__" />
+    <meta name="author" content="__SEO_NAME__" />
+    <link rel="canonical" href="__SEO_URL__" />
 
-    <!-- Link previews -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://arhodaditya.github.io/" />
-    <meta property="og:title" content="Aditya Sen Gupta — Full-Stack Web Developer" />
-    <meta
-      property="og:description"
-      content="I design, build, and operate production web platforms—from custom e-commerce storefronts to high-traffic sports media and community hubs."
-    />
-    <meta property="og:image" content="https://arhodaditya.github.io/adityapfp.png" />
-    <meta property="og:image:alt" content="Portrait of Aditya Sen Gupta" />
+    <!-- Link previews (LinkedIn, X, WhatsApp, Slack) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="__SEO_NAME__" />
+    <meta property="og:url" content="__SEO_URL__" />
+    <meta property="og:title" content="__SEO_TITLE__" />
+    <meta property="og:description" content="__SEO_DESCRIPTION__" />
+    <meta property="og:image" content="__SEO_IMAGE__" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="__SEO_IMAGE_ALT__" />
+    <meta property="profile:first_name" content="__SEO_FIRST_NAME__" />
+    <meta property="profile:last_name" content="__SEO_LAST_NAME__" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="__SEO_TITLE__" />
+    <meta name="twitter:description" content="__SEO_DESCRIPTION__" />
+    <meta name="twitter:image" content="__SEO_IMAGE__" />
 
-    <!-- The editorial redesign is light only: warm paper, ink and vermilion -->
+    <!-- The editorial design is light only: warm paper, ink and vermilion -->
     <meta name="color-scheme" content="light" />
     <meta name="theme-color" content="#f6f4f0" />
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='.55' stop-color='%230EA5E9'/%3E%3Cstop offset='1' stop-color='%233B82F6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%2305060B'/%3E%3Cpath d='M16 4.5 26 10.25v11.5L16 27.5 6 21.75v-11.5Z' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M12 20.5 16 11l4 9.5M13.5 17h5' fill='none' stroke='%23F3F5FA' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
-    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/og-card.jpg" />
 
     <!-- Fonts used by the Elias hero: Inter 900 (display), Figtree 300–600 (text), IBM Plex Mono 400 (typewriter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -38,9 +39,18 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..600&family=IBM+Plex+Mono:wght@400&family=Inter:wght@900&display=swap"
     />
+    <!-- Preload the hero portrait so it is ready when the opening splash lifts -->
+    <link rel="preload" as="image" href="__SEO_PORTRAIT__" type="image/webp" />
+
+    <!--__SEO_JSONLD__-->
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="font: 16px/1.5 system-ui; max-width: 40rem; margin: 4rem auto; padding: 0 1rem">
+        <strong>__SEO_NAME__</strong> · __SEO_DESCRIPTION__
+      </p>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,15 +1,17 @@
 import { ArrowUpIcon } from 'lucide-react'
-import { SITE } from '@/content/site'
+import { useContent } from '@/content/context'
 
 const YEAR = new Date().getFullYear()
 
 export function SiteFooter() {
+  const { profile } = useContent()
+
   return (
     <footer className='bg-ink text-paper'>
       <div className='page-wrap'>
         <div className='flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-paper/15 py-8 text-sm text-paper/60'>
           <p>
-            © {YEAR} {SITE.name} · {SITE.location}
+            © {YEAR} {profile.name} · {profile.location}
           </p>
           <a
             href='#top'

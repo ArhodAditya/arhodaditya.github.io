@@ -1,19 +1,38 @@
 import { domAnimation, LazyMotion, MotionConfig } from 'motion/react'
+import { useMemo } from 'react'
 import { AboutSection } from '@/components/about-section'
 import { ContactSection } from '@/components/contact-section'
+import { ExperienceSection } from '@/components/experience-section'
+import { ServicesSection } from '@/components/services-section'
 import { SiteFooter } from '@/components/site-footer'
 import { StackTicker } from '@/components/stack-ticker'
 import Elias from '@/components/ui/elias-author-hero'
 import { WorkSection } from '@/components/work-section'
 import { WritingSection } from '@/components/writing-section'
-import { HERO_DATA } from '@/content/hero'
-import { CORE_STACK } from '@/content/portfolio'
+import { useContent } from '@/content/context'
+import { buildHeroProps } from '@/content/hero'
+
+const pad = (value: number) => String(value).padStart(2, '0')
 
 /**
  * The page: the Elias hero (it renders its own full-viewport <main> and navbar), then the portfolio below it.
- * Content lives in src/content: hero.ts for the hero, portfolio.tsx for the sections, site.ts for links.
+ * Every word comes from src/content/content.json, which the editor at /admin/ edits.
  */
 export default function App() {
+  const content = useContent()
+  const hero = useMemo(() => buildHeroProps(content), [content])
+
+  // Sections number themselves in order, skipping any the content leaves empty
+  const sections = [
+    content.services.items.length > 0 && 'services',
+    'work',
+    content.experience.items.length > 0 && 'experience',
+    'about',
+    content.writing.articles.length > 0 && 'writing',
+    'contact',
+  ].filter(Boolean) as string[]
+  const n = (id: string) => pad(sections.indexOf(id) + 1)
+
   return (
     <>
       <a
@@ -23,16 +42,18 @@ export default function App() {
         Skip to selected work
       </a>
 
-      <Elias {...HERO_DATA} />
+      <Elias {...hero} />
 
       {/* Below the hero, motion follows the visitor's reduced-motion setting */}
       <MotionConfig reducedMotion='user'>
         <LazyMotion features={domAnimation}>
-          <StackTicker items={CORE_STACK} />
-          <WorkSection />
-          <AboutSection />
-          <WritingSection />
-          <ContactSection />
+          <StackTicker />
+          <ServicesSection index={n('services')} />
+          <WorkSection index={n('work')} />
+          <ExperienceSection index={n('experience')} />
+          <AboutSection index={n('about')} />
+          <WritingSection index={n('writing')} />
+          <ContactSection index={n('contact')} />
           <SiteFooter />
         </LazyMotion>
       </MotionConfig>

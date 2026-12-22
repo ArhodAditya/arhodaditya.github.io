@@ -71,6 +71,8 @@ export interface EliasLetter {
   messages: string[]
   /** Word before the letter counter, e.g. "Letter" (renders "Letter 01 / 04") */
   counter: string
+  /** Optional theme for each message, shown after the eyebrow (e.g. "A note to tomorrow · Build") */
+  themes?: string[]
 }
 
 export interface EliasSocialLink {
@@ -1139,7 +1141,8 @@ const TomorrowLetter = () => {
 
   // Vars
   const timing = MOTION.letter
-  const message = LETTER.messages[index]
+  // Modulo keeps the index valid when the editor's live preview removes notes
+  const message = LETTER.messages[index % Math.max(LETTER.messages.length, 1)] ?? ''
   const shown = reduceMotion ? message : message.slice(0, typed)
   const finished = shown.length === message.length
   const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE }
@@ -1208,7 +1211,10 @@ const TomorrowLetter = () => {
               exit={{ opacity: 0, transform: 'translateY(40px) scale(0.94) rotate(-1.4deg)' }}
               transition={swap}
             >
-              <p className='ea-letter-eyebrow'>{LETTER.eyebrow}</p>
+              <p className='ea-letter-eyebrow'>
+                {LETTER.eyebrow}
+                {LETTER.themes?.[index] ? <span className='ea-letter-theme'> · {LETTER.themes[index]}</span> : null}
+              </p>
               <span className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
                 {LETTER.stamp}
               </span>
@@ -1323,7 +1329,7 @@ const FeaturedBook = () => {
   // Vars
   const turnActive = finePointer && !reduceMotion
   const { delays } = MOTION
-  const book = BOOKS[index]
+  const book = BOOKS[index % Math.max(BOOKS.length, 1)]
   const CoverArt = COVER_ART[book.art as keyof typeof COVER_ART]
 
   // The cover's colours, handed to the book's CSS so one set of styles draws every cover
@@ -1947,10 +1953,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * Below 1024px (phones and tablets) the contact button is its arrow disc alone; its label stays for screen
- * readers. On a desktop it shows the label beside the disc.
+ * On the narrowest phones the contact button is its arrow disc alone; its label stays for screen readers.
+ * From 420px it shows its short label beside the disc, so visitors can see what it does.
  */
-@media (max-width: 1023px) {
+@media (max-width: 419px) {
   .ea-nav-cta .ea-cta {
     gap: 0;
     padding: 4px;
@@ -2561,6 +2567,10 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /* The label here has no stamp to clear, so it drops the sheet's right inset and stays truly centred */
+.ea-letter-theme {
+  color: var(--color-ea-accent);
+}
+
 .ea-letter-envelope-view .ea-letter-eyebrow {
   padding-right: 0;
 }

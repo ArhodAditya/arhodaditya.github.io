@@ -1,67 +1,78 @@
 # arhodaditya.github.io
 
-Portfolio of **Aditya Sen Gupta**, a Computer Science undergraduate and full-stack web developer based in Chattogram, Bangladesh. I design, build, and operate production web platforms with Next.js, React, Tailwind CSS, and Supabase.
+Portfolio of **Aditya Sen Gupta**, a full-stack developer and growth marketer in Chattogram, Bangladesh.
 
-**Live site:** https://arhodaditya.github.io/
+**Live site:** https://arhodaditya.github.io/ · **Editor:** https://arhodaditya.github.io/admin/
 
-## What's on the page
+## Editing the site without code
 
-| Section | Contents |
-| --- | --- |
-| Hero | Availability status, typed roles, intro, CV download, social links, holographic portrait with a live Chattogram clock |
-| 01 / Selected Work | [Maéir Trinkets](https://maeirtrinkets.com/) (e-commerce), [The Whites Stories](https://twsbd.page/) (media, community & merch) and [Helia](https://heliashop.site.je/) (PHP/MySQL e-commerce, CSE coursework, [source](https://github.com/ArhodAditya/helia-ecommerce)): live screenshots, key features, stack |
-| 02 / Technical Stack | Frontend & UI · Backend, Data & Cloud · Core CS & Workflow (including PHP, MySQL and Chart.js) |
-| 03 / Education | B.Sc. in Computer Science & Engineering (East Delta University), AIUB credit transfer, certifications |
-| 04 / Featured Writing | *The Necessary Antidote: Madrid's Mourinho Era* |
-| 05 / Contact & Socials | Send email button, social links, local time |
+Every word, link and picture on the site lives in one file, `src/content/content.json`. The editor at
+**`/admin/`** edits that file for you: change anything, watch the live preview update as you type, then press
+**Publish**. The editor saves your change to this repository as one commit, GitHub Actions rebuilds the site, and
+it's live in about two minutes.
 
-## Design
+### One-time setup (about two minutes)
 
-The site uses a futuristic, dark-first look with a sky blue palette on near-black: luminous sky (`#38BDF8`), electric sky (`#0EA5E9`) and cobalt / azure (`#3B82F6` / `#60A5FA`). In the light theme the blues deepen to `#0284C7` / `#0369A1`, with soft `#E0F2FE` tints, so text and badges stay crisp. Green marks anything live, and a soft ice blue (slate in light mode) marks work in progress. A light theme is one click away in the navbar, and the site remembers the visitor's choice.
+The editor saves straight to GitHub, so it needs a key that can only touch this repository:
 
-- **Hand cursor everywhere.** Over anything clickable it switches to a sky blue gradient hand.
-- **Ambient effects:** an aurora background, a grid that brightens under the cursor, card spotlights and animated borders, a scanning portrait frame, and a horizon grid.
-- **Project cards** show real desktop and phone screenshots of each live site, and end with the live domain as a large link.
-- **Motion:** scroll reveals, typed roles and decoding readouts. All motion is turned off for visitors who prefer reduced motion.
-- **Fonts:** Plus Jakarta Sans and JetBrains Mono, loaded from Google Fonts.
+1. On GitHub open **Settings → Developer settings → Personal access tokens → Fine-grained tokens** and choose
+   **Generate new token** (direct link: https://github.com/settings/personal-access-tokens/new).
+2. Name it *Portfolio editor* and pick an expiry. Under **Repository access** choose **Only select
+   repositories** → `arhodaditya.github.io`.
+3. Under **Repository permissions** set **Contents** to **Read and write**. Optionally set **Actions** to
+   **Read-only**, so the editor can tell you the moment your change is live.
+4. Generate the token, open https://arhodaditya.github.io/admin/, paste it and choose **Open the editor**.
+
+The token stays in your browser (tick or untick *Keep me signed in on this device*) and is only ever sent to
+`api.github.com`; the editor page has a Content-Security-Policy that blocks every other address. Anyone without a
+token for this repository can open `/admin/` but can't change anything. When the token expires, make a new one the
+same way. Use **Try it first (demo)** on the sign-in page to explore the editor without saving anything.
+
+### What the editor does
+
+- **Live preview** of the real site, on desktop or phone, that scrolls to the section you're editing.
+- **Every section**: profile and links, hero, the "Dear tomorrow" notes, services, projects (featured or "more
+  work"), experience, about and skills, education, writing, contact, the scrolling ticker, and search and sharing
+  (page title, description and the share picture LinkedIn and WhatsApp show).
+- **Pictures and your CV**: upload or drag in a file. Big photos are scaled down and converted to WebP
+  automatically. They're committed with your text in the same publish.
+- **Safety nets**: undo (Ctrl/Cmd+Z), "reset this section", unpublished changes kept in your browser across
+  refreshes, checks for broken links and missing fields before publishing, a warning if the content changed on
+  GitHub since you opened the editor, a backup download/restore, and a publish history with links to each commit.
+- **Ctrl/Cmd+S** opens Publish.
+
+Rich text fields accept `**bold**`, `*italic*`, `` `code` `` and `[link text](https://…)`.
 
 ## How it's built
 
-Everything lives in one self-contained `index.html`: semantic HTML5, modern CSS (custom properties, grid, container queries, `@property`) and vanilla JavaScript. There are no frameworks, no dependencies and no build step. The layout is responsive and has been checked at 390 × 844, 412 × 915 and 1440 × 900 (plus 360, 768, 1024 and 1280 widths).
+Vite + React 19 + TypeScript + Tailwind CSS v4, with Motion for animation. The hero is the Elias editorial hero
+(`src/components/ui/elias-author-hero.tsx`).
 
-## Files
-
-| File | Purpose |
+| Path | Purpose |
 | --- | --- |
-| `index.html` | The whole site: markup, styles and scripts |
-| `adityapfp.png` | Hero portrait |
-| `ADITYA SEN GUPTA-Resume.pdf` | CV, linked from the navbar, mobile menu and hero |
-| `maeir-desktop.jpg`, `maeir-mobile.jpg` | Maéir Trinkets screenshots (repository root) |
-| `tws-desktop.jpg`, `tws-mobile.jpg` | The Whites Stories screenshots (repository root) |
-| `helia-desktop.jpg`, `helia-mobile.jpg` | Helia screenshots (repository root) |
-| `mt.png` | Maéir Trinkets brand image (not currently used on the page) |
+| `src/content/content.json` | All the site's content (edited by `/admin/`) |
+| `src/content/types.ts` | The shape of `content.json` |
+| `src/components/` | The page sections |
+| `src/admin/` | The editor: GitHub client, form schema, fields, live preview |
+| `admin/index.html` | The editor's page |
+| `public/` | Pictures, the CV, favicon, share card, `robots.txt`, `sitemap.xml` |
+| `vite.config.ts` | Writes the title, description, share card and structured data into `index.html` from `content.json` at build time |
 
-## Editing
-
-- **Social links and email:** open `index.html` and search for `SOCIAL_LINKS` in the script at the bottom of the file. The hero icons, the mobile menu and the Contact tiles are all built from that list, so each link only needs changing once. LinkedIn and Facebook are placeholders, so add your handle to each. The `EMAIL` constant next to the list drives both "Send email" links.
-- **CV:** replace `ADITYA SEN GUPTA-Resume.pdf` with a new file of the same name. You don't need to change any HTML. The link is written as `ADITYA%20SEN%20GUPTA-Resume.pdf` because spaces in URLs have to be encoded, but it points to the same file.
-- **Project screenshots:** replace `maeir-desktop.jpg`, `maeir-mobile.jpg`, `tws-desktop.jpg`, `tws-mobile.jpg`, `helia-desktop.jpg` and `helia-mobile.jpg` in the repository root, keeping the same lowercase names. GitHub Pages file names are case-sensitive. Use JPEGs at about 1200 × 750 for desktop and 440 × 952 for phone.
-- **Colours:** the theme colours are CSS custom properties under "Design tokens" at the top of the `<style>` block. `:root` holds the dark theme and `:root[data-theme="light"]` holds the light theme. `--sky`, `--electric`, `--cobalt` and `--azure` are the accent blues, `--accent-fill` and `--accent-text` are the gradients, and `--glow-rgb` drives every glow.
+To add a new kind of field: add it to `content.json`, `types.ts`, the component that shows it, and one line in
+`src/admin/schema.ts`.
 
 ## Run locally
 
-Open `index.html` directly in a browser, or serve the folder with either of these:
-
 ```bash
-npx serve .                 # Node.js
-python -m http.server 8000  # Python 3
+npm ci
+npm run dev        # site at http://localhost:5173, editor at http://localhost:5173/admin/
+npm run build      # type-checks and builds to dist/
 ```
-
-Then open the address the command prints.
 
 ## Deploy
 
-GitHub Pages serves the root of the default branch, so pushing to `main` publishes the site. Commit the six screenshot JPEGs in the root alongside `index.html`.
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`,
+including the commits the editor makes. (Repository **Settings → Pages → Source** must be **GitHub Actions**.)
 
 ---
 

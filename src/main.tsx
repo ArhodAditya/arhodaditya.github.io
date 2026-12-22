@@ -1,10 +1,52 @@
-import { StrictMode } from 'react'
+import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { DEFAULT_CONTENT, type SiteContent } from '@/content'
+import { ContentProvider } from '@/content/context'
+import { setAssetOverrides } from '@/lib/asset'
+
+/**
+ * The editor at /admin/ shows this page in a frame with ?preview and posts its draft here as you type, so the
+ * preview is the real site, not a mock-up. Messages are only taken from the same origin and only from the parent.
+ */
+const isPreview = new URLSearchParams(window.location.search).has('preview') && window.parent !== window
+
+function Root() {
+  const [content, setContent] = useState<SiteContent>(DEFAULT_CONTENT)
+
+  useEffect(() => {
+    if (!isPreview) return
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin || event.source !== window.parent) return
+      const data = event.data as { type?: string; content?: SiteContent; assets?: Record<string, string>; anchor?: string }
+
+      if (data?.type === 'portfolio:content' && data.content) {
+        setAssetOverrides(data.assets ?? {})
+        setContent(data.content)
+      }
+
+      if (data?.type === 'portfolio:scroll' && data.anchor) {
+        document.getElementById(data.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+    }
+
+    window.addEventListener('message', onMessage)
+    window.parent.postMessage({ type: 'portfolio:ready' }, window.location.origin)
+
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
+
+  return (
+    <ContentProvider value={content}>
+      <App />
+    </ContentProvider>
+  )
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <Root />
   </StrictMode>,
 )

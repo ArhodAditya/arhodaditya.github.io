@@ -1,0 +1,30 @@
+/* The editor reuses the site's tokens from index.css; these are the few styles only it needs */
+
+/* Rich-text preview inside the editor's text boxes */
+.admin-rich strong {
+  font-weight: 650;
+}
+
+.admin-rich em {
+  font-style: italic;
+}
+
+.admin-rich code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background: var(--color-sheet);
+  border-radius: 4px;
+  padding: 0.06em 0.34em;
+}
+
+.admin-rich a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-vermilion);
+  text-underline-offset: 3px;
+}
+
+/* The site hides the native cursor for its custom one; the editor keeps the normal cursor */
+html,
+body {
+  cursor: auto;
+}
