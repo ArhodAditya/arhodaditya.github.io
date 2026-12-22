@@ -74,6 +74,10 @@ export interface HeroContent {
     /** {clock} becomes the live local time */
     footer: string
     link: { label: string; href: string }
+    /** Caption beside the envelope when the card is sealed */
+    sealing: string
+    /** Word in the postmark above today's date */
+    postmark: string
   }
 }
 

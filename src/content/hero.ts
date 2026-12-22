@@ -52,6 +52,9 @@ export function buildHeroProps(content: SiteContent): EliasProps {
       footer: hero.brief.footer,
       link: { label: hero.brief.link.label, href: localHref(hero.brief.link.href) },
       timeZone: profile.timeZone,
+      sealing: hero.brief.sealing ?? '',
+      postmark: hero.brief.postmark ?? '',
+      seal: profile.firstName.charAt(0).toUpperCase(),
     },
     socialLinks: profile.socials.filter(link => link.inHero).map(link => ({ label: link.short, href: link.href })),
   }
