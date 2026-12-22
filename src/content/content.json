@@ -91,45 +91,39 @@
       "width": 821,
       "height": 1023
     },
-    "letter": {
-      "eyebrow": "A note to tomorrow",
-      "greeting": "Dear tomorrow,",
-      "stamp": "Seal & ship",
-      "sealing": "Sealed for tomorrow",
-      "notes": [
+    "brief": {
+      "eyebrow": "The short version",
+      "badge": {
+        "value": "{projects}",
+        "label": "Products live"
+      },
+      "facts": [
         {
-          "theme": "Build",
-          "text": "I will turn one real business need into a fast, reliable web product."
+          "label": "Now",
+          "value": "Community & Growth at DataCops",
+          "href": "#experience"
         },
         {
-          "theme": "Grow",
-          "text": "I will help one more product find the people it was built for."
+          "label": "Shipped",
+          "value": "Maéir Trinkets, Bid XI, The Whites Stories",
+          "href": "#work"
         },
         {
-          "theme": "Learn",
-          "text": "I will learn the tool I don’t know yet by shipping something with it."
+          "label": "Before",
+          "value": "Managing Editor, Peña Madridista Bangladesh (2022–25)",
+          "href": "#experience"
         },
         {
-          "theme": "Connect",
-          "text": "I will say yes to one more founder with something to build or grow."
-        },
-        {
-          "theme": "Build",
-          "text": "I will ship the next Bid XI update and write up how it works."
-        },
-        {
-          "theme": "Grow",
-          "text": "I will answer one hard question in public and make it useful."
-        },
-        {
-          "theme": "Learn",
-          "text": "I will finish one more semester and keep building alongside it."
-        },
-        {
-          "theme": "Connect",
-          "text": "I will meet one more team I can make something good with."
+          "label": "Stack",
+          "value": "Next.js · React · TypeScript · Supabase",
+          "href": ""
         }
-      ]
+      ],
+      "footer": "Chattogram · {clock} GMT+6",
+      "link": {
+        "label": "Download CV",
+        "href": "/ADITYA%20SEN%20GUPTA-Resume.pdf"
+      }
     }
   },
   "ticker": [

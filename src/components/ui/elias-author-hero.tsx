@@ -4,7 +4,7 @@
  * Elias: an editorial author hero. A giant outlined name, a cut-out portrait, a hardcover book carousel, a letter
  * to tomorrow that writes itself, an ink splash intro and an ink-spotlight cursor.
  *
- * Content lives in props (see EliasProps); the demo supplies the original author, books and letter.
+ * Content lives in props (see EliasProps); the demo supplies the original author, books and card.
  *
  * Dependencies: motion (motion/react), lucide-react
  * Fonts: the design uses Inter (900), Figtree (300-600) and IBM Plex Mono (400); load them in the host page, the
@@ -54,25 +54,28 @@ export interface EliasBook {
   text: string
 }
 
-export interface EliasLetter {
-  /** Small heading on the sheet and accessible name of the letter */
+export interface EliasBriefFact {
+  /** Short label in the left column, e.g. "Now" */
+  label: string
+  /** The fact itself */
+  value: string
+  /** Optional link: an in-page anchor (#work) or a full URL */
+  href?: string
+}
+
+export interface EliasBrief {
+  /** Small heading on the card and its accessible name, e.g. "The short version" */
   eyebrow: string
-  /** Greeting line, e.g. "Dear tomorrow," */
-  greeting: string
-  /** Label of the stamp that presses when a letter is finished */
-  stamp: string
-  /** Word printed in the postmark, above the date */
-  postmark: string
-  /** The monogram pressed into the wax seal */
-  seal: string
-  /** Caption shown with the sealed envelope */
-  sealing: string
-  /** The promises typed out one after another */
-  messages: string[]
-  /** Word before the letter counter, e.g. "Letter" (renders "Letter 01 / 04") */
-  counter: string
-  /** Optional theme for each message, shown after the eyebrow (e.g. "A note to tomorrow · Build") */
-  themes?: string[]
+  /** Optional stamp at the top right: a big value with a small label under it, e.g. 4 / Products live */
+  badge?: { value: string; label: string }
+  /** The facts, one row each; four fit best */
+  facts: EliasBriefFact[]
+  /** Line at the foot of the card; {clock} becomes the live local time in timeZone */
+  footer: string
+  /** Optional link at the foot of the card, e.g. the CV */
+  link?: { label: string; href: string }
+  /** IANA time zone for {clock}, e.g. Asia/Dhaka */
+  timeZone?: string
 }
 
 export interface EliasSocialLink {
@@ -89,8 +92,6 @@ export interface EliasMotion {
   letterStagger: number
   /** How far each layer drifts as the cursor crosses the hero, in px */
   depth: { portrait: number; first: number; last: number }
-  /** The self-writing letter, in seconds */
-  letter: { perCharacter: number; pauseAfterPunctuation: number; beforeSeal: number; press: number; sealHold: number }
   /** How far the book turns toward the cursor, in degrees */
   bookTilt: number
   /** How far the cover swings open on hover, in degrees */
@@ -141,8 +142,8 @@ export interface EliasProps {
   books?: EliasBook[]
   /** Link and labels shared by the book card. Default: empty */
   bookCard?: { href: string; open: string; close: string; folio: string }
-  /** The self-writing letter to tomorrow; omit to hide it */
-  letter?: EliasLetter
+  /** The short-version card under the name: who this is, in a few facts; omit to hide it */
+  brief?: EliasBrief
   /** Social links at the bottom. Default: none */
   socialLinks?: EliasSocialLink[]
   /** Overrides for the motion dials (delays, depth, timings). Default: the original design values */
@@ -164,7 +165,6 @@ const DEFAULT_MOTION: EliasMotion = {
   delays: { nav: 0, first: 0.1, last: 0.25, portrait: 0.4, book: 0.6, pad: 0.7, intro: 0.8, socials: 1.15 },
   letterStagger: 0.055,
   depth: { portrait: 14, first: 6, last: 9 },
-  letter: { perCharacter: 0.075, pauseAfterPunctuation: 0.36, beforeSeal: 1.4, press: 0.8, sealHold: 4.8 },
   bookTilt: 14,
   bookOpen: 34,
   bookCycle: 3,
@@ -199,14 +199,12 @@ interface EliasContextValue {
   IMAGES: { portrait: { src: string; alt: string; width: number; height: number } | undefined }
   BOOKS: EliasBook[]
   BOOK_CARD: { href: string; open: string; close: string; folio: string }
-  LETTER: EliasLetter
+  BRIEF: EliasBrief | undefined
   SOCIAL_LINKS: EliasSocialLink[]
   MOTION: EliasMotion
   SPLASH: EliasSplash
   REDUCED: boolean | undefined
 }
-
-const EMPTY_LETTER: EliasLetter = { eyebrow: '', greeting: '', stamp: '', postmark: '', seal: '', sealing: '', messages: [], counter: '' }
 
 const EliasContext = createContext< EliasContextValue | null >(null)
 
@@ -237,7 +235,7 @@ const IntroContext = createContext(true)
 
 const useIntroStarted = () => useContext(IntroContext)
 
-// Whether the hero is on screen in a visible tab; the self-running loops (letter, books) hold while it isn't
+// Whether the hero is on screen in a visible tab; the self-running loops (the books) hold while it isn't
 const OnScreenContext = createContext(true)
 
 const useHeroOnScreen = () => useContext(OnScreenContext)
@@ -1046,203 +1044,109 @@ const SocialLinks = () => {
 
 
 
-type Stage = 'typing' | 'pressing' | 'sealing'
+// The local time where the person is, hours and minutes, ticking once a minute; null if the zone is unknown
+const useLocalTime = (timeZone: string | undefined) => {
+  const [now, setNow] = useState(() => new Date())
 
+  useEffect(() => {
+    const timer = window.setInterval(() => setNow(new Date()), 15000)
 
-// Tomorrow's date as the postmark shows it, read when the envelope is drawn
-const tomorrowLabel = () => {
-  const date = new Date()
+    return () => window.clearInterval(timer)
+  }, [])
 
-  date.setDate(date.getDate() + 1)
-
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+  try {
+    return new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now)
+  } catch {
+    return null
+  }
 }
 
-const pad = (value: number) => String(value).padStart(2, '0')
-
-type EnvelopeProps = { date: string }
-
-/**
- * The envelope from the back, built in code, and the sealing in four beats: the letter slides down into the
- * pocket, the flap swings shut over it, the orange wax seal is pressed, and the postmark for the day it opens
- * is stamped on the bottom fold
- */
-const Envelope = ({ date }: EnvelopeProps) => {
-  // Hooks
-  const { LETTER } = useElias()
-  const reduceMotion = useReduce()
-
-  // Vars
-  const timing = (delay: number, duration: number) =>
-    reduceMotion ? { duration: 0 } : { delay, duration, ease: EASE }
-
-  return (
-    <span aria-hidden className='ea-envelope'>
-      {/* The letter, behind the folds and in front of the envelope's back, so it disappears into the pocket */}
-      <m.span
-        className='ea-envelope-letter'
-        initial={{ transform: 'translateY(-78%)' }}
-        animate={{ transform: 'translateY(6%)' }}
-        transition={timing(0.2, 1.05)}
-      />
-      <span className='ea-envelope-side ea-envelope-left' />
-      <span className='ea-envelope-side ea-envelope-right' />
-      <span className='ea-envelope-bottom' />
-      <m.span
-        className='ea-envelope-flap'
-        initial={{ transform: 'rotateX(180deg)', opacity: 0 }}
-        animate={{ transform: 'rotateX(0deg)', opacity: 1 }}
-        transition={timing(1.2, 0.95)}
-      >
-        <span className='ea-envelope-flap-shape' />
-      </m.span>
-      <m.span
-        className='ea-wax-seal font-ea-display'
-        initial={{ transform: 'scale(2.2)', opacity: 0 }}
-        animate={{ transform: 'scale(1)', opacity: 1 }}
-        transition={timing(2.25, 0.55)}
-      >
-        {LETTER.seal}
-      </m.span>
-      <m.span
-        className='ea-postmark'
-        initial={{ transform: 'scale(1.7) rotate(-34deg)', opacity: 0 }}
-        animate={{ transform: 'scale(1) rotate(-12deg)', opacity: 1 }}
-        transition={timing(2.75, 0.55)}
-      >
-        <span>{LETTER.postmark}</span>
-        <span className='ea-postmark-date'>{date}</span>
-      </m.span>
-    </span>
-  )
-}
+// An in-page anchor scrolls; anything else opens in a new tab
+const linkProps = (href: string) =>
+  href.startsWith('#') || href.startsWith('/') ? { href } : { href, target: '_blank', rel: 'noreferrer' }
 
 /**
- * A letter to tomorrow that writes itself. Each promise is typed onto the sheet like a typewriter, the stamp
- * presses once it is finished, and the letter is packed into an envelope, sealed and postmarked for tomorrow;
- * then a fresh sheet arrives with the next promise. Under reduced motion the first letter simply rests, written.
+ * The short version: a sheet of paper under the name that answers what a hiring manager asks first. What this
+ * person does now, what they have shipped, where they have been and what they build with, then where and when
+ * they are, with a live clock. Each row slides up in turn as the hero opens.
  */
-const TomorrowLetter = () => {
+const BriefCard = () => {
   // Context
-  const { LETTER, MOTION } = useElias()
-
-  // States
-  const [index, setIndex] = useState(0)
-  const [typed, setTyped] = useState(0)
-  const [stage, setStage] = useState< Stage >('typing')
-
-  // Refs
-  const waitedRef = useRef({ step: '', ms: 0 })
+  const { BRIEF, MOTION } = useElias()
 
   // Hooks
   const reduceMotion = useReduce()
   const started = useIntroStarted()
-  const onScreen = useHeroOnScreen()
+  const time = useLocalTime(BRIEF?.timeZone)
 
-  // Vars
-  const timing = MOTION.letter
-  // Modulo keeps the index valid when the editor's live preview removes notes
-  const message = LETTER.messages[index % Math.max(LETTER.messages.length, 1)] ?? ''
-  const shown = reduceMotion ? message : message.slice(0, typed)
-  const finished = shown.length === message.length
-  const swap = reduceMotion ? { duration: 0 } : { duration: 0.75, ease: EASE }
+  if (!BRIEF) return null
 
-  /**
-   * One step of the loop at a time: the next character, the press, the sealing, then the next letter. Off screen
-   * or in a hidden tab it holds, and waitedRef keeps how long the step had waited so it picks up with the rest
-   */
-  useEffect(() => {
-    if (!started || reduceMotion || !onScreen) return
-
-    let delay: number
-    let step: () => void
-
-    if (stage === 'typing' && typed < message.length) {
-      const previous = message[typed - 1] ?? ''
-
-      delay = timing.perCharacter + (/[,.]/.test(previous) ? timing.pauseAfterPunctuation : 0)
-      step = () => setTyped(count => count + 1)
-    } else if (stage === 'typing') {
-      delay = timing.beforeSeal
-      step = () => setStage('pressing')
-    } else if (stage === 'pressing') {
-      delay = timing.press
-      step = () => setStage('sealing')
-    } else {
-      delay = timing.sealHold
-
-      step = () => {
-        setIndex(current => (current + 1) % LETTER.messages.length)
-        setTyped(0)
-        setStage('typing')
-      }
-    }
-
-    const key = `${index}:${stage}:${typed}`
-    const waited = waitedRef.current.step === key ? waitedRef.current.ms : 0
-    const begun = performance.now() - waited
-    const timer = window.setTimeout(step, Math.max(0, delay * 1000 - waited))
-
-    return () => {
-      waitedRef.current = { step: key, ms: performance.now() - begun }
-      window.clearTimeout(timer)
-    }
-  }, [started, reduceMotion, onScreen, index, stage, typed, message, timing])
+  const base = MOTION.delays.pad + 0.35
+  const rise = (step: number) => ({
+    initial: { opacity: 0, transform: 'translateY(10px)' },
+    animate: started ? { opacity: 1, transform: 'translateY(0px)' } : undefined,
+    transition: reveal(reduceMotion, base + step * 0.09, 0.8)
+  })
+  const footer = BRIEF.footer.split('{clock}')
 
   return (
     <m.section
-      aria-label={LETTER.eyebrow}
+      aria-label={BRIEF.eyebrow}
       className='ea-pad'
       initial={{ clipPath: 'inset(0% 0% 0% 100%)' }}
       animate={started ? { clipPath: 'inset(-10% -10% 0% -10%)' } : undefined}
       transition={reveal(reduceMotion, MOTION.delays.pad, 1.15)}
     >
-      {/* Screen readers get the letter once, as text, instead of every typed character */}
-      <p className='sr-only'>{`${LETTER.greeting} ${LETTER.messages[0]}`}</p>
+      <div className='ea-pad-inner'>
+        <div className='ea-brief'>
+          <div className='ea-brief-head'>
+            <p className='ea-brief-eyebrow'>{BRIEF.eyebrow}</p>
+            {BRIEF.badge && BRIEF.badge.value && (
+              <p className='ea-brief-badge'>
+                <span className='ea-brief-badge-value'>{BRIEF.badge.value}</span>
+                <span className='ea-brief-badge-label'>{BRIEF.badge.label}</span>
+              </p>
+            )}
+          </div>
 
-      <div aria-hidden className='ea-pad-inner'>
-        <AnimatePresence mode='wait' initial={false}>
-          {stage !== 'sealing' ? (
-            <m.div
-              key={`sheet-${index}`}
-              className='ea-letter-sheet'
-              initial={{ opacity: 0, transform: 'translateY(28px) rotate(-1.4deg)' }}
-              animate={{ opacity: 1, transform: 'translateY(0px) rotate(-1.4deg)' }}
-              exit={{ opacity: 0, transform: 'translateY(40px) scale(0.94) rotate(-1.4deg)' }}
-              transition={swap}
-            >
-              <p className='ea-letter-eyebrow'>
-                {LETTER.eyebrow}
-                {LETTER.themes?.[index] ? <span className='ea-letter-theme'> · {LETTER.themes[index]}</span> : null}
-              </p>
-              <span className={cn('ea-letter-stamp', finished && 'is-ready', stage === 'pressing' && 'is-pressed')}>
-                {LETTER.stamp}
+          <dl className='ea-brief-facts'>
+            {BRIEF.facts.map((fact, index) => (
+              <m.div key={`${fact.label}-${index}`} className='ea-brief-row' {...rise(index)}>
+                <dt className='ea-brief-term'>{fact.label}</dt>
+                <dd className='ea-brief-value'>
+                  {fact.href ? (
+                    <a className='ea-brief-link' {...linkProps(fact.href)}>
+                      <span>{fact.value}</span>
+                      <ArrowUpRightIcon aria-hidden className='ea-brief-arrow' />
+                    </a>
+                  ) : (
+                    fact.value
+                  )}
+                </dd>
+              </m.div>
+            ))}
+          </dl>
+
+          <m.div className='ea-brief-foot' {...rise(BRIEF.facts.length)}>
+            <p className='ea-brief-place'>
+              <span aria-hidden className='ea-brief-dot' />
+              <span>
+                {footer.map((part, index) => (
+                  <Fragment key={index}>
+                    {index > 0 && <time className='ea-brief-time'>{time ?? '--:--'}</time>}
+                    {part}
+                  </Fragment>
+                ))}
               </span>
-              <p className='ea-letter-greeting'>{LETTER.greeting}</p>
-              <p className='ea-letter-field ea-letter-read'>
-                {shown}
-                {stage === 'typing' && !reduceMotion && <span className='ea-letter-caret' />}
-              </p>
-              <p className='ea-letter-meta'>
-                {LETTER.counter} {pad(index + 1)} / {pad(LETTER.messages.length)}
-              </p>
-            </m.div>
-          ) : (
-            <m.div
-              key={`envelope-${index}`}
-              className='ea-letter-envelope-view'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0, x: '70%', rotate: 8 }}
-              transition={reduceMotion ? { duration: 0 } : { duration: 0.9, ease: [0.6, 0, 0.35, 1] }}
-            >
-              <p className='ea-letter-eyebrow'>
-                {LETTER.sealing} · {tomorrowLabel()}
-              </p>
-              <Envelope date={tomorrowLabel()} />
-            </m.div>
-          )}
-        </AnimatePresence>
+            </p>
+            {BRIEF.link && BRIEF.link.label && BRIEF.link.href && (
+              <a className='ea-brief-cta' {...linkProps(BRIEF.link.href)}>
+                {BRIEF.link.label}
+                <ArrowRightIcon aria-hidden className='ea-brief-arrow' />
+              </a>
+            )}
+          </m.div>
+        </div>
       </div>
     </m.section>
   )
@@ -1595,13 +1499,13 @@ const DEPTH_SPRING = { stiffness: 50, damping: 18, mass: 0.9 }
 const SPOT_SPRING = { stiffness: 380, damping: 36, mass: 0.6 }
 
 /**
- * Painted back to front: the giant name, the book and the letter to tomorrow, then the portrait. With a mouse, the portrait and
+ * Painted back to front: the giant name, the book and the short-version card, then the portrait. With a mouse, the portrait and
  * the name drift apart for depth, and an ink spotlight follows the cursor: inside it the name and portrait are
  * swapped for outlined type and an ink-and-orange duotone, like a light passed over a printer's proof.
  */
 const HeroSection = () => {
   // Context
-  const { BOOKS, IMAGES, LETTER: letter, MOTION, NAME, REDUCED } = useElias()
+  const { BOOKS, BRIEF, IMAGES, MOTION, NAME, REDUCED } = useElias()
 
   // States
   const [opened, setOpened] = useState(false)
@@ -1809,7 +1713,7 @@ const HeroSection = () => {
 
             <AuthorIntro />
             <OnScreenContext.Provider value={onScreen}>
-              {letter.messages.length > 0 && <TomorrowLetter />}
+              {BRIEF && BRIEF.facts.length > 0 && <BriefCard />}
               {BOOKS.length > 0 && <FeaturedBook />}
             </OnScreenContext.Provider>
             <SocialLinks />
@@ -2410,8 +2314,8 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 }
 
 /**
- * The letter to tomorrow. The area holds one view at a time: the letter sheet, the sealed envelope, the sent note,
- * the waiting envelope, or the opened letter. The sheet is the paper, tipped slightly as if just set down.
+ * The short version: a sheet of paper, tipped slightly as if just set down, with a heading and a stamp, the facts
+ * in two columns (label, fact), then the place and live time with a link at its foot.
  */
 .ea-pad {
   grid-area: pad;
@@ -2422,26 +2326,30 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   display: flex;
   flex-direction: column;
   height: 100%;
-  min-height: 380px;
 }
 
-.ea-letter-sheet,
-.ea-letter-envelope-view {
+.ea-brief {
   position: relative;
   display: flex;
   flex: 1;
   flex-direction: column;
-}
-
-.ea-letter-sheet {
-  padding: 24px 22px 18px;
+  padding: 20px 20px 16px;
   border-radius: 4px;
   background: #fbf9f5;
   box-shadow: 0 18px 40px -18px rgb(23 20 18 / 0.45);
+  transform: rotate(-1.2deg);
+  overflow: hidden;
 }
 
-.ea-letter-eyebrow {
-  padding-right: 64px;
+.ea-brief-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ea-brief-eyebrow {
+  padding-top: 4px;
   color: var(--color-ea-muted);
   font-size: 11px;
   font-weight: 600;
@@ -2449,266 +2357,177 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   text-transform: uppercase;
 }
 
-.ea-letter-stamp {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  display: grid;
-  place-items: center;
-  width: 76px;
-  height: 76px;
-  padding: 0 0 0 0.16em;
-  border: 2px solid var(--color-ea-accent);
-  border-radius: 50%;
+/* The stamp: an orange outlined block with a big figure and its label, pressed on at a slight angle */
+.ea-brief-badge {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 8px;
+  border: 1.5px solid var(--color-ea-accent);
+  border-radius: 6px;
   color: var(--color-ea-accent);
-  font-size: 10.5px;
+  transform: rotate(3deg);
+}
+
+.ea-brief-badge-value {
+  font-family: var(--font-ea-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ea-brief-badge-label {
+  max-width: 7em;
+  font-size: 9.5px;
   font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ea-brief-facts {
+  display: grid;
+  margin-top: 14px;
+}
+
+.ea-brief-row {
+  display: grid;
+  grid-template-columns: 5.6em 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 9px;
+  border-top: 1px solid rgb(23 20 18 / 0.1);
+}
+
+.ea-brief-term {
+  color: var(--color-ea-muted);
+  font-family: var(--font-ea-mono);
+  font-size: 10.5px;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  transform: rotate(12deg);
-  transition:
-    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.3s,
-    color 0.3s,
-    opacity 0.4s;
 }
 
-/* Dim while the letter is being typed, full once it is finished, and pressed flat in orange as it seals */
-.ea-letter-stamp {
-  opacity: 0.35;
-}
-
-.ea-letter-stamp.is-ready {
-  opacity: 1;
-}
-
-.ea-letter-stamp.is-pressed {
-  background: var(--color-ea-accent);
-  color: var(--color-ea-page);
-  transform: rotate(0deg) scale(0.86);
-}
-
-.ea-letter-greeting {
-  display: block;
-  margin-top: 20px;
+.ea-brief-value {
+  min-width: 0;
   color: var(--color-ea-ink);
-  font-family: var(--font-ea-mono);
-  font-size: 17px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
 }
 
-.ea-letter-field {
-  flex: 1;
-  width: 100%;
-  min-height: 84px;
-  margin-top: 4px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--color-ea-ink);
-  caret-color: var(--color-ea-accent);
-  font-family: var(--font-ea-mono);
-  font-size: 17px;
-  line-height: 1.65;
-  resize: none;
-  outline: none;
+.ea-brief-link {
+  color: inherit;
+  text-decoration: none;
 }
 
-.ea-letter-read {
-  white-space: pre-wrap;
+.ea-brief-link > span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* The typewriter's caret: an orange block that blinks after the last typed character */
-.ea-letter-caret {
+.ea-brief-arrow {
   display: inline-block;
-  width: 0.55em;
-  height: 1.1em;
-  margin-left: 2px;
-  background: var(--color-ea-accent);
-  vertical-align: -0.2em;
-  animation: ea-caret 1s steps(2, jump-none) infinite;
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.25em;
+  color: var(--color-ea-accent);
+  vertical-align: -0.08em;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-@keyframes ea-caret {
-  50% {
-    opacity: 0;
+.ea-brief-link:focus-visible,
+.ea-brief-cta:focus-visible {
+  outline: 2px solid var(--color-ea-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (hover: hover) {
+  .ea-brief-link:hover > span {
+    background-size: 100% 1px;
+  }
+
+  .ea-brief-link:hover .ea-brief-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .ea-brief-cta:hover .ea-brief-arrow {
+    transform: translateX(3px);
   }
 }
 
-.ea-letter-meta {
-  margin-top: auto;
-  color: var(--color-ea-muted);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.ea-letter-row {
+.ea-brief-foot {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
   margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgb(23 20 18 / 0.1);
 }
 
-.ea-letter-row .ea-letter-meta {
-  margin-top: 0;
-}
-
-/* The sealing view: its label above the envelope, both centred in the letter's space at every width */
-.ea-letter-envelope-view {
+.ea-brief-place {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 18px;
-  text-align: center;
-}
-
-/* The label here has no stamp to clear, so it drops the sheet's right inset and stays truly centred */
-.ea-letter-theme {
-  color: var(--color-ea-accent);
-}
-
-.ea-letter-envelope-view .ea-letter-eyebrow {
-  padding-right: 0;
-}
-
-/**
- * The envelope from the back: paper body, two side folds and a bottom fold meeting under a top flap that is
- * hinged at the top edge. Sized in its own width (cqw) so the seal and postmark keep their proportions.
- */
-.ea-envelope {
-  position: relative;
-  display: block;
-  width: min(100%, 320px);
-  aspect-ratio: 1.62;
-  border-radius: 6px;
-  background: #e6dccb;
-  box-shadow:
-    0 22px 40px -22px rgb(23 20 18 / 0.55),
-    0 2px 6px -2px rgb(23 20 18 / 0.18);
-  container-type: inline-size;
-  perspective: 900px;
-}
-
-.ea-envelope > span {
-  position: absolute;
-}
-
-/* The letter being packed: a folded sheet with a few typed lines, slid down behind the folds */
-.ea-envelope-letter {
-  inset: 6% 7% auto;
-  height: 86%;
-  border-radius: 3px;
-  background:
-    repeating-linear-gradient(to bottom, transparent 0 9cqw, rgb(23 20 18 / 0.22) 9cqw 9.6cqw) 12% 22% / 62% 40%
-      no-repeat,
-    #fbf9f5;
-  box-shadow: 0 2px 6px rgb(23 20 18 / 0.15);
-}
-
-.ea-envelope-side {
-  inset: 0;
-  border-radius: 6px;
-  background: #ece3d4;
-}
-
-.ea-envelope-left {
-  clip-path: polygon(0 0, 52% 56%, 0 100%);
-}
-
-.ea-envelope-right {
-  clip-path: polygon(100% 0, 48% 56%, 100% 100%);
-}
-
-.ea-envelope-bottom {
-  inset: 0;
-  border-radius: 6px;
-  background: #f4eee4;
-  clip-path: polygon(0 100%, 50% 47%, 100% 100%);
-}
-
-/* The flap's soft shadow comes from a filter on its wrapper, since a clip-path would cut a box-shadow off */
-.ea-envelope-flap {
-  inset: 0 0 auto;
-  height: 60%;
-  filter: drop-shadow(0 3px 3px rgb(23 20 18 / 0.18));
-  transform-origin: top center;
-}
-
-.ea-envelope-flap-shape {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 6px 0 0;
-  background: linear-gradient(to bottom, #ddd0bb, #e3d7c4);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-
-/* The wax seal, pressed where the flap's tip meets the folds: a slightly domed disc with a raised rim */
-.ea-wax-seal {
-  top: 60%;
-  left: 50%;
-  display: grid;
-  place-items: center;
-  width: 17cqw;
-  aspect-ratio: 1;
-  margin: -8.5cqw 0 0 -8.5cqw;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff7457, var(--color-ea-accent) 55%, #c9361c);
-  box-shadow:
-    0 3px 6px rgb(23 20 18 / 0.3),
-    inset 0 0 0 0.9cqw rgb(255 255 255 / 0.16);
-  color: rgb(246 244 240 / 0.9);
-  font-size: 7.5cqw;
-  font-weight: 900;
-  line-height: 1;
-}
-
-/* A round postmark on the bottom fold, with cancellation bars running off to its left */
-.ea-postmark {
-  right: 7%;
-  bottom: 9%;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  width: 23cqw;
-  aspect-ratio: 1;
-  border: 0.5cqw solid var(--color-ea-accent);
-  border-radius: 50%;
-  color: var(--color-ea-accent);
-  font-size: 2.6cqw;
-  font-weight: 700;
-  line-height: 1.35;
+  gap: 8px;
+  color: var(--color-ea-muted);
+  font-size: 11px;
+  font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  opacity: 0.88;
 }
 
-.ea-postmark::before {
-  content: '';
-  position: absolute;
-  inset: 7%;
-  border: 0.25cqw solid currentColor;
-  border-radius: 50%;
-}
-
-.ea-postmark::after {
-  content: '';
-  position: absolute;
-  top: 30%;
-  right: 100%;
-  width: 26cqw;
-  height: 40%;
-  background: repeating-linear-gradient(to bottom, currentColor 0 0.4cqw, transparent 0.4cqw 2.2cqw);
-  opacity: 0.7;
-}
-
-.ea-postmark-date {
+.ea-brief-time {
+  color: var(--color-ea-ink);
   font-family: var(--font-ea-mono);
-  font-weight: 400;
+  font-variant-numeric: tabular-nums;
   letter-spacing: 0.04em;
+}
+
+/* A small green light beside the place, breathing slowly: the person is reachable now */
+.ea-brief-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2f9e5b;
+}
+
+.ea-brief-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #2f9e5b;
+  animation: ea-brief-pulse 2.4s ease-out infinite;
+}
+
+@keyframes ea-brief-pulse {
+  0% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+
+.ea-brief-cta {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ea-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 /**
@@ -2842,7 +2661,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
     display: none;
   }
 
-  /* Fills the space under MONROE, sharing the book's right edge; the letter inside runs off the bottom edge */
+  /* Fills the space under MONROE, sharing the book's right edge; the card inside runs off the bottom edge */
   .ea-pad {
     position: absolute;
     z-index: 1;
@@ -2853,7 +2672,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
   }
 
   /**
-   * The letter starts clear of the portrait's coat, which reaches the full width of the cut-out (1072 of its
+   * The card starts clear of the portrait's coat, which reaches the full width of the cut-out (1072 of its
    * 1336px height) and drifts up to 14px with the cursor; the inset is measured from the portrait's real size
    */
   .ea-pad-inner {
@@ -2865,36 +2684,46 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
       );
   }
 
-  .ea-letter-sheet {
-    padding: calc(24 * var(--ea-u)) calc(26 * var(--ea-u)) calc(18 * var(--ea-u));
+  /* Runs off the bottom edge like the portrait, so only its top corners are rounded and the foot rests above */
+  .ea-brief {
+    padding: calc(20 * var(--ea-u)) calc(24 * var(--ea-u)) calc(22 * var(--ea-u));
     border-radius: 4px 4px 0 0;
+    transform: rotate(-1deg);
+    transform-origin: 50% 100%;
   }
 
-  .ea-letter-eyebrow,
-  .ea-letter-meta {
+  .ea-brief-eyebrow,
+  .ea-brief-place,
+  .ea-brief-cta {
     font-size: max(10px, 11 * var(--ea-u));
   }
 
-  .ea-letter-stamp {
-    top: calc(16 * var(--ea-u));
-    right: calc(18 * var(--ea-u));
-    width: max(64px, 78 * var(--ea-u));
-    height: max(64px, 78 * var(--ea-u));
-    font-size: max(9px, 10.5 * var(--ea-u));
+  .ea-brief-badge-value {
+    font-size: max(20px, 26 * var(--ea-u));
   }
 
-  .ea-letter-greeting {
-    margin-top: calc(22 * var(--ea-u));
-    font-size: max(14px, 18 * var(--ea-u));
+  .ea-brief-badge-label {
+    font-size: max(8.5px, 9.5 * var(--ea-u));
   }
 
-  .ea-letter-field {
-    min-height: 0;
-    font-size: max(14px, 18 * var(--ea-u));
+  .ea-brief-facts {
+    margin-top: calc(12 * var(--ea-u));
   }
 
-  .ea-envelope {
-    width: min(100%, 330 * var(--ea-u));
+  .ea-brief-row {
+    padding-block: calc(8 * var(--ea-u));
+  }
+
+  .ea-brief-term {
+    font-size: max(9.5px, 10.5 * var(--ea-u));
+  }
+
+  .ea-brief-value {
+    font-size: max(13px, 15 * var(--ea-u));
+  }
+
+  .ea-brief-foot {
+    padding-top: calc(12 * var(--ea-u));
   }
 
   /**
@@ -3272,7 +3101,7 @@ const BLOCK_CSS = `/* Theme tokens of the block (its @theme), scoped to the comp
 
 @media (prefers-reduced-motion: reduce) {
   .ea-nav-status-dot::after,
-  .ea-letter-caret {
+  .ea-brief-dot::after {
     animation: none;
   }
 }
@@ -3288,7 +3117,7 @@ const Elias = ({
   portrait,
   books = [],
   bookCard = { href: '#', open: 'Open', close: 'Close and show the next book', folio: '1' },
-  letter,
+  brief,
   socialLinks = [],
   motion,
   splash,
@@ -3305,14 +3134,13 @@ const Elias = ({
     IMAGES: { portrait },
     BOOKS: books,
     BOOK_CARD: bookCard,
-    LETTER: letter ?? EMPTY_LETTER,
+    BRIEF: brief,
     SOCIAL_LINKS: socialLinks,
     MOTION: {
       ...DEFAULT_MOTION,
       ...motion,
       delays: { ...DEFAULT_MOTION.delays, ...motion?.delays },
       depth: { ...DEFAULT_MOTION.depth, ...motion?.depth },
-      letter: { ...DEFAULT_MOTION.letter, ...motion?.letter },
       spotlight: { ...DEFAULT_MOTION.spotlight, ...motion?.spotlight },
       cursor: { ...DEFAULT_MOTION.cursor, ...motion?.cursor }
     },

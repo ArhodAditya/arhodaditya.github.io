@@ -51,9 +51,11 @@ export interface SeoSettings {
   jobTitle: string
 }
 
-export interface LetterNote {
-  theme: string
-  text: string
+export interface BriefFact {
+  label: string
+  value: string
+  /** Optional: an in-page anchor like #work, a file in /public, or a full link */
+  href: string
 }
 
 export interface HeroContent {
@@ -63,12 +65,15 @@ export interface HeroContent {
   headline: string[]
   description: string
   portrait: ImageRef & { width: number; height: number }
-  letter: {
+  /** The short-version card under the name */
+  brief: {
     eyebrow: string
-    greeting: string
-    stamp: string
-    sealing: string
-    notes: LetterNote[]
+    /** {projects} becomes the number of projects */
+    badge: { value: string; label: string }
+    facts: BriefFact[]
+    /** {clock} becomes the live local time */
+    footer: string
+    link: { label: string; href: string }
   }
 }
 

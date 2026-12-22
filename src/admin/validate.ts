@@ -22,7 +22,8 @@ export function validate(content: SiteContent): Problem[] {
   if (!content.seo.title.trim()) add('seo', 'The page title is empty.')
   if (!content.seo.description.trim()) add('seo', 'The page description is empty.')
 
-  if (content.hero.letter.notes.length === 0) add('hero', 'Add at least one note to the “Dear tomorrow” card.')
+  if (content.hero.brief.facts.length === 0) add('hero', 'Add at least one fact to the “Short version” card.')
+  if (content.hero.brief.facts.length > 5) add('hero', 'The “Short version” card fits four facts best, five at most.')
 
   const ids = new Set<string>()
   content.work.projects.forEach((project, index) => {
