@@ -28,7 +28,10 @@ function Root() {
       }
 
       if (data?.type === 'portfolio:scroll' && data.anchor) {
-        document.getElementById(data.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        // Scroll this page only: scrollIntoView would also scroll the editor around the frame
+        const target = document.getElementById(data.anchor)
+        const top = target ? target.getBoundingClientRect().top + window.scrollY : 0
+        window.scrollTo({ top, behavior: 'smooth' })
       }
     }
 
