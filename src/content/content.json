@@ -151,7 +151,7 @@
     "items": [
       {
         "title": "Web apps & e-commerce",
-        "body": "Custom storefronts and web apps on **Next.js**, **React** and **Supabase**, from the first screen to the admin dashboard, deployed and ready to sell.",
+        "body": "Custom storefronts and web apps on **Next.js** and **Supabase**, or **PHP** and **MySQL**, from the first screen to the admin dashboard, deployed and ready to sell.",
         "points": [
           "Storefronts, carts and checkout",
           "Member accounts and admin dashboards",
