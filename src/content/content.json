@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Aditya Sen Gupta — Full-Stack Developer & Growth Marketer",
-    "description": "Full-stack developer and growth marketer in Bangladesh. I build e-commerce, real-time and web products with Next.js, React and Supabase, then help them find an audience. Open to remote freelance work and roles.",
+    "description": "Full-stack developer and growth marketer in Bangladesh. I build e-commerce stores and real-time web apps, then help them find an audience. Open to remote freelance work and roles.",
     "ogImage": "/og-card.jpg",
     "ogImageAlt": "Aditya Sen Gupta, full-stack developer and growth marketer",
     "jobTitle": "Full-Stack Developer & Growth Marketer"
@@ -115,7 +115,7 @@
         },
         {
           "label": "Stack",
-          "value": "Next.js · React · TypeScript · Supabase",
+          "value": "React · TypeScript · Next.js · Cloudflare Workers · PHP",
           "href": ""
         }
       ],
@@ -584,7 +584,7 @@
     "title": "About",
     "accent": "me",
     "readout": "B.Sc. CSE · Chattogram",
-    "bio": "I’m a full-stack developer and growth marketer in Chattogram, Bangladesh. I build production web products with **Next.js**, **React**, **TypeScript** and **Supabase**, and I’ve run the marketing and sales for the businesses I co-founded, so I build with the people who’ll use the product in mind. I’m finishing a B.Sc. in Computer Science and work remotely.",
+    "bio": "I’m a full-stack developer and growth marketer in Chattogram, Bangladesh. I’ve shipped four live products, each on the stack that fit the job: **Maéir Trinkets** and **The Whites Stories** on Next.js and Supabase, **Bid XI**, a real-time multiplayer cricket auction game on React, Cloudflare Workers and WebSockets, and **Helia**, a PHP and MySQL store with bKash and Nagad checkout. On the growth side, I ran marketing and sales for the businesses I co-founded and now work on community growth at **DataCops**, a UK marketing analytics startup, so I build for the people who’ll use the product. I’m finishing a B.Sc. in Computer Science and work remotely.",
     "glance": [
       {
         "term": "Based in",
